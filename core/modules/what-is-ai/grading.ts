@@ -1,4 +1,4 @@
-// Checks a student's answers for Module 1's "AI or not AI?" sort.
+// Checks a student's answers for Lesson 1's "AI or not AI?" sort.
 // Pure functions: same input always gives the same output, which makes them easy to test.
 
 import type { SortCard, SortChoice } from "./cards";

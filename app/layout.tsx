@@ -25,13 +25,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-lg text-on-primary">
                 🤖
               </span>
-              <span className="text-lg font-bold tracking-tight">
+              <span className="text-lg font-bold tracking-tight whitespace-nowrap">
                 AI <span className="text-primary">Explorers</span>
               </span>
             </Link>
-            <Link href="/" className="btn-secondary rounded-xl px-4 py-2 text-sm font-bold">
-              <span aria-hidden>🏠 </span>Home
-            </Link>
+            <div className="flex gap-2">
+              <Link href="/" className="btn-secondary rounded-xl px-4 py-2 text-sm font-bold">
+                <span aria-hidden className="hidden sm:inline">🏠 </span>Home
+              </Link>
+              <Link href="/modules" className="btn-secondary rounded-xl px-4 py-2 text-sm font-bold">
+                <span aria-hidden className="hidden sm:inline">📚 </span>Modules
+              </Link>
+            </div>
           </nav>
         </header>
         <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:py-12">{children}</main>

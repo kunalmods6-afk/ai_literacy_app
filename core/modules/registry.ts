@@ -1,5 +1,8 @@
-// The list of learning modules shown on the home page.
+// The modules and the lessons inside them, shown on the /modules page.
 // Plain data: no React, so a future mobile app can reuse it.
+//
+// Naming note: in the code, each lesson still has a "module id" (ModuleId, MODULES) because
+// saved progress and page URLs use those ids. Students see them as "Lesson 1-4" inside one module.
 
 export type ModuleId = "what-is-ai" | "ai-in-real-world" | "pros-vs-cons" | "coding-vs-ai";
 
@@ -45,6 +48,23 @@ export const MODULES: readonly ModuleInfo[] = [
     title: "Coding vs AI",
     summary: "Write rules, watch them break, then train a tiny AI that learns from examples.",
     available: true,
+  },
+];
+
+export interface CourseModule {
+  title: string;
+  summary: string;
+  icon: string;
+  lessons: readonly ModuleInfo[];
+}
+
+/** For now there is one module, and the four lessons above live inside it. */
+export const COURSE_MODULES: readonly CourseModule[] = [
+  {
+    title: "AI Basics",
+    icon: "🤖",
+    summary: "What AI is, where you meet it, when to trust it, and how it learns. Four short lessons.",
+    lessons: MODULES,
   },
 ];
 

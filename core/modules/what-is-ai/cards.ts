@@ -1,4 +1,4 @@
-// Content for Module 1's "AI or not AI?" activity.
+// Content for Lesson 1's "AI or not AI?" activity.
 // Every answer and explanation is written ahead of time. Nothing is generated live.
 
 export type SortChoice = "ai" | "not-ai";

@@ -1,5 +1,5 @@
-// The short lesson steps for Module 3, shown before "Should AI do this?".
-// Same shape as the other modules' lessons (see core/lesson/types.ts). Edit the wording freely.
+// The short lesson steps for Lesson 3, shown before "Should AI do this?".
+// Same shape as the other lessons (see core/lesson/types.ts). Edit the wording freely.
 
 import type { LessonStep } from "../../lesson/types";
 

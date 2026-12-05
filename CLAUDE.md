@@ -12,14 +12,17 @@ so logic stays separate from screens.
 - Push back on bad ideas. Don't just agree.
 
 ## Current stage: simple prototype
-- **In scope now:** home page + all 4 modules, progress saved in the browser. Waiting on the team:
+- **In scope now:** home page, a Modules page, and 4 lessons, progress saved in the browser. Waiting on the team:
   Module 3 "real or AI" images, and a decision on what students train the Module 4 model on.
 - **Not yet (don't build unless asked):** pre/post quizzes, misconception engine,
   any accounts, Supabase, LLM calls, hosting/Vercel, AI_USAGE.md.
 - **No teacher accounts.** Students use the site on their own.
 - **No LLM calls** in the prototype. All activity answers and feedback are prepared ahead of time.
 
-## The four modules (v1 scope, don't add features beyond this)
+## The four lessons (v1 scope, don't add features beyond this)
+Students see one module, **AI Basics**, with these as **Lesson 1–4** inside it (`/modules` page).
+In the code they're still called modules (`ModuleId`, `MODULES`, URLs like `/modules/what-is-ai`)
+so saved progress keeps working; `COURSE_MODULES` in `core/modules/registry.ts` groups them.
 1. **What is AI**: simple explanation, then "AI or not AI?" card sort with feedback per card.
 2. **AI in the real world**: match companies to how they use AI, then design an AI helper for a
    school problem (pick what it does, what data it needs, what could go wrong).

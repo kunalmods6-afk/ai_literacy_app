@@ -1,5 +1,5 @@
-// The short lesson steps for Module 2, shown before the matching game.
-// Same shape as Module 1's lesson (see core/lesson/types.ts). Edit the wording freely.
+// The short lesson steps for Lesson 2, shown before the matching game.
+// Same shape as Lesson 1's lesson (see core/lesson/types.ts). Edit the wording freely.
 
 import type { LessonStep } from "../../lesson/types";
 
@@ -9,7 +9,7 @@ export const REAL_WORLD_LESSON: readonly LessonStep[] = [
     emoji: "📱",
     title: "AI inside the apps you use",
     body: [
-      "Big companies use AI to make their apps feel like they know you. Each one learns from data, just like you saw in Module 1.",
+      "Big companies use AI to make their apps feel like they know you. Each one learns from data, just like you saw in Lesson 1.",
     ],
     visual: {
       kind: "chips",

@@ -10,7 +10,7 @@ interface Props {
 
 export default function ModuleProgress({ parts, current, detail }: Props) {
   return (
-    <nav aria-label="Module progress" className="flex items-center gap-2 text-xs font-semibold sm:text-sm">
+    <nav aria-label="Lesson progress" className="flex items-center gap-2 text-xs font-semibold sm:text-sm">
       {parts.map((name, i) => (
         <span key={name} className="contents">
           {i > 0 && <span className="h-px min-w-4 flex-1 bg-line" aria-hidden />}

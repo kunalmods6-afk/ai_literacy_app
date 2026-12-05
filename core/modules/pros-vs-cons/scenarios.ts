@@ -1,4 +1,4 @@
-// "Should AI do this?" for Module 3. For each scenario, students pick a decision
+// "Should AI do this?" for Lesson 3. For each scenario, students pick a decision
 // (yes / only with a human checking / no), then the reason behind it.
 // Content and grading live here so they're easy to edit and test.
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { REAL_WORLD_LESSON } from "./lesson";
 
-describe("Module 2 lesson content", () => {
+describe("Lesson 2 lesson content", () => {
   it.each(REAL_WORLD_LESSON.map((s) => [s.id, s] as const))(
     "step %s has exactly one correct answer and feedback on every option",
     (_id, step) => {

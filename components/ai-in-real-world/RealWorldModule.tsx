@@ -81,7 +81,7 @@ export default function RealWorldModule() {
         <div className="space-y-7 text-center">
           <ScoreRing correct={score.correct} total={score.total} />
           <div className="space-y-2">
-            <h1 className="text-3xl font-extrabold tracking-tight">Module 2 complete! 🎉</h1>
+            <h1 className="text-3xl font-extrabold tracking-tight">Lesson 2 complete! 🎉</h1>
             <p className="text-lg text-muted">
               You matched {score.correct} of {score.total} companies on the first try, and your AI helper
               earned {stars} of 3 stars.
@@ -104,8 +104,8 @@ export default function RealWorldModule() {
             <button onClick={() => go("match")} className="btn-secondary rounded-2xl px-7 py-3.5 font-bold">
               Play the matching game again
             </button>
-            <Link href="/" className="btn-primary rounded-2xl px-7 py-3.5 font-bold">
-              Back to modules
+            <Link href="/modules" className="btn-primary rounded-2xl px-7 py-3.5 font-bold">
+              Back to lessons
             </Link>
           </div>
         </div>

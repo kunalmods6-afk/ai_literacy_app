@@ -1,4 +1,4 @@
-// The short lesson steps for Module 1, shown before the card sort.
+// The short lesson steps for Lesson 1, shown before the card sort.
 // Each step = a few sentences + an optional example + one quick-check question (shapes in core/lesson/types.ts).
 // All text is written ahead of time. Edit the wording here; no code changes needed.
 
@@ -123,7 +123,7 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
           text: "It might not recognize small or dark-colored dogs",
           correct: true,
           feedback:
-            "Yes! It can only learn from what it was shown. One-sided data leads to unfair mistakes. This is called bias, and you'll see it again in Module 3.",
+            "Yes! It can only learn from what it was shown. One-sided data leads to unfair mistakes. This is called bias, and you'll see it again in Lesson 3.",
         },
         {
           id: "self-learn",

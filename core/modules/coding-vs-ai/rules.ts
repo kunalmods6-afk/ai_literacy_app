@@ -1,4 +1,4 @@
-// "Be the programmer" for Module 4: students write a rule to sort cats from dogs,
+// "Be the programmer" for Lesson 4: students write a rule to sort cats from dogs,
 // run it on 8 animals, and see it break. The animals are chosen so that EVERY possible
 // rule gets at least one wrong (a test checks this), which is the whole point.
 

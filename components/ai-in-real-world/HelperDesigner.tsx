@@ -236,7 +236,7 @@ function Review({
           Change my design
         </button>
         <button onClick={onFinish} className="btn-primary flex-1 rounded-2xl py-3.5 text-lg font-bold">
-          Finish module
+          Finish lesson
         </button>
       </div>
     </div>

@@ -52,7 +52,7 @@ describe("scenario content", () => {
   });
 });
 
-describe("Module 3 lesson content", () => {
+describe("Lesson 3 lesson content", () => {
   it.each(PROS_CONS_LESSON.map((s) => [s.id, s] as const))("%s has exactly one correct answer", (_id, step) => {
     expect(step.check.options.filter((o) => o.correct)).toHaveLength(1);
   });

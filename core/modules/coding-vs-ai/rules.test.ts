@@ -52,7 +52,7 @@ describe("the lesson this activity teaches", () => {
   });
 });
 
-describe("Module 4 lesson content", () => {
+describe("Lesson 4 lesson content", () => {
   it.each(CODING_VS_AI_LESSON.map((s) => [s.id, s] as const))("%s has exactly one correct answer", (_id, step) => {
     expect(step.check.options.filter((o) => o.correct)).toHaveLength(1);
   });

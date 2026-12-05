@@ -68,7 +68,7 @@ export default function CodingVsAiModule() {
         <div className="space-y-7 text-center">
           <ScoreRing correct={score.correct} total={score.total} />
           <div className="space-y-2">
-            <h1 className="text-3xl font-extrabold tracking-tight">Module 4 complete! 🎉</h1>
+            <h1 className="text-3xl font-extrabold tracking-tight">Lesson 4 complete! 🎉</h1>
             <p className="text-lg text-muted">
               Your best rule sorted {score.correct} of {score.total} animals. No rule can get them all, and that&apos;s
               the lesson.
@@ -97,8 +97,8 @@ export default function CodingVsAiModule() {
             >
               Write more rules
             </button>
-            <Link href="/" className="btn-primary rounded-2xl px-7 py-3.5 font-bold">
-              Back to modules
+            <Link href="/modules" className="btn-primary rounded-2xl px-7 py-3.5 font-bold">
+              Back to lessons
             </Link>
           </div>
         </div>

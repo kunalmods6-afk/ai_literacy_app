@@ -75,7 +75,7 @@ export default function ProsConsModule() {
         <div className="space-y-7 text-center">
           <ScoreRing correct={score.correct} total={score.total} />
           <div className="space-y-2">
-            <h1 className="text-3xl font-extrabold tracking-tight">Module 3 complete! 🎉</h1>
+            <h1 className="text-3xl font-extrabold tracking-tight">Lesson 3 complete! 🎉</h1>
             <p className="text-lg text-muted">
               You earned a point for each good decision and each best reason.
             </p>
@@ -122,8 +122,8 @@ export default function ProsConsModule() {
             >
               Try again
             </button>
-            <Link href="/" className="btn-primary rounded-2xl px-7 py-3.5 font-bold">
-              Back to modules
+            <Link href="/modules" className="btn-primary rounded-2xl px-7 py-3.5 font-bold">
+              Back to lessons
             </Link>
           </div>
         </div>

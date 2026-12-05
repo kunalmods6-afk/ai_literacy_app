@@ -154,7 +154,7 @@ export default function RuleBuilder({ onDone }: Props) {
                 onClick={() => best && onDone({ correct: best.correct, total: best.total })}
                 className="btn-primary w-full rounded-2xl py-3.5 text-lg font-bold"
               >
-                Finish module
+                Finish lesson
               </button>
             </div>
           )}

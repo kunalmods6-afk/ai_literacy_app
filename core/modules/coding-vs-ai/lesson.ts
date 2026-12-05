@@ -1,5 +1,5 @@
-// The short lesson steps for Module 4, shown before "Be the programmer".
-// Same shape as the other modules' lessons (see core/lesson/types.ts). Edit the wording freely.
+// The short lesson steps for Lesson 4, shown before "Be the programmer".
+// Same shape as the other lessons (see core/lesson/types.ts). Edit the wording freely.
 
 import type { LessonStep } from "../../lesson/types";
 

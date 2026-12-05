@@ -1,4 +1,4 @@
-// "Design your own AI helper" activity for Module 2.
+// "Design your own AI helper" activity for Lesson 2.
 // Students only pick from options (no typing), so no personal info can be entered.
 // evaluateHelper() turns their picks into feedback. It's plain logic, so it's easy to test.
 

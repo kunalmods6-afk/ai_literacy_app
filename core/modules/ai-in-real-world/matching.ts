@@ -1,4 +1,4 @@
-// Module 2's matching game: match each company to how it uses AI.
+// Lesson 2's matching game: match each company to how it uses AI.
 // Company names are used only to describe real, well-known features. No logos.
 
 export interface MatchPair {
