@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // Change data-theme to "midnight", "grape" or "sky" to switch the color scheme.
-    <html lang="en" data-theme="teal" className={`${lexend.variable} h-full antialiased`}>
+    // Change data-theme to "teal", "grape" or "sky" to switch the color scheme.
+    <html lang="en" data-theme="midnight" className={`${lexend.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <header className="border-b border-line bg-surface/80 backdrop-blur">
           <nav className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:py-12">{children}</main>
         <footer className="py-6 text-center text-sm text-muted">
-          Made by students, for students · No sign-up, no tracking
+          Made by students, for students. No sign-up, no tracking.
         </footer>
       </body>
     </html>

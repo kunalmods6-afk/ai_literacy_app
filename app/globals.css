@@ -4,7 +4,7 @@
   COLOR THEMES
   Every color on the site comes from the variables below. To switch the whole site to
   another theme, change data-theme on <html> in app/layout.tsx:
-    "teal" (default), "midnight", "grape", "sky"
+    "midnight" (current), "teal", "grape", "sky"
 */
 
 :root,
@@ -29,23 +29,24 @@
 }
 
 [data-theme="midnight"] {
-  /* Midnight Lab: dark mode, cyan + lime, "techy" */
-  --canvas: #0b1020;
-  --surface: #141b2e;
-  --ink: #e8ecf7;
-  --muted: #a3adc6;
-  --line: #2a3450;
-  --primary: #22d3ee;
-  --primary-strong: #0e7490;
-  --primary-soft: #0f2a3a;
-  --on-primary: #062431;
-  --accent: #a3e635;
-  --accent-strong: #bef264;
-  --accent-soft: #1e2a12;
-  --success: #4ade80;
-  --success-soft: #0f2a1b;
-  --warn: #fbbf24;
-  --warn-soft: #2b230c;
+  /* Night Sky: deep navy, cyan, warm starlight amber. Dark mode. */
+  color-scheme: dark;
+  --canvas: #0f1630;
+  --surface: #172045;
+  --ink: #eef1fb;
+  --muted: #aab4d8;
+  --line: #2c3868;
+  --primary: #3dd6f5;
+  --primary-strong: #1683a0;
+  --primary-soft: #14304f;
+  --on-primary: #06202b;
+  --accent: #ffc04d;
+  --accent-strong: #ffd27f;
+  --accent-soft: #3a2f16;
+  --success: #6be39b;
+  --success-soft: #133626;
+  --warn: #ffa98a;
+  --warn-soft: #3d221d;
 }
 
 [data-theme="grape"] {
@@ -169,4 +170,19 @@ body {
   .btn-secondary {
     transition: none;
   }
+}
+
+/* Star field for the home page welcome section (pure CSS, no images to download). */
+.starfield {
+  background-image:
+    radial-gradient(2px 2px at 8% 14%, var(--ink) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 22% 86%, var(--muted) 50%, transparent 51%),
+    radial-gradient(2.5px 2.5px at 47% 9%, var(--accent) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 39% 93%, var(--ink) 50%, transparent 51%),
+    radial-gradient(2px 2px at 61% 20%, var(--muted) 50%, transparent 51%),
+    radial-gradient(3px 3px at 93% 10%, var(--primary) 50%, transparent 51%),
+    radial-gradient(2px 2px at 96% 90%, var(--ink) 50%, transparent 51%),
+    radial-gradient(2.5px 2.5px at 66% 90%, var(--accent) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 55% 60%, var(--muted) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 3% 55%, var(--ink) 50%, transparent 51%);
 }

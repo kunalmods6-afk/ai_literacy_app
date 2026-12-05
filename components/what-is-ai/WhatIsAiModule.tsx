@@ -115,7 +115,7 @@ export default function WhatIsAiModule() {
             autoFocus
             className="btn-primary mt-5 w-full rounded-2xl py-3.5 text-lg font-bold"
           >
-            {index + 1 < TOTAL ? "Next card →" : "See my results"}
+            {index + 1 < TOTAL ? "Next card" : "See my results"}
           </button>
         </div>
       )}
@@ -149,7 +149,7 @@ function Learn({ onStart }: { onStart: () => void }) {
   return (
     <div className="mx-auto max-w-2xl space-y-7">
       <div className="space-y-2">
-        <p className="font-semibold text-primary">Module 1 · Quick lesson</p>
+        <p className="font-semibold text-primary">Module 1</p>
         <h1 className="text-4xl font-extrabold tracking-tight">What is AI?</h1>
         <p className="text-lg text-muted">
           <strong className="text-ink">AI</strong> (artificial intelligence) is a computer program
@@ -189,7 +189,7 @@ function Learn({ onStart }: { onStart: () => void }) {
       </div>
 
       <button onClick={onStart} className="btn-primary w-full rounded-2xl py-4 text-lg font-bold">
-        Start sorting →
+        Start sorting
       </button>
     </div>
   );

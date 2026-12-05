@@ -50,7 +50,7 @@ export default function ModuleList() {
                   <span className="text-sm font-semibold text-primary">Module {m.number}</span>
                   {done ? (
                     <span className="rounded-full bg-success-soft px-2 py-0.5 text-xs font-bold text-success">
-                      ✓ Done · {done.bestScore}/{done.total}
+                      ✓ Done, {done.bestScore}/{done.total}
                     </span>
                   ) : !m.available ? (
                     <span className="rounded-full bg-line/60 px-2 py-0.5 text-xs font-semibold text-muted">
@@ -61,7 +61,7 @@ export default function ModuleList() {
                 <h3 className="mt-1 text-xl font-bold tracking-tight">{m.title}</h3>
                 <p className="mt-1 text-muted">{m.summary}</p>
                 {m.available && (
-                  <p className="mt-3 font-bold text-primary">{done ? "Play again →" : "Start →"}</p>
+                  <p className="mt-3 font-bold text-primary">{done ? "Play again" : "Start"}</p>
                 )}
               </div>
             </div>
