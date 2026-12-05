@@ -36,7 +36,7 @@ export const MODULES: readonly ModuleInfo[] = [
     number: 3,
     title: "Pros vs Cons",
     summary: "What AI is great at, where it goes wrong, and when a human should check.",
-    available: false,
+    available: true,
   },
   {
     id: "coding-vs-ai",
