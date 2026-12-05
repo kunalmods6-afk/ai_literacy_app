@@ -44,7 +44,7 @@ export const MODULES: readonly ModuleInfo[] = [
     number: 4,
     title: "Coding vs AI",
     summary: "Write rules, watch them break, then train a tiny AI that learns from examples.",
-    available: false,
+    available: true,
   },
 ];
 

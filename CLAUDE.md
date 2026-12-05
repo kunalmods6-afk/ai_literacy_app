@@ -12,8 +12,9 @@ so logic stays separate from screens.
 - Push back on bad ideas. Don't just agree.
 
 ## Current stage: simple prototype
-- **In scope now:** home page + Modules 1 and 2 end to end, progress saved in the browser.
-- **Not yet (don't build unless asked):** modules 3–4, pre/post quizzes, misconception engine,
+- **In scope now:** home page + all 4 modules, progress saved in the browser. Waiting on the team:
+  Module 3 "real or AI" images, and a decision on what students train the Module 4 model on.
+- **Not yet (don't build unless asked):** pre/post quizzes, misconception engine,
   any accounts, Supabase, LLM calls, hosting/Vercel, AI_USAGE.md.
 - **No teacher accounts.** Students use the site on their own.
 - **No LLM calls** in the prototype. All activity answers and feedback are prepared ahead of time.
