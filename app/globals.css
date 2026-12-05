@@ -1,11 +1,172 @@
 @import "tailwindcss";
 
+/*
+  COLOR THEMES
+  Every color on the site comes from the variables below. To switch the whole site to
+  another theme, change data-theme on <html> in app/layout.tsx:
+    "teal" (default), "midnight", "grape", "sky"
+*/
+
+:root,
+[data-theme="teal"] {
+  /* Teal & Tangerine: cool teal base, warm orange accent */
+  --canvas: #f3f7f6;
+  --surface: #ffffff;
+  --ink: #0f2a2e;
+  --muted: #4a6266;
+  --line: #d3e2df;
+  --primary: #0e7c7b;
+  --primary-strong: #095857;
+  --primary-soft: #dcf0ee;
+  --on-primary: #ffffff;
+  --accent: #f27a1a;
+  --accent-strong: #a84d05;
+  --accent-soft: #ffead6;
+  --success: #13743a;
+  --success-soft: #e2f4e8;
+  --warn: #9a5b00;
+  --warn-soft: #fff1cc;
+}
+
+[data-theme="midnight"] {
+  /* Midnight Lab: dark mode, cyan + lime, "techy" */
+  --canvas: #0b1020;
+  --surface: #141b2e;
+  --ink: #e8ecf7;
+  --muted: #a3adc6;
+  --line: #2a3450;
+  --primary: #22d3ee;
+  --primary-strong: #0e7490;
+  --primary-soft: #0f2a3a;
+  --on-primary: #062431;
+  --accent: #a3e635;
+  --accent-strong: #bef264;
+  --accent-soft: #1e2a12;
+  --success: #4ade80;
+  --success-soft: #0f2a1b;
+  --warn: #fbbf24;
+  --warn-soft: #2b230c;
+}
+
+[data-theme="grape"] {
+  /* Grape & Sunshine: violet + yellow, playful */
+  --canvas: #f8f5ff;
+  --surface: #ffffff;
+  --ink: #221a3a;
+  --muted: #5b5375;
+  --line: #e2d9f3;
+  --primary: #6d28d9;
+  --primary-strong: #4c1d95;
+  --primary-soft: #ede4ff;
+  --on-primary: #ffffff;
+  --accent: #f5b800;
+  --accent-strong: #7a5900;
+  --accent-soft: #fff4cc;
+  --success: #13743a;
+  --success-soft: #e2f4e8;
+  --warn: #9a5b00;
+  --warn-soft: #fff1cc;
+}
+
+[data-theme="sky"] {
+  /* Sky & Coral: bright blue + coral, clean and modern */
+  --canvas: #f4f7fc;
+  --surface: #ffffff;
+  --ink: #14213d;
+  --muted: #4f5d78;
+  --line: #d9e1ef;
+  --primary: #2563eb;
+  --primary-strong: #1e40af;
+  --primary-soft: #e0e9ff;
+  --on-primary: #ffffff;
+  --accent: #f0645a;
+  --accent-strong: #b3362d;
+  --accent-soft: #ffe4e1;
+  --success: #13743a;
+  --success-soft: #e2f4e8;
+  --warn: #9a5b00;
+  --warn-soft: #fff1cc;
+}
+
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-lexend), system-ui, sans-serif;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
 }
 
 body {
-  background: #f8fafc;
-  color: #0f172a;
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+/* "Pressable" 3D buttons: a solid shadow underneath that shrinks when clicked. */
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 4px 0 var(--primary-strong);
+  transition: transform 80ms, box-shadow 80ms, filter 120ms;
+}
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+.btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--primary-strong);
+}
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  box-shadow: 0 4px 0 var(--line);
+  transition: transform 80ms, box-shadow 80ms, border-color 120ms;
+}
+.btn-secondary:hover {
+  border-color: var(--primary);
+}
+.btn-secondary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Gentle entrance animations. Turned off for people who ask their device for less motion. */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-pop {
+  animation: pop-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop {
+    animation: none;
+  }
+  .btn-primary,
+  .btn-secondary {
+    transition: none;
+  }
 }

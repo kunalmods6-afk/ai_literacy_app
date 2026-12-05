@@ -8,12 +8,15 @@ export interface ModuleInfo {
   number: number;
   title: string;
   summary: string;
+  /** Emoji shown on the module card. */
+  icon: string;
   available: boolean;
 }
 
 export const MODULES: readonly ModuleInfo[] = [
   {
     id: "what-is-ai",
+    icon: "🧠",
     number: 1,
     title: "What is AI?",
     summary: "Find out what AI really is, then sort everyday things into AI or not AI.",
@@ -21,6 +24,7 @@ export const MODULES: readonly ModuleInfo[] = [
   },
   {
     id: "ai-in-real-world",
+    icon: "🌍",
     number: 2,
     title: "AI in the Real World",
     summary: "See how apps you use every day rely on AI, then design your own AI helper.",
@@ -28,6 +32,7 @@ export const MODULES: readonly ModuleInfo[] = [
   },
   {
     id: "pros-vs-cons",
+    icon: "⚖️",
     number: 3,
     title: "Pros vs Cons",
     summary: "What AI is great at, where it goes wrong, and when a human should check.",
@@ -35,6 +40,7 @@ export const MODULES: readonly ModuleInfo[] = [
   },
   {
     id: "coding-vs-ai",
+    icon: "🧪",
     number: 4,
     title: "Coding vs AI",
     summary: "Write rules, watch them break, then train a tiny AI that learns from examples.",

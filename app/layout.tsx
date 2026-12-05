@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Lexend } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Lexend was designed to make reading easier, which fits a site for middle schoolers.
+const lexend = Lexend({
+  variable: "--font-lexend",
   subsets: ["latin"],
 });
 
@@ -15,16 +16,25 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
-        <header className="border-b border-slate-200 bg-white">
-          <nav className="mx-auto flex max-w-3xl items-center px-4 py-3">
-            <Link href="/" className="text-lg font-bold text-indigo-700">
-              🤖 AI Explorers
+    // Change data-theme to "midnight", "grape" or "sky" to switch the color scheme.
+    <html lang="en" data-theme="teal" className={`${lexend.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col font-sans">
+        <header className="border-b border-line bg-surface/80 backdrop-blur">
+          <nav className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-lg text-on-primary">
+                🤖
+              </span>
+              <span className="text-lg font-bold tracking-tight">
+                AI <span className="text-primary">Explorers</span>
+              </span>
             </Link>
           </nav>
         </header>
-        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">{children}</main>
+        <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:py-12">{children}</main>
+        <footer className="py-6 text-center text-sm text-muted">
+          Made by students, for students · No sign-up, no tracking
+        </footer>
       </body>
     </html>
   );

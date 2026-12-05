@@ -8,6 +8,8 @@ import { useProgress } from "@/services/progress/localProgressStore";
 
 type Step = "learn" | "sort" | "done";
 
+const TOTAL = WHAT_IS_AI_CARDS.length;
+
 export default function WhatIsAiModule() {
   const [step, setStep] = useState<Step>("learn");
   const [index, setIndex] = useState(0);
@@ -23,7 +25,7 @@ export default function WhatIsAiModule() {
   }
 
   function next() {
-    if (index + 1 < WHAT_IS_AI_CARDS.length) {
+    if (index + 1 < TOTAL) {
       setIndex(index + 1);
       return;
     }
@@ -42,59 +44,78 @@ export default function WhatIsAiModule() {
   if (step === "done") return <Done results={results} onRestart={restart} />;
 
   return (
-    <div className="space-y-6">
-      <div>
-        <p className="text-sm font-semibold text-indigo-600">
-          AI or not AI? · Card {index + 1} of {WHAT_IS_AI_CARDS.length}
-        </p>
-        <div className="mt-2 h-2 rounded-full bg-slate-200">
-          <div
-            className="h-2 rounded-full bg-indigo-500 transition-all"
-            style={{ width: `${(results.length / WHAT_IS_AI_CARDS.length) * 100}%` }}
-          />
+    <div className="mx-auto max-w-xl space-y-6">
+      <div className="space-y-2">
+        <div className="flex items-center justify-between text-sm font-semibold">
+          <span className="text-primary">AI or not AI?</span>
+          <span className="text-muted">
+            {index + 1} / {TOTAL}
+          </span>
+        </div>
+        <div className="flex gap-1.5" aria-hidden>
+          {WHAT_IS_AI_CARDS.map((c, i) => {
+            const r = results[i];
+            const color = !r ? "bg-line" : r.correct ? "bg-success" : "bg-warn";
+            return (
+              <div
+                key={c.id}
+                className={`h-2.5 flex-1 rounded-full ${color} ${i === index ? "ring-2 ring-primary ring-offset-2 ring-offset-canvas" : ""}`}
+              />
+            );
+          })}
         </div>
       </div>
 
-      <div className="rounded-3xl border-2 border-slate-200 bg-white p-8 text-center shadow-sm">
-        <div className="text-7xl" aria-hidden>
+      <div
+        key={card.id}
+        className="animate-pop rounded-3xl border-2 border-line bg-surface px-6 py-10 text-center shadow-[0_6px_0_var(--line)]"
+      >
+        <div className="mx-auto grid h-28 w-28 place-items-center rounded-full bg-primary-soft text-6xl" aria-hidden>
           {card.emoji}
         </div>
-        <h2 className="mt-4 text-2xl font-bold">{card.name}</h2>
+        <h2 className="mt-5 text-2xl font-bold tracking-tight">{card.name}</h2>
+        {!current && <p className="mt-1 text-muted">Is this AI?</p>}
       </div>
 
       {!current ? (
         <div className="grid grid-cols-2 gap-4">
-          <button
+          <ChoiceButton
             onClick={() => answer("ai")}
-            className="rounded-2xl bg-indigo-600 py-4 text-lg font-bold text-white hover:bg-indigo-700"
-          >
-            🤖 AI
-          </button>
-          <button
+            icon="🧠"
+            label="AI"
+            hint="Learns from examples"
+          />
+          <ChoiceButton
             onClick={() => answer("not-ai")}
-            className="rounded-2xl bg-slate-700 py-4 text-lg font-bold text-white hover:bg-slate-800"
-          >
-            ⚙️ Not AI
-          </button>
+            icon="⚙️"
+            label="Not AI"
+            hint="Same rule every time"
+          />
         </div>
       ) : (
         <div
           role="status"
-          className={`rounded-2xl border-2 p-5 ${
-            current.correct ? "border-green-300 bg-green-50" : "border-amber-300 bg-amber-50"
+          className={`animate-pop rounded-3xl border-2 p-6 ${
+            current.correct ? "border-success bg-success-soft" : "border-warn bg-warn-soft"
           }`}
         >
-          <p className="text-lg font-bold">
-            {current.correct ? "✅ " : "🤔 "}
-            {current.headline}
-          </p>
-          <p className="mt-2 text-slate-700">{current.explanation}</p>
+          <div className="flex items-start gap-3">
+            <span className="text-3xl" aria-hidden>
+              {current.correct ? "✅" : "🤔"}
+            </span>
+            <div>
+              <p className={`text-lg font-bold ${current.correct ? "text-success" : "text-warn"}`}>
+                {current.headline}
+              </p>
+              <p className="mt-1.5 text-ink">{current.explanation}</p>
+            </div>
+          </div>
           <button
             onClick={next}
             autoFocus
-            className="mt-4 rounded-xl bg-indigo-600 px-6 py-3 font-bold text-white hover:bg-indigo-700"
+            className="btn-primary mt-5 w-full rounded-2xl py-3.5 text-lg font-bold"
           >
-            {index + 1 < WHAT_IS_AI_CARDS.length ? "Next card →" : "See my results"}
+            {index + 1 < TOTAL ? "Next card →" : "See my results"}
           </button>
         </div>
       )}
@@ -102,36 +123,72 @@ export default function WhatIsAiModule() {
   );
 }
 
+function ChoiceButton({
+  onClick,
+  icon,
+  label,
+  hint,
+}: {
+  onClick: () => void;
+  icon: string;
+  label: string;
+  hint: string;
+}) {
+  return (
+    <button onClick={onClick} className="btn-secondary rounded-3xl px-3 py-5 text-center">
+      <span className="block text-3xl" aria-hidden>
+        {icon}
+      </span>
+      <span className="mt-1 block text-xl font-bold">{label}</span>
+      <span className="block text-sm text-muted">{hint}</span>
+    </button>
+  );
+}
+
 function Learn({ onStart }: { onStart: () => void }) {
   return (
-    <div className="space-y-6">
-      <p className="text-sm font-semibold text-indigo-600">Module 1</p>
-      <h1 className="text-3xl font-bold">What is AI?</h1>
-
-      <div className="space-y-4 rounded-2xl border-2 border-slate-200 bg-white p-6 text-lg">
-        <p>
-          <strong>AI</strong> (artificial intelligence) is a computer program that{" "}
-          <strong>learns from examples</strong> instead of only following rules a person wrote.
-        </p>
-        <p>
-          A normal program is like a recipe: do step 1, then step 2, the same way every time. AI is
-          more like how you learned to recognize dogs. Nobody gave you a rulebook. You just saw lots
-          of dogs.
+    <div className="mx-auto max-w-2xl space-y-7">
+      <div className="space-y-2">
+        <p className="font-semibold text-primary">Module 1 · Quick lesson</p>
+        <h1 className="text-4xl font-extrabold tracking-tight">What is AI?</h1>
+        <p className="text-lg text-muted">
+          <strong className="text-ink">AI</strong> (artificial intelligence) is a computer program
+          that <strong className="text-ink">learns from examples</strong> instead of only following
+          rules a person wrote.
         </p>
       </div>
 
-      <div className="rounded-2xl bg-indigo-50 p-6">
-        <p className="font-bold text-indigo-900">🔑 The big question to ask:</p>
-        <p className="mt-1 text-lg text-indigo-900">
-          &ldquo;Does it <strong>learn from examples</strong> to make a guess, or does it do the{" "}
-          <strong>exact same thing every time</strong>?&rdquo;
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="rounded-3xl border-2 border-line bg-surface p-6">
+          <div className="text-4xl" aria-hidden>
+            📋
+          </div>
+          <h2 className="mt-3 text-xl font-bold">Normal program</h2>
+          <p className="mt-1 text-muted">
+            Follows a recipe a person wrote: step 1, step 2, step 3. Same thing every time.
+          </p>
+        </div>
+        <div className="rounded-3xl border-2 border-primary bg-primary-soft p-6">
+          <div className="text-4xl" aria-hidden>
+            🧠
+          </div>
+          <h2 className="mt-3 text-xl font-bold">AI</h2>
+          <p className="mt-1 text-muted">
+            Studies lots of examples and finds the pattern, like how you learned what a dog looks
+            like without a rulebook.
+          </p>
+        </div>
+      </div>
+
+      <div className="rounded-3xl bg-accent-soft p-6">
+        <p className="font-bold text-accent-strong">🔑 The big question</p>
+        <p className="mt-1 text-lg font-medium">
+          Does it <strong>learn from examples</strong> to make a guess, or does it do the{" "}
+          <strong>exact same thing every time</strong>?
         </p>
       </div>
 
-      <button
-        onClick={onStart}
-        className="w-full rounded-2xl bg-indigo-600 py-4 text-lg font-bold text-white hover:bg-indigo-700"
-      >
+      <button onClick={onStart} className="btn-primary w-full rounded-2xl py-4 text-lg font-bold">
         Start sorting →
       </button>
     </div>
@@ -141,26 +198,44 @@ function Learn({ onStart }: { onStart: () => void }) {
 function Done({ results, onRestart }: { results: CardFeedback[]; onRestart: () => void }) {
   const summary = summarize(results);
   const missed = results.filter((r) => !r.correct);
+  const pct = summary.total ? (summary.correct / summary.total) * 100 : 0;
 
   return (
-    <div className="space-y-6 text-center">
-      <div className="text-6xl" aria-hidden>
-        🎉
+    <div className="mx-auto max-w-xl space-y-7 text-center">
+      <div
+        className="animate-pop mx-auto grid h-40 w-40 place-items-center rounded-full"
+        style={{ background: `conic-gradient(var(--primary) ${pct}%, var(--line) 0)` }}
+        role="img"
+        aria-label={`${summary.correct} out of ${summary.total} correct`}
+      >
+        <div className="grid h-32 w-32 place-items-center rounded-full bg-canvas">
+          <span className="text-4xl font-extrabold">
+            {summary.correct}
+            <span className="text-xl text-muted">/{summary.total}</span>
+          </span>
+        </div>
       </div>
-      <h1 className="text-3xl font-bold">
-        You got {summary.correct} out of {summary.total}!
-      </h1>
-      <p className="text-lg text-slate-600">{summary.message}</p>
+
+      <div className="space-y-2">
+        <h1 className="text-3xl font-extrabold tracking-tight">Module 1 complete! 🎉</h1>
+        <p className="text-lg text-muted">{summary.message}</p>
+      </div>
 
       {missed.length > 0 && (
-        <div className="rounded-2xl border-2 border-slate-200 bg-white p-5 text-left">
-          <p className="font-bold">Cards to remember:</p>
-          <ul className="mt-2 space-y-2">
+        <div className="rounded-3xl border-2 border-line bg-surface p-6 text-left">
+          <p className="font-bold">Cards to remember</p>
+          <ul className="mt-3 space-y-3">
             {missed.map((r) => {
               const card = WHAT_IS_AI_CARDS.find((c) => c.id === r.cardId);
               return (
-                <li key={r.cardId}>
-                  {card?.emoji} <strong>{card?.name}</strong>: {r.explanation}
+                <li key={r.cardId} className="flex gap-3">
+                  <span className="text-2xl" aria-hidden>
+                    {card?.emoji}
+                  </span>
+                  <span>
+                    <strong>{card?.name}</strong>
+                    <span className="block text-muted">{r.explanation}</span>
+                  </span>
                 </li>
               );
             })}
@@ -169,16 +244,10 @@ function Done({ results, onRestart }: { results: CardFeedback[]; onRestart: () =
       )}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-        <button
-          onClick={onRestart}
-          className="rounded-xl border-2 border-indigo-600 px-6 py-3 font-bold text-indigo-700 hover:bg-indigo-50"
-        >
+        <button onClick={onRestart} className="btn-secondary rounded-2xl px-7 py-3.5 font-bold">
           Try again
         </button>
-        <Link
-          href="/"
-          className="rounded-xl bg-indigo-600 px-6 py-3 font-bold text-white hover:bg-indigo-700"
-        >
+        <Link href="/" className="btn-primary rounded-2xl px-7 py-3.5 font-bold">
           Back to modules
         </Link>
       </div>
