@@ -29,6 +29,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 AI <span className="text-primary">Explorers</span>
               </span>
             </Link>
+            <Link href="/" className="btn-secondary rounded-xl px-4 py-2 text-sm font-bold">
+              <span aria-hidden>🏠 </span>Home
+            </Link>
           </nav>
         </header>
         <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:py-12">{children}</main>

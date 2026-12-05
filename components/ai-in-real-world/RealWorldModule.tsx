@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import LessonStepView from "@/components/lesson/LessonStepView";
+import LessonReview from "@/components/lesson/LessonReview";
 import ModuleProgress from "@/components/lesson/ModuleProgress";
 import ScoreRing from "@/components/lesson/ScoreRing";
 import { REAL_WORLD_LESSON, REAL_WORLD_TAKEAWAYS } from "@/core/modules/ai-in-real-world/lesson";
@@ -34,6 +35,12 @@ export default function RealWorldModule() {
           current={step === "learn" ? 0 : step === "match" ? 1 : 2}
           detail={step === "learn" ? `${lessonIndex + 1} of ${LESSON_COUNT}` : undefined}
         />
+      )}
+
+      {(step === "match" || step === "helper") && (
+        <div className="flex justify-end">
+          <LessonReview steps={REAL_WORLD_LESSON} />
+        </div>
       )}
 
       {step === "learn" && (

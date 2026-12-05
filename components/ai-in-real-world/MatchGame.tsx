@@ -48,67 +48,84 @@ export default function MatchGame({ onDone }: Props) {
         <p className="text-lg text-muted">Tap a company, then tap how it uses AI.</p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <div>
-          <h2 className="mb-2 text-sm font-semibold text-muted">Companies</h2>
-          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-1">
-            {COMPANY_PAIRS.map((p) => {
-              const isMatched = matched.has(p.id);
-              const isSelected = selected === p.id;
-              return (
-                <li key={p.id}>
-                  <button
-                    onClick={() => {
-                      setSelected(p.id);
-                      setFeedback(null);
-                    }}
-                    disabled={isMatched}
-                    aria-pressed={isSelected}
-                    className={`flex w-full items-center gap-2 rounded-2xl border-2 px-3 py-3 text-left font-bold transition ${
-                      isMatched
-                        ? "border-success bg-success-soft text-success"
-                        : isSelected
-                          ? "border-primary bg-primary-soft"
-                          : "border-line bg-surface hover:border-primary"
-                    }`}
-                  >
-                    <span className="text-xl" aria-hidden>
-                      {isMatched ? "✅" : p.emoji}
-                    </span>
-                    <span>{p.company}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+      <p className="text-sm font-semibold text-muted" aria-live="polite">
+        {matched.size} of {COMPANY_PAIRS.length} matched
+      </p>
 
-        <div>
-          <h2 className="mb-2 text-sm font-semibold text-muted">How it uses AI</h2>
-          <ul className="grid gap-2">
-            {uses.map((u) => {
-              const isMatched = matched.has(u.id);
-              return (
-                <li key={u.id}>
-                  <button
-                    onClick={() => pickUse(u.id)}
-                    disabled={isMatched}
-                    className={`w-full rounded-2xl border-2 px-4 py-3 text-left font-medium transition ${
-                      isMatched
-                        ? "border-success bg-success-soft opacity-70"
-                        : "border-line bg-surface hover:border-primary"
+      {/*
+        Two equal columns. Each list is a "subgrid" that shares the same 6 rows (one per card), so every company card lines up with, and is the same height as, a use card.
+      */}
+      <div className="grid grid-cols-2 grid-rows-[auto_repeat(6,minmax(0,1fr))] gap-x-3 gap-y-2.5 sm:gap-x-5">
+        <h2 id="companies-heading" className="text-sm font-semibold text-muted">
+          Companies
+        </h2>
+        <h2 id="uses-heading" className="text-sm font-semibold text-muted">
+          How it uses AI
+        </h2>
+        <ul className="col-start-1 row-span-6 row-start-2 grid grid-rows-subgrid gap-y-2.5" aria-labelledby="companies-heading">
+          {COMPANY_PAIRS.map((p) => {
+            const isMatched = matched.has(p.id);
+            const isSelected = selected === p.id;
+            return (
+              <li key={p.id} className="flex">
+                <button
+                  onClick={() => {
+                    setSelected(p.id);
+                    setFeedback(null);
+                  }}
+                  disabled={isMatched}
+                  aria-pressed={isSelected}
+                  className={`flex w-full items-center gap-3 rounded-2xl border-2 p-3 text-left transition ${
+                    isMatched
+                      ? "border-success bg-success-soft"
+                      : isSelected
+                        ? "-translate-y-0.5 border-primary bg-primary-soft shadow-[0_4px_0_var(--primary-strong)]"
+                        : "border-line bg-surface shadow-[0_4px_0_var(--line)] hover:border-primary"
+                  }`}
+                >
+                  <span
+                    className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl text-2xl ${
+                      isMatched ? "bg-success/20" : "bg-primary-soft"
                     }`}
+                    aria-hidden
                   >
-                    {isMatched && (
-                      <span className="mr-1 font-bold text-success">{u.company}:</span>
-                    )}
-                    {u.use}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+                    {isMatched ? "✅" : p.emoji}
+                  </span>
+                  <span className={`font-bold sm:text-lg ${isMatched ? "text-success" : ""}`}>{p.company}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
+        <ul className="col-start-2 row-span-6 row-start-2 grid grid-rows-subgrid gap-y-2.5" aria-labelledby="uses-heading">
+          {uses.map((u) => {
+            const isMatched = matched.has(u.id);
+            return (
+              <li key={u.id} className="flex">
+                <button
+                  onClick={() => pickUse(u.id)}
+                  disabled={isMatched}
+                  className={`flex w-full flex-col justify-center gap-1 rounded-2xl border-2 p-3 text-left text-sm font-medium transition sm:text-base ${
+                    isMatched
+                      ? "border-success bg-success-soft"
+                      : selected
+                        ? "border-dashed border-primary bg-surface hover:bg-primary-soft"
+                        : "border-line bg-surface shadow-[0_4px_0_var(--line)] hover:border-primary"
+                  }`}
+                >
+                  {isMatched && (
+                    <span className="text-xs font-bold text-success sm:text-sm">
+                      <span aria-hidden>{u.emoji} </span>
+                      {u.company}
+                    </span>
+                  )}
+                  <span>{u.use}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
       <div aria-live="polite" className="sticky bottom-4 z-10">

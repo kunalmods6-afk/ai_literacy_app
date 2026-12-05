@@ -117,7 +117,7 @@ export default function LessonStepView({ step, isLast, lastLabel, onBack, onNext
   );
 }
 
-function Visual({ visual }: { visual: LessonVisual }) {
+export function Visual({ visual }: { visual: LessonVisual }) {
   if (visual.kind === "compare") {
     return (
       <div className="grid gap-4 sm:grid-cols-2">

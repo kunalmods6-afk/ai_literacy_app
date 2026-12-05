@@ -7,6 +7,7 @@ import { gradeCard, summarize, type CardFeedback } from "@/core/modules/what-is-
 import { WHAT_IS_AI_LESSON, WHAT_IS_AI_TAKEAWAYS } from "@/core/modules/what-is-ai/lesson";
 import { useProgress } from "@/services/progress/localProgressStore";
 import LessonStepView from "@/components/lesson/LessonStepView";
+import LessonReview from "@/components/lesson/LessonReview";
 import ModuleProgress from "@/components/lesson/ModuleProgress";
 import ScoreRing from "@/components/lesson/ScoreRing";
 
@@ -73,6 +74,9 @@ export default function WhatIsAiModule() {
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <ModuleProgress parts={PARTS} current={1} />
+      <div className="flex justify-end">
+        <LessonReview steps={WHAT_IS_AI_LESSON} />
+      </div>
       <div className="space-y-2">
         <div className="flex items-center justify-between text-sm font-semibold">
           <span className="text-primary">AI or not AI?</span>
