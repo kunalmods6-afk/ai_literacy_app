@@ -1,37 +1,8 @@
 // The short lesson steps for Module 1, shown before the card sort.
-// Each step = a few sentences + an optional picture-like example + one quick-check question.
+// Each step = a few sentences + an optional example + one quick-check question (shapes in core/lesson/types.ts).
 // All text is written ahead of time. Edit the wording here; no code changes needed.
 
-export interface CheckOption {
-  id: string;
-  text: string;
-  correct: boolean;
-  /** Shown after the student picks this option. Explain WHY, not just right/wrong. */
-  feedback: string;
-}
-
-export interface QuickCheck {
-  question: string;
-  options: CheckOption[];
-}
-
-/** Optional example shown under the text. */
-export type LessonVisual =
-  | { kind: "compare"; items: { emoji: string; title: string; text: string }[] }
-  | { kind: "chips"; items: { emoji: string; label: string; detail?: string }[] }
-  | { kind: "guesses"; caption: string; items: { label: string; percent: number }[] };
-
-export interface LessonStep {
-  id: string;
-  emoji: string;
-  title: string;
-  /** Paragraphs shown before the visual. Keep each one short. */
-  body: string[];
-  visual?: LessonVisual;
-  /** Paragraphs shown after the visual (optional). */
-  after?: string[];
-  check: QuickCheck;
-}
+import type { LessonStep } from "../../lesson/types";
 
 export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
   {

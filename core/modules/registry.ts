@@ -28,7 +28,7 @@ export const MODULES: readonly ModuleInfo[] = [
     number: 2,
     title: "AI in the Real World",
     summary: "See how apps you use every day rely on AI, then design your own AI helper.",
-    available: false,
+    available: true,
   },
   {
     id: "pros-vs-cons",

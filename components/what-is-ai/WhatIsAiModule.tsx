@@ -6,10 +6,13 @@ import { WHAT_IS_AI_CARDS, type SortChoice } from "@/core/modules/what-is-ai/car
 import { gradeCard, summarize, type CardFeedback } from "@/core/modules/what-is-ai/grading";
 import { WHAT_IS_AI_LESSON, WHAT_IS_AI_TAKEAWAYS } from "@/core/modules/what-is-ai/lesson";
 import { useProgress } from "@/services/progress/localProgressStore";
-import LessonStepView from "./LessonStepView";
+import LessonStepView from "@/components/lesson/LessonStepView";
+import ModuleProgress from "@/components/lesson/ModuleProgress";
+import ScoreRing from "@/components/lesson/ScoreRing";
 
 type Step = "learn" | "sort" | "done";
 const LESSON_COUNT = WHAT_IS_AI_LESSON.length;
+const PARTS = ["Learn", "Sort"] as const;
 
 const TOTAL = WHAT_IS_AI_CARDS.length;
 
@@ -49,11 +52,12 @@ export default function WhatIsAiModule() {
     const isLast = lessonIndex === LESSON_COUNT - 1;
     return (
       <div className="mx-auto max-w-2xl space-y-6">
-        <ModuleProgress part="learn" current={lessonIndex} />
+        <ModuleProgress parts={PARTS} current={0} detail={`${lessonIndex + 1} of ${LESSON_COUNT}`} />
         <LessonStepView
           key={lessonStep.id}
           step={lessonStep}
           isLast={isLast}
+          lastLabel="Start the sorting game"
           onBack={lessonIndex > 0 ? () => setLessonIndex(lessonIndex - 1) : undefined}
           onNext={() => {
             window.scrollTo({ top: 0 });
@@ -68,7 +72,7 @@ export default function WhatIsAiModule() {
 
   return (
     <div className="mx-auto max-w-xl space-y-6">
-      <ModuleProgress part="sort" current={0} />
+      <ModuleProgress parts={PARTS} current={1} />
       <div className="space-y-2">
         <div className="flex items-center justify-between text-sm font-semibold">
           <span className="text-primary">AI or not AI?</span>
@@ -171,38 +175,13 @@ function ChoiceButton({
   );
 }
 
-function ModuleProgress({ part, current }: { part: "learn" | "sort"; current: number }) {
-  return (
-    <nav aria-label="Module progress" className="flex items-center gap-2 text-sm font-semibold">
-      <span className={part === "learn" ? "text-primary" : "text-muted"}>
-        {part === "learn" ? `Part 1: Learn (${current + 1} of ${LESSON_COUNT})` : "Part 1: Learn ✓"}
-      </span>
-      <span className="h-px flex-1 bg-line" aria-hidden />
-      <span className={part === "sort" ? "text-primary" : "text-muted"}>Part 2: Sort</span>
-    </nav>
-  );
-}
-
 function Done({ results, onRestart }: { results: CardFeedback[]; onRestart: () => void }) {
   const summary = summarize(results);
   const missed = results.filter((r) => !r.correct);
-  const pct = summary.total ? (summary.correct / summary.total) * 100 : 0;
 
   return (
     <div className="mx-auto max-w-xl space-y-7 text-center">
-      <div
-        className="animate-pop mx-auto grid h-40 w-40 place-items-center rounded-full"
-        style={{ background: `conic-gradient(var(--primary) ${pct}%, var(--line) 0)` }}
-        role="img"
-        aria-label={`${summary.correct} out of ${summary.total} correct`}
-      >
-        <div className="grid h-32 w-32 place-items-center rounded-full bg-canvas">
-          <span className="text-4xl font-extrabold">
-            {summary.correct}
-            <span className="text-xl text-muted">/{summary.total}</span>
-          </span>
-        </div>
-      </div>
+      <ScoreRing correct={summary.correct} total={summary.total} />
 
       <div className="space-y-2">
         <h1 className="text-3xl font-extrabold tracking-tight">Module 1 complete! 🎉</h1>

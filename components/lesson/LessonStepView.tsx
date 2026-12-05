@@ -1,17 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import type { LessonStep, LessonVisual } from "@/core/modules/what-is-ai/lesson";
-import { gradeCheck, type CheckFeedback } from "@/core/modules/what-is-ai/grading";
+import type { LessonStep, LessonVisual } from "@/core/lesson/types";
+import { gradeCheck, type CheckFeedback } from "@/core/lesson/grading";
 
 interface Props {
   step: LessonStep;
   isLast: boolean;
+  /** Button text on the last step, e.g. "Start the sorting game". */
+  lastLabel: string;
   onBack?: () => void;
   onNext: () => void;
 }
 
-export default function LessonStepView({ step, isLast, onBack, onNext }: Props) {
+export default function LessonStepView({ step, isLast, lastLabel, onBack, onNext }: Props) {
   const [pickedId, setPickedId] = useState<string | null>(null);
   const [result, setResult] = useState<CheckFeedback | null>(null);
 
@@ -108,7 +110,7 @@ export default function LessonStepView({ step, isLast, onBack, onNext }: Props) 
           disabled={!result}
           className="btn-primary flex-1 rounded-2xl py-3.5 text-lg font-bold disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {!result ? "Answer to continue" : isLast ? "Start the sorting game" : "Continue"}
+          {!result ? "Answer to continue" : isLast ? lastLabel : "Continue"}
         </button>
       </div>
     </div>

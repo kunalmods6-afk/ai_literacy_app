@@ -12,8 +12,8 @@ so logic stays separate from screens.
 - Push back on bad ideas. Don't just agree.
 
 ## Current stage: simple prototype
-- **In scope now:** home page + Module 1 ("What is AI?") end to end, progress saved in the browser.
-- **Not yet (don't build unless asked):** modules 2–4, pre/post quizzes, misconception engine,
+- **In scope now:** home page + Modules 1 and 2 end to end, progress saved in the browser.
+- **Not yet (don't build unless asked):** modules 3–4, pre/post quizzes, misconception engine,
   any accounts, Supabase, LLM calls, hosting/Vercel, AI_USAGE.md.
 - **No teacher accounts.** Students use the site on their own.
 - **No LLM calls** in the prototype. All activity answers and feedback are prepared ahead of time.
@@ -23,6 +23,9 @@ so logic stays separate from screens.
 2. **AI in the real world**: match companies to how they use AI, then design an AI helper for a
    school problem (pick what it does, what data it needs, what could go wrong).
 3. **Pros vs Cons**: "Should AI do this?" yes / no / only with a human checking, plus a reason.
+   Also (added by the team): "Real photo or AI-made?" pairs. The team supplies the images in
+   `public/images/real-or-ai/` with notes (source, license, AI tool, giveaway clue). No real
+   people's faces. Teach that you often can't tell by looking, so check the source.
 4. **Coding vs AI**: write rules to sort pictures and watch them break, then train a tiny
    TensorFlow.js model in the browser. Model must be very small.
 Students should spend most of their time doing, not reading.
