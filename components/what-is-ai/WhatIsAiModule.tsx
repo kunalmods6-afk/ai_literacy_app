@@ -4,14 +4,18 @@ import Link from "next/link";
 import { useState } from "react";
 import { WHAT_IS_AI_CARDS, type SortChoice } from "@/core/modules/what-is-ai/cards";
 import { gradeCard, summarize, type CardFeedback } from "@/core/modules/what-is-ai/grading";
+import { WHAT_IS_AI_LESSON, WHAT_IS_AI_TAKEAWAYS } from "@/core/modules/what-is-ai/lesson";
 import { useProgress } from "@/services/progress/localProgressStore";
+import LessonStepView from "./LessonStepView";
 
 type Step = "learn" | "sort" | "done";
+const LESSON_COUNT = WHAT_IS_AI_LESSON.length;
 
 const TOTAL = WHAT_IS_AI_CARDS.length;
 
 export default function WhatIsAiModule() {
   const [step, setStep] = useState<Step>("learn");
+  const [lessonIndex, setLessonIndex] = useState(0);
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<CardFeedback[]>([]);
   const { complete } = useProgress();
@@ -40,11 +44,31 @@ export default function WhatIsAiModule() {
     setStep("sort");
   }
 
-  if (step === "learn") return <Learn onStart={() => setStep("sort")} />;
+  if (step === "learn") {
+    const lessonStep = WHAT_IS_AI_LESSON[lessonIndex];
+    const isLast = lessonIndex === LESSON_COUNT - 1;
+    return (
+      <div className="mx-auto max-w-2xl space-y-6">
+        <ModuleProgress part="learn" current={lessonIndex} />
+        <LessonStepView
+          key={lessonStep.id}
+          step={lessonStep}
+          isLast={isLast}
+          onBack={lessonIndex > 0 ? () => setLessonIndex(lessonIndex - 1) : undefined}
+          onNext={() => {
+            window.scrollTo({ top: 0 });
+            if (isLast) setStep("sort");
+            else setLessonIndex(lessonIndex + 1);
+          }}
+        />
+      </div>
+    );
+  }
   if (step === "done") return <Done results={results} onRestart={restart} />;
 
   return (
     <div className="mx-auto max-w-xl space-y-6">
+      <ModuleProgress part="sort" current={0} />
       <div className="space-y-2">
         <div className="flex items-center justify-between text-sm font-semibold">
           <span className="text-primary">AI or not AI?</span>
@@ -74,7 +98,9 @@ export default function WhatIsAiModule() {
           {card.emoji}
         </div>
         <h2 className="mt-5 text-2xl font-bold tracking-tight">{card.name}</h2>
-        {!current && <p className="mt-1 text-muted">Is this AI?</p>}
+        {!current && (
+          <p className="mt-2 text-muted">Does it learn from examples, or follow the same rule every time?</p>
+        )}
       </div>
 
       {!current ? (
@@ -145,53 +171,15 @@ function ChoiceButton({
   );
 }
 
-function Learn({ onStart }: { onStart: () => void }) {
+function ModuleProgress({ part, current }: { part: "learn" | "sort"; current: number }) {
   return (
-    <div className="mx-auto max-w-2xl space-y-7">
-      <div className="space-y-2">
-        <p className="font-semibold text-primary">Module 1</p>
-        <h1 className="text-4xl font-extrabold tracking-tight">What is AI?</h1>
-        <p className="text-lg text-muted">
-          <strong className="text-ink">AI</strong> (artificial intelligence) is a computer program
-          that <strong className="text-ink">learns from examples</strong> instead of only following
-          rules a person wrote.
-        </p>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-3xl border-2 border-line bg-surface p-6">
-          <div className="text-4xl" aria-hidden>
-            📋
-          </div>
-          <h2 className="mt-3 text-xl font-bold">Normal program</h2>
-          <p className="mt-1 text-muted">
-            Follows a recipe a person wrote: step 1, step 2, step 3. Same thing every time.
-          </p>
-        </div>
-        <div className="rounded-3xl border-2 border-primary bg-primary-soft p-6">
-          <div className="text-4xl" aria-hidden>
-            🧠
-          </div>
-          <h2 className="mt-3 text-xl font-bold">AI</h2>
-          <p className="mt-1 text-muted">
-            Studies lots of examples and finds the pattern, like how you learned what a dog looks
-            like without a rulebook.
-          </p>
-        </div>
-      </div>
-
-      <div className="rounded-3xl bg-accent-soft p-6">
-        <p className="font-bold text-accent-strong">🔑 The big question</p>
-        <p className="mt-1 text-lg font-medium">
-          Does it <strong>learn from examples</strong> to make a guess, or does it do the{" "}
-          <strong>exact same thing every time</strong>?
-        </p>
-      </div>
-
-      <button onClick={onStart} className="btn-primary w-full rounded-2xl py-4 text-lg font-bold">
-        Start sorting
-      </button>
-    </div>
+    <nav aria-label="Module progress" className="flex items-center gap-2 text-sm font-semibold">
+      <span className={part === "learn" ? "text-primary" : "text-muted"}>
+        {part === "learn" ? `Part 1: Learn (${current + 1} of ${LESSON_COUNT})` : "Part 1: Learn ✓"}
+      </span>
+      <span className="h-px flex-1 bg-line" aria-hidden />
+      <span className={part === "sort" ? "text-primary" : "text-muted"}>Part 2: Sort</span>
+    </nav>
   );
 }
 
@@ -219,6 +207,18 @@ function Done({ results, onRestart }: { results: CardFeedback[]; onRestart: () =
       <div className="space-y-2">
         <h1 className="text-3xl font-extrabold tracking-tight">Module 1 complete! 🎉</h1>
         <p className="text-lg text-muted">{summary.message}</p>
+      </div>
+
+      <div className="rounded-3xl border-2 border-primary bg-primary-soft p-6 text-left">
+        <p className="font-bold">What you learned</p>
+        <ul className="mt-3 space-y-2">
+          {WHAT_IS_AI_TAKEAWAYS.map((t) => (
+            <li key={t} className="flex gap-2">
+              <span aria-hidden>✓</span>
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {missed.length > 0 && (

@@ -94,4 +94,20 @@ export const WHAT_IS_AI_CARDS: readonly SortCard[] = [
     explanation:
       "Each button on a remote sends one fixed signal to the TV. Press it 100 times and it does the exact same thing 100 times.",
   },
+  {
+    id: "chatbot",
+    name: "Chatbot (like ChatGPT)",
+    emoji: "💬",
+    answer: "ai",
+    explanation:
+      "Chatbots learned from huge amounts of writing, then answer by predicting which words should come next. That's AI, even though it sounds like a person.",
+  },
+  {
+    id: "elevator",
+    name: "Elevator buttons",
+    emoji: "🛗",
+    answer: "not-ai",
+    explanation:
+      "Press 5 and it goes to floor 5. It follows simple rules a person programmed and never learns anything from its riders.",
+  },
 ];

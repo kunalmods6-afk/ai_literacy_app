@@ -19,7 +19,7 @@ export const MODULES: readonly ModuleInfo[] = [
     icon: "🧠",
     number: 1,
     title: "What is AI?",
-    summary: "Find out what AI really is, then sort everyday things into AI or not AI.",
+    summary: "Learn what AI is, how it learns, and where it shows up. Then sort everyday things into AI or not AI.",
     available: true,
   },
   {
