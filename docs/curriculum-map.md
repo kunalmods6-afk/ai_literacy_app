@@ -126,7 +126,10 @@ All support is written ahead of time. There's no free-text input and nothing is 
 
 - **Quick checks aren't recorded**, so the site can't tell how well a student did on the goals
   that rely only on checks. Activity scores are saved in the browser.
-- **No pre/post quiz yet** (planned for a later stage in CLAUDE.md), so the site can't show
-  learning gains. That would be the strongest evidence for the App Challenge.
+- **The AI Basics quiz** (`/quiz/ai-basics`, content in `core/quiz/aiBasicsQuiz.ts`) is the
+  end-of-module check: 12 new scenarios, 3 per lesson, each tied to a goal above. It saves the
+  best score in the browser and suggests which lessons to review. It's only given *after* the
+  lessons, so it shows what students know, not how much they learned. Giving it before as well
+  (pre/post) would show learning gains, and CLAUDE.md lists that as a later-stage decision.
 - **Lesson 4's model training** and **Lesson 3's real-or-AI photos** are waiting on team decisions.
   Both are listed above as evidence gaps.
