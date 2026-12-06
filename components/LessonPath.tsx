@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { CURRICULUM } from "@/core/curriculum/goals";
-import type { CourseModule, ModuleInfo } from "@/core/modules/registry";
+import type { CourseModule, ModuleInfo, QuizId } from "@/core/modules/registry";
 import { useProgress } from "@/services/progress/localProgressStore";
+import { useQuizResults } from "@/services/progress/localQuizStore";
 
 interface Props {
   module: CourseModule;
@@ -66,6 +67,11 @@ export default function LessonPath({ module, number }: Props) {
             <PathStop lesson={l} state={stateOf(l)} bestScore={progress[l.id]?.bestScore} total={progress[l.id]?.total} />
           </li>
         ))}
+        {module.quizId && (
+          <li className={OFFSETS[lessons.length % OFFSETS.length]}>
+            <QuizStop quizId={module.quizId} title={`${module.title} quiz`} lessonsDone={!nextLesson} />
+          </li>
+        )}
       </ol>
     </section>
   );
@@ -136,5 +142,45 @@ function PathStop({
       </Link>
       {goals}
     </>
+  );
+}
+
+/** The trophy stop at the end of the path. Always open, but suggested after the lessons. */
+function QuizStop({ quizId, title, lessonsDone }: { quizId: QuizId; title: string; lessonsDone: boolean }) {
+  const { results } = useQuizResults();
+  const best = results[quizId];
+  const state: NodeState = best ? "done" : lessonsDone ? "next" : "open";
+
+  return (
+    <Link href={`/quiz/${quizId}`} className="group block w-fit rounded-3xl pr-3">
+      <div className="flex items-center gap-5">
+        <div className="relative shrink-0">
+          {state === "next" && (
+            <span className="absolute -top-10 left-1/2 -translate-x-1/2 rounded-xl border-2 border-line bg-surface px-3 py-1 text-xs font-black tracking-wider whitespace-nowrap text-primary uppercase">
+              Next
+            </span>
+          )}
+          <div className={`path-node path-node--${state} grid h-20 w-20 place-items-center rounded-full text-4xl`} aria-hidden>
+            🏆
+          </div>
+        </div>
+        <div className="min-w-0">
+          <p className="text-sm font-extrabold tracking-wider text-muted uppercase">Module quiz</p>
+          <h3 className="text-xl font-black tracking-tight sm:text-2xl">{title}</h3>
+          <p className="mt-0.5 hidden max-w-sm text-muted sm:block">12 questions about all four lessons. See what you know.</p>
+          <p className="mt-1 font-extrabold">
+            {best ? (
+              <span className="text-accent-strong">
+                <span aria-hidden>★ </span>Best {best.bestScore}/{best.total} · Try again
+              </span>
+            ) : lessonsDone ? (
+              <span className="text-primary">Take the quiz</span>
+            ) : (
+              <span className="text-primary">Best after the 4 lessons</span>
+            )}
+          </p>
+        </div>
+      </div>
+    </Link>
   );
 }

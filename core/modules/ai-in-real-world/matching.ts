@@ -69,18 +69,8 @@ export function checkMatch(companyId: string, useId: string): MatchResult {
   return { correct: companyId === useId, pair };
 }
 
-/**
- * Shuffles a list without changing the original. `random` is passed in so tests can
- * use a fixed sequence and get the same order every time.
- */
-export function shuffle<T>(items: readonly T[], random: () => number = Math.random): T[] {
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
+// The shuffle now lives in core/lesson/shuffle.ts so every activity can use it.
+export { shuffle } from "../../lesson/shuffle";
 
 /** Score = pairs matched on the first try. */
 export function matchScore(firstTryCorrect: ReadonlySet<string>): { correct: number; total: number } {

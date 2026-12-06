@@ -6,6 +6,9 @@
 
 export type ModuleId = "what-is-ai" | "ai-in-real-world" | "pros-vs-cons" | "coding-vs-ai";
 
+/** End-of-module quizzes. Content lives in core/quiz/. */
+export type QuizId = "ai-basics";
+
 export interface ModuleInfo {
   id: ModuleId;
   number: number;
@@ -46,7 +49,7 @@ export const MODULES: readonly ModuleInfo[] = [
     icon: "🧪",
     number: 4,
     title: "Coding vs AI",
-    summary: "Write rules, watch them break, then train a tiny AI that learns from examples.",
+    summary: "See how AI learns from examples. Then write your own rules and watch them break.",
     available: true,
   },
 ];
@@ -56,6 +59,8 @@ export interface CourseModule {
   summary: string;
   icon: string;
   lessons: readonly ModuleInfo[];
+  /** The quiz at the end of this module, if it has one. */
+  quizId?: QuizId;
 }
 
 /** For now there is one module, and the four lessons above live inside it. */
@@ -65,6 +70,7 @@ export const COURSE_MODULES: readonly CourseModule[] = [
     icon: "🤖",
     summary: "What AI is, where you meet it, when to trust it, and how it learns. Four short lessons.",
     lessons: MODULES,
+    quizId: "ai-basics",
   },
 ];
 

@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { shuffleFor } from "@/core/lesson/shuffle";
+import { useShuffleSeed } from "@/components/lesson/useShuffleSeed";
 import {
   DECISIONS,
   SCENARIOS,
@@ -22,6 +24,10 @@ export default function ScenarioGame({ onDone }: Props) {
 
   const scenario = SCENARIOS[index];
   const result = results[index];
+  // Reasons appear in a random order so the best one isn't always first.
+  // The decisions (yes / human checks / no) stay in order because they're a scale.
+  const seed = useShuffleSeed();
+  const reasons = useMemo(() => shuffleFor(scenario.reasons, scenario.id, seed), [scenario, seed]);
   const isLast = index === SCENARIOS.length - 1;
 
   function pickReason(id: string) {
@@ -108,7 +114,7 @@ export default function ScenarioGame({ onDone }: Props) {
         <fieldset className="animate-pop space-y-3" disabled={!!result}>
           <legend className="mb-3 font-bold">2. What&apos;s the best reason?</legend>
           <div className="grid gap-3">
-            {scenario.reasons.map((r) => {
+            {reasons.map((r) => {
               const wrongPick = result && r.id === reasonId && !r.best;
               const isBest = result && r.best;
               return (
