@@ -4,8 +4,10 @@
   COLOR THEMES
   Every color on the site comes from the variables below. To switch the whole site to
   another theme, change data-theme on <html> in app/layout.tsx:
-    "midnight" (current), "teal", "grape", "sky"
+    "path" (current), "midnight", "teal", "grape", "sky"
+  Role rule for "path": --accent (gold) means "finished" only. Don't use it for labels or decoration.
 */
+
 
 :root,
 [data-theme="teal"] {
@@ -89,8 +91,33 @@
   --warn-soft: #fff1cc;
 }
 
+/* Listed last so it wins over the :root default above. */
+[data-theme="path"] {
+  /* Chunky Path: white, cobalt blue, gold for finished lessons. Rounded and bright. */
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --ink: #1f2937;
+  --muted: #5b6472;
+  --line: #e3e7ee;
+  --line-edge: #c9d0db;
+  --primary: #1769d6;
+  --primary-strong: #0f4fa8;
+  --primary-soft: #e5f0ff;
+  --on-primary: #ffffff;
+  --accent: #ffc61a;
+  --accent-strong: #8a6400;
+  --accent-edge: #d9a400;
+  --accent-soft: #fff4cc;
+  --success: #237a34;
+  --success-bright: #2f9e44;
+  --success-edge: #1f6b2d;
+  --success-soft: #e6f7e9;
+  --warn: #b54708;
+  --warn-soft: #fff1e6;
+}
+
 @theme inline {
-  --font-sans: var(--font-lexend), system-ui, sans-serif;
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
@@ -115,24 +142,40 @@ body {
 }
 
 /* "Pressable" 3D buttons: a solid shadow underneath that shrinks when clicked. */
-.btn-primary {
+.btn-primary,
+.btn-success {
   background: var(--primary);
   color: var(--on-primary);
-  box-shadow: 0 4px 0 var(--primary-strong);
+  box-shadow: 0 5px 0 var(--primary-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   transition: transform 80ms, box-shadow 80ms, filter 120ms;
+}
+/* Green "Continue" after a student answers. */
+.btn-success {
+  background: var(--success-bright, var(--success));
+  color: #ffffff;
+  box-shadow: 0 5px 0 var(--success-edge, var(--success));
+}
+.btn-success:hover {
+  filter: brightness(1.06);
+}
+.btn-success:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--success-edge, var(--success));
 }
 .btn-primary:hover {
   filter: brightness(1.06);
 }
 .btn-primary:active {
-  transform: translateY(3px);
+  transform: translateY(4px);
   box-shadow: 0 1px 0 var(--primary-strong);
 }
 .btn-secondary {
   background: var(--surface);
   color: var(--ink);
   border: 2px solid var(--line);
-  box-shadow: 0 4px 0 var(--line);
+  box-shadow: 0 4px 0 var(--line-edge, var(--line));
   transition: transform 80ms, box-shadow 80ms, border-color 120ms;
 }
 .btn-secondary:hover {
@@ -140,7 +183,7 @@ body {
 }
 .btn-secondary:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--line);
+  box-shadow: 0 1px 0 var(--line-edge, var(--line));
 }
 
 :focus-visible {
@@ -167,22 +210,39 @@ body {
     animation: none;
   }
   .btn-primary,
-  .btn-secondary {
+  .btn-success,
+  .btn-secondary,
+  .path-node {
     transition: none;
   }
 }
 
-/* Star field for the home page welcome section (pure CSS, no images to download). */
-.starfield {
-  background-image:
-    radial-gradient(2px 2px at 8% 14%, var(--ink) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 22% 86%, var(--muted) 50%, transparent 51%),
-    radial-gradient(2.5px 2.5px at 47% 9%, var(--accent) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 39% 93%, var(--ink) 50%, transparent 51%),
-    radial-gradient(2px 2px at 61% 20%, var(--muted) 50%, transparent 51%),
-    radial-gradient(3px 3px at 93% 10%, var(--primary) 50%, transparent 51%),
-    radial-gradient(2px 2px at 96% 90%, var(--ink) 50%, transparent 51%),
-    radial-gradient(2.5px 2.5px at 66% 90%, var(--accent) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 55% 60%, var(--muted) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 3% 55%, var(--ink) 50%, transparent 51%);
+/* Round lesson buttons on the Modules page path. They press down like the buttons above. */
+.path-node {
+  transition: transform 80ms, box-shadow 80ms;
+}
+.path-node--done {
+  --node-edge: var(--accent-edge, var(--accent-strong));
+  background: var(--accent);
+  box-shadow: 0 6px 0 var(--node-edge);
+}
+.path-node--next {
+  --node-edge: var(--primary-strong);
+  background: var(--primary);
+  box-shadow: 0 6px 0 var(--node-edge), 0 0 0 8px var(--primary-soft);
+}
+.path-node--open {
+  --node-edge: var(--line-edge, var(--line));
+  background: var(--surface);
+  border: 3px solid var(--line);
+  box-shadow: 0 6px 0 var(--node-edge);
+}
+.path-node--locked {
+  background: var(--line);
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+a:active .path-node {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--node-edge);
 }

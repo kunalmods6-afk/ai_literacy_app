@@ -29,7 +29,7 @@ export default function LessonStepView({ step, isLast, lastLabel, onBack, onNext
         <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primary-soft text-2xl" aria-hidden>
           {step.emoji}
         </span>
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{step.title}</h1>
+        <h1 className="text-3xl font-black tracking-tight sm:text-4xl">{step.title}</h1>
       </div>
 
       <div className="space-y-3 text-lg leading-relaxed">
@@ -49,7 +49,7 @@ export default function LessonStepView({ step, isLast, lastLabel, onBack, onNext
       )}
 
       <section aria-labelledby={`${step.id}-q`} className="rounded-3xl border-2 border-line bg-surface p-5 sm:p-6">
-        <p className="text-sm font-semibold text-accent-strong">Quick check</p>
+        <p className="text-sm font-extrabold tracking-wider text-primary uppercase">Quick check</p>
         <h2 id={`${step.id}-q`} className="mt-1 text-xl font-bold">
           {step.check.question}
         </h2>
@@ -59,20 +59,21 @@ export default function LessonStepView({ step, isLast, lastLabel, onBack, onNext
             const isPicked = o.id === pickedId;
             const showAsRight = result && o.correct;
             const showAsWrong = result && isPicked && !o.correct;
+            // Chunky answer buttons: a solid "edge" underneath, colored by the result.
             const state = showAsRight
-              ? "border-success bg-success-soft"
+              ? "border-success bg-success-soft shadow-[0_4px_0_var(--success)]"
               : showAsWrong
-                ? "border-warn bg-warn-soft"
+                ? "border-warn bg-warn-soft shadow-[0_4px_0_var(--warn)]"
                 : result
-                  ? "border-line opacity-60"
-                  : "border-line hover:border-primary";
+                  ? "border-line opacity-60 shadow-[0_4px_0_var(--line)]"
+                  : "border-line bg-surface shadow-[0_4px_0_var(--line)] hover:border-primary hover:bg-primary-soft active:translate-y-1 active:shadow-none";
             return (
               <button
                 key={o.id}
                 onClick={() => pick(o.id)}
                 disabled={!!result}
                 aria-pressed={isPicked}
-                className={`flex items-start gap-3 rounded-2xl border-2 px-4 py-3 text-left font-medium transition ${state}`}
+                className={`flex items-start gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-lg font-bold transition ${state}`}
               >
                 <span className="mt-0.5 w-5 shrink-0 text-center" aria-hidden>
                   {showAsRight ? "✅" : showAsWrong ? "🤔" : "○"}
@@ -85,7 +86,7 @@ export default function LessonStepView({ step, isLast, lastLabel, onBack, onNext
 
         {result && (
           <div role="status" className="animate-pop mt-4 space-y-2">
-            <p className={`font-bold ${result.correct ? "text-success" : "text-warn"}`}>
+            <p className={`text-lg font-black ${result.correct ? "text-success" : "text-warn"}`}>
               {result.correct ? "That's right!" : "Not quite."}
             </p>
             <p>{result.feedback}</p>
@@ -108,7 +109,7 @@ export default function LessonStepView({ step, isLast, lastLabel, onBack, onNext
         <button
           onClick={onNext}
           disabled={!result}
-          className="btn-primary flex-1 rounded-2xl py-3.5 text-lg font-bold disabled:cursor-not-allowed disabled:opacity-40"
+          className={`${result ? "btn-success" : "btn-primary"} flex-1 rounded-2xl py-3.5 text-lg font-black disabled:cursor-not-allowed disabled:opacity-40`}
         >
           {!result ? "Answer to continue" : isLast ? lastLabel : "Continue"}
         </button>

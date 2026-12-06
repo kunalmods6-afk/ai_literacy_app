@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Lexend } from "next/font/google";
+import { Nunito } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 
-// Lexend was designed to make reading easier, which fits a site for middle schoolers.
-const lexend = Lexend({
-  variable: "--font-lexend",
+// Nunito: a rounded font that matches the round, chunky "path" theme and stays easy to read.
+const nunito = Nunito({
+  variable: "--font-nunito",
   subsets: ["latin"],
 });
 
@@ -16,25 +16,25 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // Change data-theme to "teal", "grape" or "sky" to switch the color scheme.
-    <html lang="en" data-theme="midnight" className={`${lexend.variable} h-full antialiased`}>
+    // Change data-theme to "midnight", "teal", "grape" or "sky" to switch the color scheme.
+    <html lang="en" data-theme="path" className={`${nunito.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        <header className="border-b border-line bg-surface/80 backdrop-blur">
-          <nav className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
-            <Link href="/" className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-lg text-on-primary">
-                🤖
+        <header className="border-b-2 border-line bg-surface">
+          <nav className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3">
+            <Link href="/" className="flex min-w-0 items-center gap-2">
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-primary text-sm font-black text-on-primary shadow-[0_3px_0_var(--primary-strong)]">
+                AI
               </span>
-              <span className="text-lg font-bold tracking-tight whitespace-nowrap">
+              <span className="text-lg font-black tracking-tight whitespace-nowrap sm:text-xl">
                 AI <span className="text-primary">Explorers</span>
               </span>
             </Link>
             <div className="flex gap-2">
-              <Link href="/" className="btn-secondary rounded-xl px-4 py-2 text-sm font-bold">
-                <span aria-hidden className="hidden sm:inline">🏠 </span>Home
+              <Link href="/" className="btn-secondary rounded-xl px-3 py-2 text-sm font-extrabold sm:px-4">
+                Home
               </Link>
-              <Link href="/modules" className="btn-secondary rounded-xl px-4 py-2 text-sm font-bold">
-                <span aria-hidden className="hidden sm:inline">📚 </span>Modules
+              <Link href="/modules" className="btn-secondary rounded-xl px-3 py-2 text-sm font-extrabold sm:px-4">
+                Modules
               </Link>
             </div>
           </nav>

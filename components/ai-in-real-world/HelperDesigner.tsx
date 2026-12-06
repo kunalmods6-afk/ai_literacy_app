@@ -64,7 +64,7 @@ export default function HelperDesigner({ onFinish }: Props) {
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <p className="text-sm font-semibold text-accent-strong">Design your AI helper: step {stageNumber} of 4</p>
+        <p className="text-sm font-extrabold tracking-wider text-primary uppercase">Design your AI helper: step {stageNumber} of 4</p>
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
           {stage === "problem" && "Pick a school problem to solve"}
           {stage === "job" && "What should your AI do?"}
