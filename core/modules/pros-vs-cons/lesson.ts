@@ -19,6 +19,7 @@ export const PROS_CONS_LESSON: readonly LessonStep[] = [
       ],
     },
     check: {
+      hint: "AI shines with huge amounts of data and a pattern to look for. Which job has both?",
       question: "Which job is AI especially good at?",
       options: [
         {
@@ -52,6 +53,7 @@ export const PROS_CONS_LESSON: readonly LessonStep[] = [
       "This is sometimes called \"hallucinating.\" The AI isn't lying on purpose. It's predicting words that sound right, whether or not they're true.",
     ],
     check: {
+      hint: "Chatbots predict words that sound right. Where could you find out if the quote is real?",
       question:
         "A chatbot gives you a quote from a book for your report, with a page number. What's the best move?",
       options: [
@@ -87,6 +89,7 @@ export const PROS_CONS_LESSON: readonly LessonStep[] = [
       "Real example: researchers found that some face recognition systems made more mistakes on people with darker skin, because they learned mostly from photos of lighter-skinned faces.",
     ],
     check: {
+      hint: "AI doesn't have feelings. So where do unfair results come from?",
       question: "Why might an AI treat some people unfairly?",
       options: [
         {
@@ -109,6 +112,31 @@ export const PROS_CONS_LESSON: readonly LessonStep[] = [
         },
       ],
     },
+    challenge: {
+      question:
+        "A voice assistant learned mostly from recordings of adults. Who will it probably understand the worst?",
+      hint: "Whose voices were missing from its data?",
+      options: [
+        {
+          id: "kids",
+          text: "Kids, because their voices sound different and were missing from the data",
+          correct: true,
+          feedback: "Right. Kids' voices are higher and they say things differently. Missing data means more mistakes for that group.",
+        },
+        {
+          id: "adults",
+          text: "Adults, because it heard them too many times",
+          correct: false,
+          feedback: "Hearing lots of adults makes it better at adults, not worse. The group it rarely heard is the one it struggles with.",
+        },
+        {
+          id: "everyone",
+          text: "Everyone the same, because computers treat everyone equally",
+          correct: false,
+          feedback: "An AI copies the patterns in its data. If a group is missing from the data, the AI does worse for that group.",
+        },
+      ],
+    },
   },
   {
     id: "privacy",
@@ -119,6 +147,7 @@ export const PROS_CONS_LESSON: readonly LessonStep[] = [
       "So treat a chatbot like a public place: don't share your full name, address, school, passwords, or photos of your friends.",
     ],
     check: {
+      hint: "Treat a chatbot like a public place. Which one would you be okay with a stranger seeing?",
       question: "Which of these is safe to type into a chatbot?",
       options: [
         {
@@ -151,6 +180,7 @@ export const PROS_CONS_LESSON: readonly LessonStep[] = [
       "For important decisions, the best choice is often a team: AI does the fast work, and a human checks it and makes the final call. In the next activity, you'll decide when that's needed.",
     ],
     check: {
+      hint: "What are essays supposed to help you get better at?",
       question: "Your friend uses AI to write every essay. What's the biggest problem?",
       options: [
         {

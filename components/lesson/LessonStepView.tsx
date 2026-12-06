@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import type { LessonStep, LessonVisual } from "@/core/lesson/types";
+import { useId, useState } from "react";
+import type { LessonStep, LessonVisual, QuickCheck } from "@/core/lesson/types";
 import { gradeCheck, type CheckFeedback } from "@/core/lesson/grading";
 
 interface Props {
@@ -54,51 +54,12 @@ export default function LessonStepView({ step, isLast, lastLabel, onBack, onNext
           {step.check.question}
         </h2>
 
-        <div className="mt-4 grid gap-3">
-          {step.check.options.map((o) => {
-            const isPicked = o.id === pickedId;
-            const showAsRight = result && o.correct;
-            const showAsWrong = result && isPicked && !o.correct;
-            // Chunky answer buttons: a solid "edge" underneath, colored by the result.
-            const state = showAsRight
-              ? "border-success bg-success-soft shadow-[0_4px_0_var(--success)]"
-              : showAsWrong
-                ? "border-warn bg-warn-soft shadow-[0_4px_0_var(--warn)]"
-                : result
-                  ? "border-line opacity-60 shadow-[0_4px_0_var(--line)]"
-                  : "border-line bg-surface shadow-[0_4px_0_var(--line)] hover:border-primary hover:bg-primary-soft active:translate-y-1 active:shadow-none";
-            return (
-              <button
-                key={o.id}
-                onClick={() => pick(o.id)}
-                disabled={!!result}
-                aria-pressed={isPicked}
-                className={`flex items-start gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-lg font-bold transition ${state}`}
-              >
-                <span className="mt-0.5 w-5 shrink-0 text-center" aria-hidden>
-                  {showAsRight ? "✅" : showAsWrong ? "🤔" : "○"}
-                </span>
-                <span>{o.text}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {result && (
-          <div role="status" className="animate-pop mt-4 space-y-2">
-            <p className={`text-lg font-black ${result.correct ? "text-success" : "text-warn"}`}>
-              {result.correct ? "That's right!" : "Not quite."}
-            </p>
-            <p>{result.feedback}</p>
-            {!result.correct && (
-              <p className="text-muted">
-                <strong className="text-ink">Best answer:</strong> {result.correctOption.text}.{" "}
-                {result.correctOption.feedback}
-              </p>
-            )}
-          </div>
-        )}
+        {!result && step.check.hint && <Hint text={step.check.hint} />}
+        <CheckOptions check={step.check} pickedId={pickedId} result={result} onPick={pick} />
+        {result && <ResultMessage result={result} />}
       </section>
+
+      {result && step.challenge && <ChallengeCard check={step.challenge} />}
 
       <div className="flex gap-3">
         {onBack && (
@@ -115,6 +76,132 @@ export default function LessonStepView({ step, isLast, lastLabel, onBack, onNext
         </button>
       </div>
     </div>
+  );
+}
+
+/** Chunky answer buttons, shared by the quick check and the bonus challenge. */
+function CheckOptions({
+  check,
+  pickedId,
+  result,
+  onPick,
+}: {
+  check: QuickCheck;
+  pickedId: string | null;
+  result: CheckFeedback | null;
+  onPick: (optionId: string) => void;
+}) {
+  return (
+    <div className="mt-4 grid gap-3">
+      {check.options.map((o) => {
+        const isPicked = o.id === pickedId;
+        const showAsRight = result && o.correct;
+        const showAsWrong = result && isPicked && !o.correct;
+        // A solid "edge" underneath each button, colored by the result.
+        const state = showAsRight
+          ? "border-success bg-success-soft shadow-[0_4px_0_var(--success)]"
+          : showAsWrong
+            ? "border-warn bg-warn-soft shadow-[0_4px_0_var(--warn)]"
+            : result
+              ? "border-line opacity-60 shadow-[0_4px_0_var(--line)]"
+              : "border-line bg-surface shadow-[0_4px_0_var(--line)] hover:border-primary hover:bg-primary-soft active:translate-y-1 active:shadow-none";
+        return (
+          <button
+            key={o.id}
+            onClick={() => onPick(o.id)}
+            disabled={!!result}
+            aria-pressed={isPicked}
+            className={`flex items-start gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-lg font-bold transition ${state}`}
+          >
+            <span className="mt-0.5 w-5 shrink-0 text-center" aria-hidden>
+              {showAsRight ? "✅" : showAsWrong ? "🤔" : "○"}
+            </span>
+            <span>{o.text}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function ResultMessage({ result }: { result: CheckFeedback }) {
+  return (
+    <div role="status" className="animate-pop mt-4 space-y-2">
+      <p className={`text-lg font-black ${result.correct ? "text-success" : "text-warn"}`}>
+        {result.correct ? "That's right!" : "Not quite."}
+      </p>
+      <p>{result.feedback}</p>
+      {!result.correct && (
+        <p className="text-muted">
+          <strong className="text-ink">Best answer:</strong> {result.correctOption.text}.{" "}
+          {result.correctOption.feedback}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** "Need a hint?" link that opens a nudge written ahead of time. Doesn't affect anything else. */
+function Hint({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  if (open) {
+    return (
+      <p role="status" className="animate-pop mt-3 rounded-2xl bg-primary-soft px-4 py-3 font-semibold">
+        <span aria-hidden>💡 </span>
+        {text}
+      </p>
+    );
+  }
+  return (
+    <button
+      onClick={() => setOpen(true)}
+      className="mt-3 text-sm font-extrabold text-primary underline-offset-4 hover:underline"
+    >
+      <span aria-hidden>💡 </span>Need a hint?
+    </button>
+  );
+}
+
+/** Optional harder question for fast finishers. Not scored and not saved. */
+function ChallengeCard({ check }: { check: QuickCheck }) {
+  const headingId = useId();
+  const [open, setOpen] = useState(false);
+  const [pickedId, setPickedId] = useState<string | null>(null);
+  const [result, setResult] = useState<CheckFeedback | null>(null);
+
+  if (!open) {
+    return (
+      <div className="animate-pop flex flex-wrap items-center justify-between gap-4 rounded-3xl border-2 border-dashed border-primary bg-primary-soft p-5">
+        <div>
+          <p className="text-sm font-extrabold tracking-wider text-primary uppercase">Bonus challenge</p>
+          <p className="font-bold">Want a harder one? It&apos;s optional and doesn&apos;t change your score.</p>
+        </div>
+        <button onClick={() => setOpen(true)} className="btn-secondary rounded-2xl px-5 py-2.5 font-black">
+          Try it
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <section aria-labelledby={headingId} className="animate-pop rounded-3xl border-2 border-primary bg-surface p-5 sm:p-6">
+      <p className="text-sm font-extrabold tracking-wider text-primary uppercase">Bonus challenge</p>
+      <h2 id={headingId} className="mt-1 text-xl font-bold">
+        {check.question}
+      </h2>
+      {!result && check.hint && <Hint text={check.hint} />}
+      <CheckOptions
+        check={check}
+        pickedId={pickedId}
+        result={result}
+        onPick={(id) => {
+          if (result) return;
+          setPickedId(id);
+          setResult(gradeCheck(check, id));
+        }}
+      />
+      {result && <ResultMessage result={result} />}
+    </section>
   );
 }
 

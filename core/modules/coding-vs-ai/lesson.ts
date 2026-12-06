@@ -27,6 +27,7 @@ export const CODING_VS_AI_LESSON: readonly LessonStep[] = [
       ],
     },
     check: {
+      hint: "Training means learning from examples. Which choice has lots of examples?",
       question: "Which of these is training an AI, not writing rules?",
       options: [
         {
@@ -59,6 +60,7 @@ export const CODING_VS_AI_LESSON: readonly LessonStep[] = [
       "Say you write the rule \"IF an email contains FREE, it's spam.\" Then your coach emails about \"free throw practice,\" and it lands in spam. Every rule you add creates new exceptions.",
     ],
     check: {
+      hint: "Rules work when the steps never change. Which problem always works the same way?",
       question: "Rules work best for which kind of problem?",
       options: [
         {
@@ -99,6 +101,7 @@ export const CODING_VS_AI_LESSON: readonly LessonStep[] = [
       "The thing that gets trained is called a model. After training, the model can make guesses about new things on its own.",
     ],
     check: {
+      hint: "Think about tests at school. Why does your teacher use new questions instead of the homework ones?",
       question: "Why do we test the model on examples it has never seen?",
       options: [
         {
@@ -122,6 +125,32 @@ export const CODING_VS_AI_LESSON: readonly LessonStep[] = [
         },
       ],
     },
+    challenge: {
+      question:
+        "A model got 100% right on its training photos, but only 55% on new photos. What happened?",
+      hint: "Think about a student who memorizes the homework answers, then sees new questions on the test.",
+      options: [
+        {
+          id: "memorized",
+          text: "It memorized the training photos instead of learning the pattern",
+          correct: true,
+          feedback:
+            "Yes. Acing the examples it already saw doesn't mean it learned. The new photos showed it can't handle the real world yet.",
+        },
+        {
+          id: "broken-test",
+          text: "The new photos must be broken",
+          correct: false,
+          feedback: "The new photos are the honest test. A big drop on new examples means the model memorized instead of learning.",
+        },
+        {
+          id: "great",
+          text: "It's a great model, since it got 100%",
+          correct: false,
+          feedback: "100% on photos it already saw doesn't count. What matters is how it does on photos it has never seen.",
+        },
+      ],
+    },
   },
   {
     id: "more-examples",
@@ -132,6 +161,7 @@ export const CODING_VS_AI_LESSON: readonly LessonStep[] = [
       "But even a well-trained model makes some mistakes. That's normal. The goal is to make it right most of the time, and to know when a human should check.",
     ],
     check: {
+      hint: "From Lesson 1: AI only knows what it was shown. What kind of photo is it missing?",
       question: "Your cat-vs-dog model keeps calling small dogs \"cat.\" What's the best fix?",
       options: [
         {

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CURRICULUM } from "@/core/curriculum/goals";
 import type { CourseModule, ModuleInfo } from "@/core/modules/registry";
 import { useProgress } from "@/services/progress/localProgressStore";
 
@@ -115,10 +116,25 @@ function PathStop({
     </div>
   );
 
+  // Learning goals sit outside the link, so opening them doesn't start the lesson.
+  const goals = (
+    <details className="mt-2 ml-[6.25rem] max-w-sm text-sm">
+      <summary className="w-fit cursor-pointer font-extrabold text-muted hover:text-primary">What you&apos;ll learn</summary>
+      <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
+        {CURRICULUM[lesson.id].goals.map((g) => (
+          <li key={g.text}>I can {g.text}.</li>
+        ))}
+      </ul>
+    </details>
+  );
+
   if (state === "locked") return <div className="opacity-80">{content}</div>;
   return (
-    <Link href={`/modules/${lesson.id}`} className="group block w-fit rounded-3xl pr-3">
-      {content}
-    </Link>
+    <>
+      <Link href={`/modules/${lesson.id}`} className="group block w-fit rounded-3xl pr-3">
+        {content}
+      </Link>
+      {goals}
+    </>
   );
 }

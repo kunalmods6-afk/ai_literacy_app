@@ -21,6 +21,7 @@ export const REAL_WORLD_LESSON: readonly LessonStep[] = [
       ],
     },
     check: {
+      hint: "Remember Lesson 1: what does an AI need so it can learn?",
       question: "Why does a streaming app keep track of what you watch?",
       options: [
         {
@@ -55,6 +56,7 @@ export const REAL_WORLD_LESSON: readonly LessonStep[] = [
       "That's the main reason companies use AI: it handles huge amounts of data quickly. It also makes mistakes sometimes, like sending a real email to your spam folder.",
     ],
     check: {
+      hint: "Could people read billions of emails? And does AI ever guess wrong?",
       question: "An email from your coach ends up in your spam folder. What happened?",
       options: [
         {
@@ -78,6 +80,32 @@ export const REAL_WORLD_LESSON: readonly LessonStep[] = [
         },
       ],
     },
+    challenge: {
+      question:
+        "A school wants an AI to flag essays that might be copied. What's the biggest risk?",
+      hint: "Remember the coach's email in the spam folder. Can this AI guess wrong too?",
+      options: [
+        {
+          id: "false-flag",
+          text: "It could wrongly flag a student who wrote their own essay, so a teacher should check",
+          correct: true,
+          feedback:
+            "Exactly. AI makes mistakes, and here a mistake could get an honest student in trouble. A human should check before anything happens.",
+        },
+        {
+          id: "slow",
+          text: "It will be too slow to check all the essays",
+          correct: false,
+          feedback: "Speed is AI's strength. It can check every essay fast. The real risk is a wrong guess about a real person.",
+        },
+        {
+          id: "no-risk",
+          text: "There's no risk, because AI doesn't make mistakes",
+          correct: false,
+          feedback: "Like the spam filter, this AI will sometimes guess wrong. That's why a person should look before deciding.",
+        },
+      ],
+    },
   },
   {
     id: "studying",
@@ -88,6 +116,7 @@ export const REAL_WORLD_LESSON: readonly LessonStep[] = [
       "But if AI does your homework for you, you don't learn anything, and it might be wrong. Always follow your teacher's rules about using AI.",
     ],
     check: {
+      hint: "Which choice keeps YOU doing the thinking, and checks the AI's work?",
       question: "Which is the smartest way to use AI to get ready for a science test?",
       options: [
         {
@@ -134,6 +163,7 @@ export const REAL_WORLD_LESSON: readonly LessonStep[] = [
       "Heads up: many AI tools require you to be at least 13, and some need a parent's permission. Ask an adult before signing up for one.",
     ],
     check: {
+      hint: "The word mixes \"vibe\" (an idea or feeling) and \"coding.\" Who writes the code?",
       question: "What is vibecoding?",
       options: [
         {

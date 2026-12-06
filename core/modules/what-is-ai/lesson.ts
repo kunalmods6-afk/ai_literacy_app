@@ -15,6 +15,7 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
       "AI is a computer program that learns from examples. Then it uses what it learned to guess about new things.",
     ],
     check: {
+      hint: "Look at the second sentence again. What does AI learn from?",
       question: "Your turn: which one best describes AI?",
       options: [
         {
@@ -63,6 +64,7 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
       ],
     },
     check: {
+      hint: "Picture cats sleeping, jumping, and hiding in a box. Could one list of rules fit every one?",
       question: "Try it: you want a computer to spot cats in photos. Why is writing rules for this so hard?",
       options: [
         {
@@ -107,6 +109,7 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
       "AI is only as good as its data. Lots of different examples? Good guesses. Too few, or all the same kind? Bad guesses.",
     ],
     check: {
+      hint: "AI can only learn from what's in its data. What kind of dog was missing from these photos?",
       question:
         "Predict: an AI learned what dogs look like only from photos of golden retrievers. What will probably happen?",
       options: [
@@ -131,6 +134,31 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
         },
       ],
     },
+    challenge: {
+      question:
+        "Two photo apps learned to spot dogs. App A saw 1,000 photos of one breed. App B saw 1,000 photos of 50 breeds. Which will do better with your friend's poodle?",
+      hint: "Both saw the same number of photos. What else is different?",
+      options: [
+        {
+          id: "app-b",
+          text: "App B, because its examples had more variety",
+          correct: true,
+          feedback: "Yes! Same amount of data, but App B saw many kinds of dogs. Variety matters as much as amount.",
+        },
+        {
+          id: "app-a",
+          text: "App A, because it became an expert on one breed",
+          correct: false,
+          feedback: "App A only knows one breed. A poodle looks different, so App A has no pattern for it.",
+        },
+        {
+          id: "same",
+          text: "They'll do the same, because both saw 1,000 photos",
+          correct: false,
+          feedback: "The amount is the same, but the variety isn't. App B saw poodle-like dogs. App A didn't.",
+        },
+      ],
+    },
   },
   {
     id: "guesses",
@@ -150,6 +178,7 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
     },
     after: ["The top guess is usually right. But AI can be sure and still be wrong. So check answers that matter."],
     check: {
+      hint: "AI guesses from patterns. Can a guess be wrong even when it sounds sure?",
       question: "A homework chatbot gives you an answer. It sounds very sure. What should you do?",
       options: [
         {
@@ -189,6 +218,7 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
     },
     after: ["Chatbots like ChatGPT learned from tons of writing. They write by guessing which word comes next."],
     check: {
+      hint: "Is YouTube making something new, or choosing something for you?",
       question: "YouTube picks your next video. Which job is that?",
       options: [
         {
@@ -226,6 +256,7 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
       "Next up: sort real things into AI or not AI. For each one, ask: does it learn from examples, or follow the same rule every time?",
     ],
     check: {
+      hint: "Has a chatbot ever tasted food? Where did it learn to talk like that?",
       question: "A chatbot says \"I love pizza!\" What's really going on?",
       options: [
         {

@@ -12,6 +12,8 @@ export interface CheckOption {
 export interface QuickCheck {
   question: string;
   options: CheckOption[];
+  /** Optional nudge for students who are stuck ("Need a hint?"). Points the way, never gives the answer. */
+  hint?: string;
 }
 
 /** Optional example shown under the text. */
@@ -30,4 +32,6 @@ export interface LessonStep {
   /** Paragraphs shown after the visual (optional). */
   after?: string[];
   check: QuickCheck;
+  /** Optional harder bonus question for fast finishers, shown after the main check. Not scored or saved. */
+  challenge?: QuickCheck;
 }
