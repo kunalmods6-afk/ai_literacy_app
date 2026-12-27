@@ -4,15 +4,20 @@
 // in one database row that must stay under 20,000 bytes (supabase/migrations/0001_accounts.sql).
 // 145 lessons in this format is about 2.5 KB.
 
+import type { ProgressMap } from "../progress/progress";
+
 export type CourseProgress = Record<string, [best: number, total: number]>;
 
 // Lesson ids like "7.3", plus "7.q" for a module check.
 const LESSON_ID = /^\d{1,2}\.(\d{1,2}|q)$/;
 
+/** Compared as a percentage, because a lesson can gain or lose questions after someone finished it. */
+const better = (a: readonly [number, number], b: readonly [number, number]) => a[0] * b[1] > b[0] * a[1];
+
+/** Keeps the best result. A retake can never make it worse. */
 export function recordLesson(progress: CourseProgress, lessonId: string, score: number, total: number): CourseProgress {
   const prev = progress[lessonId];
-  const best = prev ? Math.max(prev[0], score) : score;
-  return { ...progress, [lessonId]: [best, total] };
+  return prev && better(prev, [score, total]) ? progress : { ...progress, [lessonId]: [score, total] };
 }
 
 export function isLessonDone(progress: CourseProgress, lessonId: string): boolean {
@@ -44,13 +49,19 @@ export function mergeCourseProgress(a: CourseProgress, b: CourseProgress): Cours
   const out: CourseProgress = { ...a };
   for (const [id, value] of Object.entries(b)) {
     const mine = out[id];
-    if (!mine || value[0] > mine[0]) out[id] = value;
+    if (!mine || better(value, mine)) out[id] = value;
   }
   return out;
 }
 
-/** How many course lessons are finished, and how many with every point (module checks not counted). */
-export function lessonCounts(progress: CourseProgress): { lessons: number; perfect: number } {
-  const lessons = Object.entries(progress).filter(([id]) => !id.endsWith(".q"));
-  return { lessons: lessons.length, perfect: lessons.filter(([, [best, total]]) => total > 0 && best === total).length };
+/**
+ * How many lessons are finished, and how many with every point. `basics` is Module 1's saved
+ * progress. Module checks don't count.
+ */
+export function lessonCounts(basics: ProgressMap, progress: CourseProgress): { lessons: number; perfect: number } {
+  const scores = [
+    ...Object.values(basics).flatMap((p) => (p?.completed ? [[p.bestScore, p.total]] : [])),
+    ...Object.entries(progress).flatMap(([id, score]) => (id.endsWith(".q") ? [] : [score])),
+  ];
+  return { lessons: scores.length, perfect: scores.filter(([best, total]) => total > 0 && best === total).length };
 }

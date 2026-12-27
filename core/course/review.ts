@@ -2,17 +2,23 @@
 // lessons. Answering them again later ("retrieval practice") helps the ideas stick, and no extra
 // content has to be written. Saved in course progress under "<module>.q", e.g. "7.q".
 
-import type { ChoiceRound, CourseModuleDef } from "./types";
+import type { ChoiceRound, CourseLesson } from "./types";
 
 export function moduleCheckId(moduleNumber: number): string {
   return `${moduleNumber}.q`;
 }
 
-/** Every learn-step question from the module, labeled with the lesson it came from. */
-export function moduleCheckRounds(m: CourseModuleDef): ChoiceRound[] {
-  return m.lessons.flatMap((l) =>
+/** A question that remembers which lesson it came from. */
+export interface LessonRound extends ChoiceRound {
+  lessonId: string;
+}
+
+/** Every learn-step question from these lessons, for a module check or unit practice. */
+export function lessonRounds(lessons: readonly Pick<CourseLesson, "id" | "title" | "steps">[]): LessonRound[] {
+  return lessons.flatMap((l) =>
     l.steps.map((s) => ({
       id: `${l.id}-${s.id}`,
+      lessonId: l.id,
       emoji: s.emoji,
       setup: `From Lesson ${l.id}: ${l.title}`,
       check: s.check,
@@ -25,18 +31,25 @@ export function passedCheck(best: number, total: number): boolean {
   return total > 0 && best / total >= 0.8;
 }
 
-/** A practice question tagged with the lesson it came from, so practice can use only finished lessons. */
-export interface PracticeRound extends ChoiceRound {
-  lessonId: string;
+/** Under two thirds right means a lesson is worth another look. */
+export function needsReview(correct: number, total: number): boolean {
+  return correct * 3 < total * 2;
 }
 
-/** Every learn-step question from these modules, for unit practice. */
-export function practiceRounds(modules: readonly CourseModuleDef[]): PracticeRound[] {
-  return modules.flatMap((m) => moduleCheckRounds(m).map((r) => ({ ...r, lessonId: r.id.split("-")[0] })));
+/** How each lesson went, in course order. `missed` lists the ids of the questions answered wrong. */
+export function scoreByLesson(rounds: readonly LessonRound[], missed: readonly string[]): { lessonId: string; correct: number; total: number }[] {
+  const rows = new Map<string, { lessonId: string; correct: number; total: number }>();
+  for (const r of rounds) {
+    const row = rows.get(r.lessonId) ?? { lessonId: r.lessonId, correct: 0, total: 0 };
+    row.total += 1;
+    if (!missed.includes(r.id)) row.correct += 1;
+    rows.set(r.lessonId, row);
+  }
+  return [...rows.values()].sort((a, b) => a.lessonId.localeCompare(b.lessonId, "en", { numeric: true }));
 }
 
 /** Picks up to `count` questions from finished lessons, in a random order from the seed. */
-export function pickPractice(rounds: readonly PracticeRound[], doneLessonIds: ReadonlySet<string>, count: number, random: () => number): PracticeRound[] {
+export function pickPractice(rounds: readonly LessonRound[], doneLessonIds: ReadonlySet<string>, count: number, random: () => number): LessonRound[] {
   const pool = rounds.filter((r) => doneLessonIds.has(r.lessonId));
   const copy = [...pool];
   for (let i = copy.length - 1; i > 0; i--) {

@@ -16,7 +16,7 @@ export const MODULE_5: CourseModuleDef = {
       title: "Your Data Trail",
       icon: "👣",
       summary: "Follow a pretend student's day and see the data apps collect.",
-      goals: ["describe what data apps collect in a normal day", "choose privacy settings that protect you"],
+      goals: ["describe what data apps collect in a normal day", "choose privacy settings that protect them"],
       steps: [
         step(
           "trail",

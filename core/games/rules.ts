@@ -8,34 +8,40 @@ const clamp = (n: number, lo = 0, hi = 100) => Math.min(hi, Math.max(lo, n));
 /** The score you need to reach the goal. */
 export const TARGET: Record<GameKind, number> = { run: 65, tune: 70, train: 95, rush: 75, trust: 65, case: 70 };
 
-export const KIND_INFO: Record<GameKind, { name: string; skill: string; how: string[] }> = {
+export const KIND_INFO: Record<GameKind, { name: string; skill: string; /** The color: each kind of game borrows one unit's. */ unit: number; how: string[] }> = {
   run: {
     name: "Run it",
+    unit: 1,
     skill: "Weigh speed against risk",
     how: ["Five turns. Each one brings something to decide.", "Your choice moves three numbers: progress, trust and risk.", "Risk is the chance that something goes wrong that turn. Low is good."],
   },
   tune: {
     name: "Set the dial",
+    unit: 2,
     skill: "Balance misses and false alarms",
     how: ["Five days. The AI gives everything a suspicion score from 0 to 100.", "You set the line. Anything at or above it sets off the alarm.", "Read the day's news, move the line, then see what got caught."],
   },
   train: {
     name: "Train it",
+    unit: 3,
     skill: "Choose good training data",
     how: ["Three rounds, with 8 packs of examples to hand out in each.", "After each round, a test shows how well the AI does for every group.", "Your score counts the average and the group that does worst."],
   },
   rush: {
     name: "Beat the clock",
+    unit: 4,
     skill: "Spot it fast",
     how: ["Twelve cards, 75 seconds.", "Send each card to one of the two piles.", "The clock stops while you read about a miss."],
   },
   trust: {
     name: "Trust or doubt",
+    unit: 5,
     skill: "Know how sure to be",
     how: ["Seven answers from an AI. Some are right and some aren't.", "Decide if you believe it, then say how sure you are.", "Being sure pays more when you're right and costs more when you're wrong."],
   },
   case: {
     name: "Crack the case",
+    unit: 6,
     skill: "Check before you believe",
     how: ["Three cases, but only six checks for all of them.", "Spend checks to find clues, then give your verdict.", "Look into every case at least once for bonus points."],
   },

@@ -219,14 +219,15 @@ export const MODULE_24: CourseModuleDef = {
       activityTitle: "Watch for the dip",
       activity: {
         kind: "sim",
-        prompt: "Each frame shows a star's brightness over time. ⭐ = normal brightness, 🔅 = dimmer. Step through.",
+        prompt: "Each dot is one measurement of how bright a star looked. Step through three stars and watch for a dip.",
         sim: {
           type: "stepper",
+          picture: "starlight",
           frames: [
-            { title: "Star A: steady", text: "Brightness stays the same. No sign of a planet.", grid: ["⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐"] },
-            { title: "Star B: a dip", text: "Brightness drops briefly, then returns. Something may have passed in front!", grid: ["⭐ ⭐ ⭐ 🔅 🔅 ⭐ ⭐ ⭐"] },
-            { title: "Star B again: it repeats", text: "The same dip happens again later, after the same amount of time. A repeating dip is a strong sign of an orbiting planet.", grid: ["⭐ 🔅 🔅 ⭐ ⭐ ⭐ 🔅 🔅"] },
-            { title: "Star C: random flicker", text: "Brightness jumps around without a pattern. Could be the star itself or noise in the telescope, not a planet.", grid: ["⭐ 🔅 ⭐ ⭐ 🔅 🔅 🔅 ⭐"] },
+            { title: "Star A: steady", text: "The brightness stays the same. No sign of a planet." },
+            { title: "Star B: a dip", text: "The brightness drops for a short time, then returns. Something may have passed in front!" },
+            { title: "Star B again: it repeats", text: "The same dip keeps coming back after the same amount of time. A repeating dip is a strong sign of an orbiting planet." },
+            { title: "Star C: random flicker", text: "The brightness jumps around without a pattern. That could be the star itself or noise in the telescope, not a planet." },
           ],
         },
         questions: [
@@ -285,7 +286,7 @@ export const MODULE_24: CourseModuleDef = {
         prompt: "Is each made-up AI finding ready to treat as fact, or does it still need testing?",
         bins: [
           { id: "test", label: "Needs testing", emoji: "🧪" },
-          { id: "ready", label: "Tested and confirmed", emoji: "✅" },
+          { id: "ready", label: "Tested and confirmed", emoji: "📋" },
         ],
         items: [
           { id: "drug", emoji: "💊", text: "AI suggests a new medicine that might work", bin: "test", why: "Medicines need years of safety testing." },

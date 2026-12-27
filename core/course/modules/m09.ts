@@ -112,15 +112,17 @@ export const MODULE_9: CourseModuleDef = {
       activityTitle: "Watch clusters form",
       activity: {
         kind: "sim",
-        prompt: "Each dot is a student's favorite activity time: ⚪ unsorted. Step through clustering into 2 groups.",
+        prompt: "Each dot is a student who plays an instrument, placed by when they practice and for how long. Step through how an AI finds 2 groups.",
         sim: {
           type: "stepper",
+          picture: "clusters",
           frames: [
-            { title: "The data", text: "Dots with no labels. Can you already see groups?", grid: ["⚪ ⚪ ⬜ ⬜ ⬜", "⚪ ⚪ ⬜ ⬜ ⬜", "⬜ ⬜ ⬜ ⬜ ⬜", "⬜ ⬜ ⬜ ⚪ ⚪", "⬜ ⬜ ⬜ ⚪ ⚪"] },
-            { title: "Step 1: drop 2 centers at random", text: "⭐ and 🌟 are the starting centers. They're in bad spots for now.", grid: ["⚪ ⚪ ⬜ ⬜ ⬜", "⚪ ⚪ ⭐ ⬜ ⬜", "⬜ ⬜ ⬜ 🌟 ⬜", "⬜ ⬜ ⬜ ⚪ ⚪", "⬜ ⬜ ⬜ ⚪ ⚪"] },
-            { title: "Step 2: join the nearest center", text: "Each dot joins its closest center: 🔵 for ⭐, 🟣 for 🌟.", grid: ["🔵 🔵 ⬜ ⬜ ⬜", "🔵 🔵 ⭐ ⬜ ⬜", "⬜ ⬜ ⬜ 🌟 ⬜", "⬜ ⬜ ⬜ 🟣 🟣", "⬜ ⬜ ⬜ 🟣 🟣"] },
-            { title: "Step 3: move each center to the middle", text: "Each center moves to the middle of its group. Then the dots check again; none switch, so we're done.", grid: ["🔵 🔵 ⬜ ⬜ ⬜", "🔵 ⭐ ⬜ ⬜ ⬜", "⬜ ⬜ ⬜ ⬜ ⬜", "⬜ ⬜ ⬜ 🌟 🟣", "⬜ ⬜ ⬜ 🟣 🟣"] },
-            { title: "Done: 2 clusters", text: "The AI found two groups. A person looks and says: \"The blue group likes mornings, the purple group likes evenings.\"", grid: ["🔵 🔵 ⬜ ⬜ ⬜", "🔵 🔵 ⬜ ⬜ ⬜", "⬜ ⬜ ⬜ ⬜ ⬜", "⬜ ⬜ ⬜ 🟣 🟣", "⬜ ⬜ ⬜ 🟣 🟣"] },
+            { title: "The data", text: "Dots with no labels. Can you already see groups?" },
+            { title: "Step 1: drop 2 centers at random", text: "Centers 1 and 2 land anywhere. They're in bad spots for now." },
+            { title: "Step 2: join the nearest center", text: "Each dot joins whichever center is closer. With the centers in bad spots, a few dots end up in the wrong group." },
+            { title: "Step 3: move each center to the middle", text: "Each center moves to the middle of the dots that joined it." },
+            { title: "Repeat until nothing changes", text: "The dots check again, and 3 of them switch. The centers move once more. Now no dot wants to switch, so it's done." },
+            { title: "Done: 2 clusters", text: "The AI found two groups. A person looks and says, \"Group 1 likes mornings. Group 2 likes evenings.\"" },
           ],
         },
         questions: [

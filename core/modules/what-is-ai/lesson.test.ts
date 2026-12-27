@@ -16,12 +16,4 @@ describe("lesson content", () => {
       for (const o of opts) expect(o.feedback.length).toBeGreaterThan(0);
     },
   );
-
-  it("guess percentages add up to 100", () => {
-    for (const step of WHAT_IS_AI_LESSON) {
-      if (step.visual?.kind !== "guesses") continue;
-      const sum = step.visual.items.reduce((t, i) => t + i.percent, 0);
-      expect(sum).toBe(100);
-    }
-  });
 });

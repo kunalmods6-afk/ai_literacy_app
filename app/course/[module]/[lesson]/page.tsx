@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CourseLessonRunner from "@/components/course/CourseLessonRunner";
+import LessonExtras from "@/components/lesson/LessonExtras";
 import { COURSE, getLesson, getModule, nextLessonAfter } from "@/core/course/catalog";
 import { GLOSSARY } from "@/core/course/glossary";
+import { courseShape } from "@/core/course/outline";
+import { activityPictures } from "@/core/course/pictures";
+import { playAfter } from "@/core/course/playNext";
 
 // One lesson from Modules 2-30. Only this lesson's content is sent to the browser.
 
@@ -29,12 +33,16 @@ export default async function LessonPage({ params }: PageProps<"/course/[module]
   const found = find(module, lesson);
   if (!found) notFound();
   return (
-    <CourseLessonRunner
-      lesson={found.l}
-      moduleNumber={found.m.number}
-      moduleTitle={found.m.title}
-      next={nextLessonAfter(found.m.number, found.l.number)}
-      words={GLOSSARY.filter((g) => g.lesson === found.l.id)}
-    />
+    <LessonExtras lesson={found.l.id} steps={found.l.steps} alsoDraw={activityPictures(found.l.activity)}>
+      <CourseLessonRunner
+        lesson={found.l}
+        moduleNumber={found.m.number}
+        moduleTitle={found.m.title}
+        next={nextLessonAfter(found.m.number, found.l.number)}
+        shape={courseShape()}
+        words={GLOSSARY.filter((g) => g.lesson === found.l.id)}
+        play={playAfter(found.l.id)}
+      />
+    </LessonExtras>
   );
 }

@@ -49,7 +49,7 @@ export default async function SummaryPage({ params }: PageProps<"/course/[module
           </Link>
         </div>
       </PageBanner>
-      <div className="mx-auto max-w-3xl space-y-5">
+      <div className="mx-auto max-w-3xl space-y-5 print:max-w-none">
       {m.lessons.map((l) => {
         const words = GLOSSARY.filter((g) => g.lesson === l.id);
         return (
@@ -57,16 +57,13 @@ export default async function SummaryPage({ params }: PageProps<"/course/[module
             <h2 id={`sum-${l.id}`} className="text-xl">
               <span className="text-primary">{l.id}</span> {l.title}
             </h2>
-            <ul className="space-y-1.5">
+            <ul className="list-disc space-y-1.5 pl-5 marker:text-primary">
               {l.takeaways.map((t) => (
-                <li key={t} className="flex gap-3">
-                  <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                  <span>{t}</span>
-                </li>
+                <li key={t}>{t}</li>
               ))}
             </ul>
             {words.length > 0 && (
-              <dl className="space-y-1 border-t-2 border-line pt-4">
+              <dl className="space-y-1 border-t border-line pt-4">
                 {words.map((w) => (
                   <div key={w.term}>
                     <dt className="inline font-black">{w.term}: </dt>

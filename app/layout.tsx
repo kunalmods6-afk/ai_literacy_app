@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk } from "next/font/google";
 import Link from "next/link";
-import { ViewTransition } from "react";
+import { Suspense, ViewTransition } from "react";
 import AccountBadge from "@/components/accounts/AccountBadge";
 import SiteNav from "@/components/SiteNav";
 import ThemePicker from "@/components/ThemePicker";
+import TourStrip from "@/components/tour/TourStrip";
 import Wordmark from "@/components/Wordmark";
 import "./globals.css";
 
@@ -25,8 +26,10 @@ const FOOTER_LINKS = [
   {
     title: "Learn",
     links: [
+      { href: "/tour", label: "AI in one hour" },
       { href: "/modules", label: "All modules" },
       { href: "/games", label: "Games" },
+      { href: "/lab", label: "AI Lab" },
       { href: "/daily", label: "Daily challenge" },
       { href: "/glossary", label: "Glossary" },
     ],
@@ -53,10 +56,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // Themes live in app/globals.css: "daylight" (default) and "ink".
     <html lang="en" data-theme="daylight" className={`${hanken.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
-        {/* Runs before the first paint: apply the saved theme so the page never flashes the wrong one. */}
+        {/* Runs before the first paint: the saved theme, and whether this student has started (the home page
+            looks different then), so neither flashes the wrong one. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("alzara-theme");if(t&&/^(ink|daylight)$/.test(t))document.documentElement.dataset.theme=t}catch(e){}})()`,
+            __html: `(function(){try{var t=localStorage.getItem("alzara-theme");if(t&&/^(ink|daylight)$/.test(t))document.documentElement.dataset.theme=t;var g=function(k){return localStorage.getItem(k)||""};if(/completed":true/.test(g("ai-literacy-progress-v1"))||/\\[/.test(g("ai-literacy-course-v1"))||/\\d\\.\\d/.test(g("ai-literacy-places-v1")))document.documentElement.dataset.returning=""}catch(e){}})()`,
           }}
         />
       </head>
@@ -68,26 +72,33 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <header className="sticky top-0 z-40 border-b border-line bg-canvas">
-          <nav aria-label="Main" className="mx-auto max-w-6xl px-5 sm:px-8">
+          <nav aria-label="Main" className="mx-auto max-w-[76rem] px-5 sm:px-8">
             <div className="flex h-16 items-center justify-between gap-3">
               <Link href="/" aria-label="Alzara home" className="shrink-0">
                 <Wordmark />
               </Link>
               <SiteNav className="hidden h-full md:flex" />
-              <AccountBadge />
+              <div className="flex items-center gap-1.5">
+                <SiteNav part="home" className="md:hidden" />
+                <AccountBadge />
+              </div>
             </div>
-            {/* Phones: the same buttons on their own row, scrolling sideways if they don't fit. */}
-            <SiteNav className="no-scrollbar -mx-5 h-11 overflow-x-auto px-3 md:hidden" />
+            {/* Phones: the other buttons on their own row, scrolling sideways only if the text is made bigger. */}
+            <SiteNav part="rest" className="no-scrollbar -mx-5 h-11 justify-between overflow-x-auto px-3 md:hidden" />
           </nav>
         </header>
-        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 outline-none sm:px-8 sm:py-12">
+        {/* Only the browser can see the address, so this part waits for it. */}
+        <Suspense fallback={null}>
+          <TourStrip />
+        </Suspense>
+        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[76rem] flex-1 px-5 py-10 outline-none sm:px-8 sm:py-12">
           {/* Page changes dissolve into the next page ("page" animation in app/globals.css). */}
           <ViewTransition update="page" default="none">
             <div>{children}</div>
           </ViewTransition>
         </main>
         <footer className="mt-16 border-t border-line bg-canvas">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+          <div className="mx-auto grid max-w-[76rem] gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_repeat(3,1fr)]">
             <div className="space-y-4">
               <div>
                 <Wordmark />

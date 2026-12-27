@@ -112,21 +112,21 @@ export const MODULE_23: CourseModuleDef = {
       activityTitle: "Recommend a show",
       activity: {
         kind: "predict",
-        prompt: "Use this made-up table of who liked which shows (👍 liked, 👎 didn't, ❔ hasn't watched).",
+        prompt: "Use this made-up table of who liked which shows. A question mark means they haven't watched it yet.",
         rounds: [
           round(
             "you",
             "🧑",
             "You liked Space Pals and Robot Rumble. Who has tastes most like yours?",
-            check("Who matches you best?", "Look for the same thumbs.", ["Ava, who also liked both", "Right. Same likes = similar taste."], ["Ben, who disliked both", "Ben's tastes are the opposite of yours."]),
-            { kind: "chips", items: [{ emoji: "👩", label: "Ava", detail: "Space Pals 👍 · Robot Rumble 👍 · Dragon Bakery 👍" }, { emoji: "👦", label: "Ben", detail: "Space Pals 👎 · Robot Rumble 👎 · Dragon Bakery 👍" }, { emoji: "🧑", label: "You", detail: "Space Pals 👍 · Robot Rumble 👍 · Dragon Bakery ❔" }] },
+            check("Who matches you best?", "Look for the row that matches yours.", ["Ava, who also liked both", "Right. Same likes = similar taste."], ["Ben, who disliked both", "Ben's tastes are the opposite of yours."]),
+            "tastes",
           ),
           round(
             "suggest",
             "🍿",
             "Ava liked Dragon Bakery. You haven't seen it.",
             check("Will the app recommend Dragon Bakery to you?", "Your match liked it.", ["Probably yes: your closest match liked it", "You and Ava like the same things, so her favorites are good guesses for you."], ["No, because Ben is the one who liked it", "Ben's taste doesn't match yours; Ava's does."]),
-            { kind: "chips", items: [{ emoji: "👩", label: "Ava", detail: "Dragon Bakery 👍" }] },
+            "tastes",
           ),
           round("bubble", "🫧", "You only ever watch shows the app recommends.", check("What might happen?", "Remember feed bubbles.", ["You might see less variety over time", "Right. Search for new things sometimes."], ["You'll see every kind of show there is", "Recommendations tend to narrow over time."])),
           round("new", "🆕", "A brand-new show has zero ratings.", check("Can \"people like you\" recommend it?", "No ratings yet.", ["Not yet. That's the cold-start problem", "With no ratings, there's nobody to match you with, so apps look at the genre instead."], ["Yes, easily, since it's a brand-new show", "Without ratings, there's no one to match."])),
@@ -179,18 +179,13 @@ export const MODULE_23: CourseModuleDef = {
       activityTitle: "Seeds and worlds",
       activity: {
         kind: "sim",
-        prompt: "The rules: 🌊 water at the edges, ⛰️ mountains in the middle, 🌲 trees next to water. Step through different seeds.",
+        prompt: "The rules never change: water at the edges, mountains up high, trees near water. Try different seeds, then go back to one you've already seen.",
         sim: {
-          type: "stepper",
-          frames: [
-            { title: "Seed 42", text: "An island with a mountain in the middle.", grid: ["🌊 🌊 🌊 🌊 🌊", "🌊 🌲 🟩 🌲 🌊", "🌊 🟩 ⛰️ 🟩 🌊", "🌊 🌲 🟩 🌲 🌊", "🌊 🌊 🌊 🌊 🌊"] },
-            { title: "Seed 7", text: "Different seed, different details, same rules.", grid: ["🌊 🌊 🌊 🌊 🌊", "🌊 🌲 ⛰️ ⛰️ 🌊", "🌊 🟩 ⛰️ 🟩 🌊", "🌊 🌊 🌲 🌲 🌊", "🌊 🌊 🌊 🌊 🌊"] },
-            { title: "Seed 42 again", text: "Back to seed 42: exactly the same island as the first time.", grid: ["🌊 🌊 🌊 🌊 🌊", "🌊 🌲 🟩 🌲 🌊", "🌊 🟩 ⛰️ 🟩 🌊", "🌊 🌲 🟩 🌲 🌊", "🌊 🌊 🌊 🌊 🌊"] },
-            { title: "Seed 1999", text: "Water flows into the middle, making a lake. Trees still grow by water.", grid: ["🌊 🌊 🌊 🌊 🌊", "🌊 🌲 🌲 ⛰️ 🌊", "🌊 🌲 🌊 🌲 🌊", "🌊 ⛰️ 🌲 🟩 🌊", "🌊 🌊 🌊 🌊 🌊"] },
-          ],
+          type: "world",
+          seeds: [42, 7, 1999],
         },
         questions: [
-          round("same", "🔁", "Seed 42 made the same island twice.", check("Why?", "Same seed.", ["The same seed always gives the same world", "The numbers aren't truly random. They all come from the seed."], ["It's a coincidence that the worlds match", "It's guaranteed, not luck."])),
+          round("same", "🔁", "Seed 42 makes the same island every time.", check("Why?", "Same seed.", ["The same seed always gives the same world", "The numbers aren't truly random. They all come from the seed."], ["It's a coincidence that the worlds match", "It's guaranteed, not luck."])),
           round("rules", "📜", "Every world had water at the edges.", check("Why?", "What stayed the same?", ["The rules said water goes at the edges", "Right. Rules stay fixed; the seed changes details."], ["It was random luck that it ended up there", "That was a rule."])),
           round("big", "🌌", "Some games have billions of possible worlds.", check("How is that possible?", "Rules + seeds.", ["Rules plus many seeds can make them", "A few good rules and billions of seeds add up to more worlds than anyone could draw."], ["Designers built each world by hand", "That would take forever."])),
         ],

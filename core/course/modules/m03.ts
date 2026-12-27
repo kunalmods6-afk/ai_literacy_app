@@ -50,18 +50,6 @@ export const MODULE_3: CourseModuleDef = {
             ["It forgot your first question right away", "It's not about forgetting. Picking from likely words adds variety."],
             ["Someone changed the answer in between", "Nobody edits it live. The variety comes from how words are picked."],
           ),
-          {
-            visual: {
-              kind: "guesses",
-              caption: "Next word after \"The dog chased the…\"",
-              items: [
-                { label: "ball", percent: 62 },
-                { label: "cat", percent: 25 },
-                { label: "mail", percent: 12 },
-                { label: "moon", percent: 1 },
-              ],
-            },
-          },
         ),
         step(
           "understand",

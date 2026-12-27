@@ -3,39 +3,48 @@
 // The end-of-module check: the module's quick-check questions again, in a shuffled order.
 // 80% or more passes. The best score is saved under "<module>.q" with the rest of course progress.
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Score } from "@/core/course/grading";
-import { moduleCheckId, passedCheck } from "@/core/course/review";
-import type { ChoiceRound } from "@/core/course/types";
+import type { CourseShape } from "@/core/course/overview";
+import { moduleCheckId, passedCheck, scoreByLesson, type LessonRound } from "@/core/course/review";
 import { seededRandom, shuffle } from "@/core/lesson/shuffle";
 import IntroCard from "@/components/lesson/IntroCard";
 import LessonFrame from "@/components/lesson/LessonFrame";
+import LessonResults from "@/components/lesson/LessonResults";
 import { DoneScreen } from "@/components/lesson/ActivityParts";
 import { useShuffleSeed } from "@/components/lesson/useShuffleSeed";
 import { useCourseProgress } from "@/services/progress/localCourseStore";
+import { useFinish } from "@/services/progress/useFinish";
+import NetworkGrowth from "./NetworkGrowth";
+import NewBadges from "./NewBadges";
 import { RoundsGame } from "./games";
 
 interface Props {
   moduleNumber: number;
   moduleTitle: string;
-  rounds: ChoiceRound[];
+  rounds: LessonRound[];
+  /** This module's lessons, for the "Lesson by lesson" results. */
+  lessons: { id: string; title: string; href: string }[];
+  shape: CourseShape;
   next: { href: string; label: string } | null;
 }
 
-export default function ModuleCheckRunner({ moduleNumber, moduleTitle, rounds, next }: Props) {
+export default function ModuleCheckRunner({ moduleNumber, moduleTitle, rounds, lessons, shape, next }: Props) {
   const [phase, setPhase] = useState<"intro" | "do" | "done">("intro");
   const [attempt, setAttempt] = useState(0);
   const [score, setScore] = useState<Score | null>(null);
+  const [missed, setMissed] = useState<string[]>([]);
   const seed = useShuffleSeed();
-  const { progress, complete } = useCourseProgress();
+  const { progress } = useCourseProgress();
+  const { newBadges, finishLesson } = useFinish(shape);
   const id = moduleCheckId(moduleNumber);
   const best = progress[id];
   const ordered = useMemo(() => shuffle(rounds, seededRandom(seed + attempt)), [rounds, seed, attempt]);
 
-  function finish(s: Score) {
+  function finish(s: Score, wrong: string[]) {
     setScore(s);
-    complete(id, s.correct, s.total);
+    setMissed(wrong);
+    finishLesson(id, s.correct, s.total);
     setPhase("done");
     window.scrollTo({ top: 0 });
   }
@@ -83,25 +92,22 @@ export default function ModuleCheckRunner({ moduleNumber, moduleTitle, rounds, n
           subtitle={
             passed
               ? `You remember the big ideas from ${moduleTitle}.`
-              : "Look back at the lessons you weren't sure about, then try again. Each try uses a new order."
+              : "Look back at the lessons you missed, then try again. Each try uses a new order."
           }
-          actions={
-            <>
-              <Link href={next ? next.href : "/modules"} className="btn-primary px-6 py-3">
-                {next ? next.label : "Back to modules"}
-              </Link>
-              <button
-                onClick={() => {
-                  setAttempt(attempt + 1);
-                  setPhase("do");
-                }}
-                className="btn-secondary px-6 py-3"
-              >
-                Try again
-              </button>
-            </>
-          }
-        />
+          next={next ?? { href: "/modules", label: "Back to modules" }}
+          againFirst={!passed}
+          again={{
+            label: "Try again",
+            onClick: () => {
+              setAttempt(attempt + 1);
+              setPhase("do");
+            },
+          }}
+        >
+          <NewBadges badges={newBadges} />
+          <NetworkGrowth shape={shape} id={moduleCheckId(moduleNumber)} />
+          <LessonResults rows={scoreByLesson(rounds, missed).map((r) => ({ ...lessons.find((l) => l.id === r.lessonId)!, ...r }))} />
+        </DoneScreen>
       )}
     </LessonFrame>
   );

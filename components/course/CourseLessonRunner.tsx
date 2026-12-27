@@ -8,67 +8,61 @@ import { useState } from "react";
 import type { Activity, CourseLesson } from "@/core/course/types";
 import type { Score } from "@/core/course/grading";
 import type { GlossaryTerm } from "@/core/course/glossary";
+import type { CourseShape } from "@/core/course/overview";
+import type { PlayCard as Card } from "@/core/course/playNext";
 import LessonFrame from "@/components/lesson/LessonFrame";
-import { ActivityHeader, DoneCard, DoneScreen, Takeaways } from "@/components/lesson/ActivityParts";
+import { ActivityHeader, DoneCard, DoneScreen, PickedUp, Takeaways } from "@/components/lesson/ActivityParts";
 import LessonStepView from "@/components/lesson/LessonStepView";
 import ModuleProgress from "@/components/lesson/ModuleProgress";
-import { useCourseProgress } from "@/services/progress/localCourseStore";
-import { useProgress } from "@/services/progress/localProgressStore";
-import { milestonesCrossed, type Milestone } from "@/core/course/badges";
-import { lessonCounts, recordLesson } from "@/core/course/progress";
-import BadgeMedal from "./BadgeMedal";
+import PlayCard from "@/components/lesson/PlayCard";
+import { stopReading } from "@/components/lesson/speech";
+import { useLessonPlace } from "@/services/progress/localPlaceStore";
+import { useFinish } from "@/services/progress/useFinish";
+import NetworkGrowth from "./NetworkGrowth";
+import NewBadges from "./NewBadges";
 import { BuildGame, MatchGame, Prompt, RoundsGame, ScenarioGame, SortGame, SpotGame, type OnDone } from "./games";
-import { ChainSimView, NeuronSimView, PixelSimView, SliderSimView, StepperSimView, TicTacToeView } from "./sims";
+import { ChainSimView, NeuronSimView, PixelSimView, SliderSimView, StepperSimView, TicTacToeView, WorldSimView } from "./sims";
 
 interface Props {
   lesson: CourseLesson;
   moduleNumber: number;
   moduleTitle: string;
   next: { module: number; lesson: number; title: string } | null;
+  /** For working out which badges this lesson earns. */
+  shape: CourseShape;
   /** Glossary words this lesson teaches, shown on the finish screen. */
   words?: GlossaryTerm[];
+  /** A game or lab about the same idea, shown on the finish screen. */
+  play?: Card | null;
 }
 
-type Phase = "learn" | "do" | "done";
-
-export default function CourseLessonRunner({ lesson, moduleNumber, moduleTitle, next, words = [] }: Props) {
-  const [phase, setPhase] = useState<Phase>("learn");
-  const [stepIndex, setStepIndex] = useState(0);
-  const [score, setScore] = useState<Score | null>(null);
-  const [round, setRound] = useState(0);
-  const { progress, complete } = useCourseProgress();
-  const { progress: basicsProgress } = useProgress();
-  const [newBadges, setNewBadges] = useState<Milestone[]>([]);
+export default function CourseLessonRunner({ lesson, moduleNumber, moduleTitle, next, shape, words = [], play }: Props) {
   const steps = lesson.steps;
+  const place = useLessonPlace(lesson.id, steps.length);
+  const [score, setScore] = useState<Score | null>(null);
+  const phase = score ? "done" : place.at < steps.length ? "learn" : "do";
+  const [round, setRound] = useState(0);
+  const { newBadges, finishLesson } = useFinish(shape);
 
   function finish(s: Score) {
     setScore(s);
-    // Module 1 lessons count toward lesson badges too.
-    const basics = Object.values(basicsProgress).filter((p) => p?.completed).length;
-    const before = lessonCounts(progress);
-    const after = lessonCounts(recordLesson(progress, lesson.id, s.correct, s.total));
-    setNewBadges(milestonesCrossed({ lessons: before.lessons + basics, perfect: before.perfect }, { lessons: after.lessons + basics, perfect: after.perfect }));
-    complete(lesson.id, s.correct, s.total);
-    setPhase("done");
-    window.scrollTo({ top: 0 });
+    finishLesson(lesson.id, s.correct, s.total);
+    place.finish();
   }
 
   return (
     <LessonFrame module={moduleNumber} moduleTitle={moduleTitle} label={`Lesson ${lesson.number}: ${lesson.title}`}>
-      {phase === "learn" && <ModuleProgress parts={["Learn", lesson.activityTitle]} current={0} detail={`${stepIndex + 1} of ${steps.length}`} />}
+      {phase === "learn" && <ModuleProgress parts={["Learn", lesson.activityTitle]} current={0} detail={`${place.at + 1} of ${steps.length}`} />}
+      {phase !== "done" && <PickedUp place={place} />}
 
       {phase === "learn" && (
         <LessonStepView
-          key={steps[stepIndex].id}
-          step={steps[stepIndex]}
-          isLast={stepIndex === steps.length - 1}
+          key={steps[place.at].id}
+          step={steps[place.at]}
+          isLast={place.at === steps.length - 1}
           lastLabel={`Start: ${lesson.activityTitle}`}
-          onBack={stepIndex > 0 ? () => setStepIndex(stepIndex - 1) : undefined}
-          onNext={() => {
-            window.scrollTo({ top: 0 });
-            if (stepIndex === steps.length - 1) setPhase("do");
-            else setStepIndex(stepIndex + 1);
-          }}
+          onBack={place.at > 0 ? () => place.go(place.at - 1) : undefined}
+          onNext={() => place.go(place.at + 1)}
         />
       )}
 
@@ -79,49 +73,29 @@ export default function CourseLessonRunner({ lesson, moduleNumber, moduleTitle, 
         </>
       )}
 
-      {phase === "done" && score && (
+      {score && (
         <DoneScreen
           correct={score.correct}
           total={score.total}
           title={`Lesson ${lesson.id} done`}
           subtitle={lesson.title}
-          actions={
-            <>
-              {!next || next.module !== moduleNumber ? (
-                <Link href={`/course/${moduleNumber}/check`} className="btn-primary px-6 py-3">
-                  Take the Module {moduleNumber} check
-                </Link>
-              ) : (
-                <Link href={`/course/${next.module}/${next.lesson}`} className="btn-primary px-6 py-3">
-                  Next: {next.title}
-                </Link>
-              )}
-              <button
-                onClick={() => {
-                  setRound(round + 1);
-                  setPhase("do");
-                }}
-                className="btn-secondary px-6 py-3"
-              >
-                Try again
-              </button>
-            </>
+          next={
+            next?.module === moduleNumber
+              ? { href: `/course/${next.module}/${next.lesson}`, label: `Next: ${next.title}` }
+              : { href: `/course/${moduleNumber}/check`, label: `Take the Module ${moduleNumber} check` }
           }
+          again={{
+            label: "Try again",
+            onClick: () => {
+              setRound(round + 1);
+              setScore(null);
+            },
+          }}
         >
-          {newBadges.length > 0 && (
-            <Link href="/badges" className="card-link animate-pop flex flex-wrap gap-x-10 gap-y-5 rounded-3xl bg-surface p-6">
-              {newBadges.map((b) => (
-                <span key={b.id} className="flex items-center gap-4">
-                  <BadgeMedal id={b.id} className="h-16 w-16" />
-                  <span>
-                    <span className="block text-sm text-muted">New badge</span>
-                    <span className="block text-xl font-semibold">{b.title}</span>
-                  </span>
-                </span>
-              ))}
-            </Link>
-          )}
+          <NewBadges badges={newBadges} />
+          <NetworkGrowth shape={shape} id={lesson.id} />
           <Takeaways items={lesson.takeaways} />
+          {play && <PlayCard card={play} />}
           {words.length > 0 && (
             <DoneCard title="New words">
               <dl className="space-y-3">
@@ -145,7 +119,8 @@ export default function CourseLessonRunner({ lesson, moduleNumber, moduleTitle, 
 
 /** Picks the right game for the activity. Simulators are played first, then their questions. */
 function ActivityView({ activity, onDone }: { activity: Activity; onDone: OnDone }) {
-  const [simDone, setSimDone] = useState(false);
+  const [view, setView] = useState<"sim" | "questions">("sim");
+  const [asked, setAsked] = useState(false);
   const [neuronSolved, setNeuronSolved] = useState(false);
 
   switch (activity.kind) {
@@ -162,29 +137,50 @@ function ActivityView({ activity, onDone }: { activity: Activity; onDone: OnDone
     case "build":
       return <BuildGame activity={activity} onDone={onDone} />;
     case "sim": {
-      if (simDone) {
-        return <RoundsGame rounds={activity.questions} prompt="Now answer a few questions about what you saw." onDone={onDone} />;
-      }
       const sim = activity.sim;
+      const show = (next: "sim" | "questions") => {
+        stopReading();
+        setView(next);
+        if (next === "questions") setAsked(true);
+        window.scrollTo({ top: 0 });
+      };
+      const ask = () => show("questions");
+      const ready = asked ? "Back to the questions" : "Start the questions";
       return (
-        <div className="lesson-wide space-y-6">
-          <Prompt>{activity.prompt}</Prompt>
-          {sim.type === "pixel" && <PixelSimView sim={sim} />}
-          {sim.type === "slider" && <SliderSimView sim={sim} />}
-          {sim.type === "stepper" && <StepperSimView sim={sim} />}
-          {sim.type === "chain" && <ChainSimView sim={sim} />}
-          {sim.type === "neuron" && <NeuronSimView sim={sim} onSolved={setNeuronSolved} />}
-          {sim.type === "tictactoe" && <TicTacToeView />}
-          <button
-            onClick={() => {
-              setSimDone(true);
-              window.scrollTo({ top: 0 });
-            }}
-            className="btn-primary mx-auto block w-full px-10 py-3.5 text-lg sm:w-auto"
-          >
-            {sim.type === "neuron" && !neuronSolved ? "Skip to the questions" : "I'm ready for the questions"}
-          </button>
-        </div>
+        <>
+          {/* Both stay on the page, so students can look again and not lose their place in either. */}
+          <div className="lesson-wide space-y-6" hidden={view === "questions"}>
+            <Prompt>{activity.prompt}</Prompt>
+            {sim.type === "pixel" && <PixelSimView sim={sim} />}
+            {sim.type === "slider" && <SliderSimView sim={sim} />}
+            {sim.type === "stepper" && <StepperSimView sim={sim} onDone={ask} doneLabel={ready} />}
+            {sim.type === "world" && <WorldSimView sim={sim} />}
+            {sim.type === "chain" && <ChainSimView sim={sim} />}
+            {sim.type === "neuron" && <NeuronSimView sim={sim} onSolved={setNeuronSolved} />}
+            {sim.type === "tictactoe" && <TicTacToeView />}
+            {sim.type !== "stepper" && (
+              <button onClick={ask} className={`${sim.type === "neuron" && !neuronSolved ? "btn-secondary" : "btn-primary"} mx-auto block w-full px-10 py-3.5 text-lg sm:w-auto`}>
+                {sim.type === "neuron" && !neuronSolved && !asked ? "Skip to the questions" : ready}
+              </button>
+            )}
+          </div>
+          {asked && (
+            <div hidden={view === "sim"}>
+              <RoundsGame
+                rounds={activity.questions}
+                prompt={
+                  <>
+                    Now answer a few questions about what you saw.{" "}
+                    <button onClick={() => show("sim")} className="font-semibold text-primary hover:underline">
+                      Look again
+                    </button>
+                  </>
+                }
+                onDone={onDone}
+              />
+            </div>
+          )}
+        </>
       );
     }
   }

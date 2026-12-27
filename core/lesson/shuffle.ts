@@ -41,3 +41,14 @@ export function seededRandom(seed: number): () => number {
 export function shuffleFor<T>(items: readonly T[], key: string, seed: number): T[] {
   return shuffle(items, seededRandom(hashString(key) ^ seed));
 }
+
+/**
+ * A question's answers in a random order. Some activities ask the same thing about every picture
+ * ("What happens?"), so the answers count too: rounds with different answers each get their own
+ * order, and the right one doesn't sit in the same spot all the way through. Rounds with exactly the
+ * same answers ("Yes" and "No" every time) keep them in place, which is easier to use.
+ */
+export function shuffleAnswers<T extends { text: string }>(question: string, answers: readonly T[], seed: number): T[] {
+  const sorted = [...answers].sort((a, b) => (a.text < b.text ? -1 : 1));
+  return shuffleFor(sorted, [question, ...sorted.map((a) => a.text)].join("|"), seed);
+}

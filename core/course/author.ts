@@ -1,7 +1,7 @@
 // Small helpers that make lesson content files shorter to write and easier to read.
 // They only build plain data. The content tests (catalog.test.ts) check the result.
 
-import type { LessonStep, LessonVisual, QuickCheck } from "../lesson/types";
+import type { LessonStep, QuickCheck } from "../lesson/types";
 import type { ChoiceRound, ScenarioActivity } from "./types";
 
 type Answer = [text: string, feedback: string];
@@ -26,14 +26,14 @@ export function step(
   title: string,
   body: string[],
   quickCheck: QuickCheck,
-  extra: { visual?: LessonVisual; after?: string[]; challenge?: QuickCheck } = {},
+  extra: { after?: string[]; challenge?: QuickCheck } = {},
 ): LessonStep {
   return { id, emoji, title, body, check: quickCheck, ...extra };
 }
 
-/** One multiple-choice round for PREDICT activities and the questions after a simulator. */
-export function round(id: string, emoji: string, setup: string, quickCheck: QuickCheck, visual?: LessonVisual): ChoiceRound {
-  return { id, emoji, setup, check: quickCheck, ...(visual ? { visual } : {}) };
+/** One multiple-choice round for PREDICT activities and the questions after a simulator. `picture` names a picture in core/figures. */
+export function round(id: string, emoji: string, setup: string, quickCheck: QuickCheck, picture?: string): ChoiceRound {
+  return { id, emoji, setup, check: quickCheck, ...(picture ? { picture } : {}) };
 }
 
 type Scene = ScenarioActivity["scenes"][number];

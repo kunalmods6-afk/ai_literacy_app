@@ -48,21 +48,6 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
       "Most programs follow rules a person wrote. Press 30 seconds on a microwave, and it heats for 30 seconds. Every time.",
       "AI is different. Nobody writes every rule. It looks at lots of examples and finds the pattern itself.",
     ],
-    visual: {
-      kind: "compare",
-      items: [
-        {
-          emoji: "📋",
-          title: "Normal program",
-          text: "A person writes every step. Same input, same result.",
-        },
-        {
-          emoji: "🧠",
-          title: "AI",
-          text: "Finds the pattern from examples. That's how you learned what a dog looks like. No rulebook needed.",
-        },
-      ],
-    },
     check: {
       hint: "Picture cats sleeping, jumping, and hiding in a box. Could one list of rules fit every one?",
       question: "Try it: you want a computer to spot cats in photos. Why is writing rules for this so hard?",
@@ -96,15 +81,6 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
     emoji: "📚",
     title: "Data: what AI learns from",
     body: ["The examples AI learns from are called data. Look at what these AIs learn from:"],
-    visual: {
-      kind: "chips",
-      items: [
-        { emoji: "📧", label: "Emails marked as spam", detail: "for a spam filter" },
-        { emoji: "🎵", label: "Songs you skip or replay", detail: "for a music app" },
-        { emoji: "📸", label: "Photos labeled \"cat\" or \"dog\"", detail: "for a photo app" },
-        { emoji: "🗣️", label: "Hours of recorded speech", detail: "for a voice assistant" },
-      ],
-    },
     after: [
       "AI is only as good as its data. Lots of different examples? Good guesses. Too few, or all the same kind? Bad guesses.",
     ],
@@ -167,15 +143,6 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
     body: [
       "AI doesn't know answers for sure. It makes its best guess. It also gives each guess a score for how sure it is.",
     ],
-    visual: {
-      kind: "guesses",
-      caption: "A photo app looks at a picture of a husky 🐕. Here's what it thinks:",
-      items: [
-        { label: "Dog", percent: 81 },
-        { label: "Wolf", percent: 17 },
-        { label: "Cat", percent: 2 },
-      ],
-    },
     after: ["The top guess is usually right. But AI can be sure and still be wrong. So check answers that matter."],
     check: {
       hint: "AI guesses from patterns. Can a guess be wrong even when it sounds sure?",
@@ -207,15 +174,6 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
     emoji: "🧰",
     title: "What AI does",
     body: ["Most AI you see does one of four jobs:"],
-    visual: {
-      kind: "chips",
-      items: [
-        { emoji: "👀", label: "Recognize", detail: "faces, voices, handwriting" },
-        { emoji: "👍", label: "Recommend", detail: "videos, songs, things to buy" },
-        { emoji: "🔮", label: "Predict", detail: "traffic, weather, your next word" },
-        { emoji: "✍️", label: "Create", detail: "chatbot answers, images, music" },
-      ],
-    },
     after: ["Chatbots like ChatGPT learned from tons of writing. They write by guessing which word comes next."],
     check: {
       hint: "Is YouTube making something new, or choosing something for you?",

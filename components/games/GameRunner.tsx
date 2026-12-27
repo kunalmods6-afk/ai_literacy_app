@@ -8,24 +8,29 @@ import { useState } from "react";
 import ModuleArt from "@/components/art/ModuleArt";
 import { DoneCard, DoneScreen, Split, Stage } from "@/components/lesson/ActivityParts";
 import type { GameCard } from "@/core/games/catalog";
+import { coverOf } from "@/core/games/cover";
 import { KIND_INFO, TARGET, reachedGoal } from "@/core/games/rules";
 import { PLACES, type Game } from "@/core/games/types";
 import { useGameScores } from "@/services/progress/localGameStore";
 import CasePlay from "./CasePlay";
+import GameCover from "./GameCover";
 import RunPlay from "./RunPlay";
 import RushPlay from "./RushPlay";
 import TrainPlay from "./TrainPlay";
 import TrustPlay from "./TrustPlay";
 import TunePlay from "./TunePlay";
+import type { Exhibit } from "./exhibits";
 import type { GameResult } from "./parts";
 
 interface Props {
   game: Game;
   next: GameCard;
   lesson: { href: string; label: string };
+  /** The pictures for a "Crack the case" game, one per case. */
+  exhibits?: Exhibit[];
 }
 
-export default function GameRunner({ game, next, lesson }: Props) {
+export default function GameRunner({ game, next, lesson, exhibits }: Props) {
   // null = opening screen. A new seed deals a new round.
   const [seed, setSeed] = useState<number | null>(null);
   const [timed, setTimed] = useState(true);
@@ -61,12 +66,12 @@ export default function GameRunner({ game, next, lesson }: Props) {
       case "trust":
         return <TrustPlay key={seed} game={game} {...props} />;
       case "case":
-        return <CasePlay key={seed} game={game} {...props} />;
+        return <CasePlay key={seed} game={game} exhibits={exhibits} {...props} />;
     }
   }
 
   return (
-    <div data-page data-unit={place.unit} className="lesson-frame relative mx-auto space-y-6">
+    <div data-page data-unit={info.unit} className="lesson-frame relative mx-auto space-y-6">
       <div className="flex items-center gap-3">
         <span className="unit-panel grid h-11 w-11 shrink-0 place-items-center rounded-xl">
           <ModuleArt name={game.kind} className="h-7 w-7" />
@@ -81,23 +86,23 @@ export default function GameRunner({ game, next, lesson }: Props) {
 
       {seed === null ? (
         <Split className="items-stretch">
-          <Stage>
-            <ModuleArt name={game.kind} className="h-32 w-32" />
+          <Stage listen className="pt-16 sm:pt-8">
+            <GameCover cover={coverOf(game)} className="min-h-32 w-full max-w-[22rem] !overflow-visible !bg-transparent !p-0" />
             <div>
-              <h1 className="text-4xl">{game.title}</h1>
-              <p className="mx-auto mt-3 max-w-sm text-lg whitespace-pre-line text-muted">{game.role}</p>
+              <h1 data-read className="text-4xl">{game.title}</h1>
+              <p data-read className="mx-auto mt-3 max-w-sm text-lg whitespace-pre-line text-muted">{game.role}</p>
             </div>
           </Stage>
           <div className="flex flex-col justify-center gap-6">
             <div>
-              <h2 className="text-xl">How to play</h2>
+              <h2 data-read className="text-xl">How to play</h2>
               <ol className="mt-3 space-y-3">
                 {info.how.map((h, i) => (
                   <li key={h} className="flex gap-3">
                     <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-fill-strong text-sm font-semibold" aria-hidden>
                       {i + 1}
                     </span>
-                    <span className="text-lg leading-snug">{h}</span>
+                    <span data-read className="text-lg leading-snug">{h}</span>
                   </li>
                 ))}
               </ol>
@@ -129,31 +134,13 @@ export default function GameRunner({ game, next, lesson }: Props) {
                 ? `You needed ${target}.${result.oldBest !== undefined ? ` Your best is ${result.oldBest}.` : ""}`
                 : `The goal is ${target}.${result.oldBest !== undefined ? ` Your best is ${result.oldBest}.` : ""} Every round is a little different.`
           }
-          actions={
-            <>
-              {reachedGoal(game, result.score) ? (
-                <>
-                  <Link href={`/games/${next.id}`} className="btn-primary px-6 py-3">
-                    Next: {next.title}
-                  </Link>
-                  <button onClick={start} className="btn-secondary px-6 py-3">
-                    Play again
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button onClick={start} className="btn-primary px-6 py-3">
-                    Play again
-                  </button>
-                  <Link href={`/games/${next.id}`} className="btn-secondary px-6 py-3">
-                    Next: {next.title}
-                  </Link>
-                </>
-              )}
-              <Link href={`/games?place=${game.place}`} className="py-1.5 font-medium text-primary underline-offset-4 hover:underline">
-                All games
-              </Link>
-            </>
+          next={{ href: `/games/${next.id}`, label: `Next: ${next.title}` }}
+          again={{ label: "Play again", onClick: start }}
+          againFirst={!reachedGoal(game, result.score)}
+          more={
+            <Link href={`/games?place=${game.place}`} className="py-1.5 font-medium text-primary underline-offset-4 hover:underline">
+              All games
+            </Link>
           }
         >
           <DoneCard title="What to remember">

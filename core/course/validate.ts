@@ -5,6 +5,7 @@
 
 import type { QuickCheck } from "../lesson/types";
 import { neuronSolvable } from "./grading";
+import { PICTURE_STEPS, SLIDER_STEPS } from "./simPictures";
 import type { Activity, ChoiceRound, CourseLesson, CourseModuleDef } from "./types";
 
 function checkQuick(where: string, q: QuickCheck, out: string[]) {
@@ -91,8 +92,14 @@ export function validateActivity(where: string, a: Activity, out: string[]) {
     case "sim": {
       checkRounds(`${where} questions`, a.questions, out);
       const sim = a.sim;
-      if (sim.type === "slider" && sim.states.length < 3) out.push(`${where}: slider needs at least 3 states`);
-      if (sim.type === "stepper" && sim.frames.length < 3) out.push(`${where}: stepper needs at least 3 frames`);
+      if (sim.type === "slider" && sim.states.length !== SLIDER_STEPS[sim.picture]) out.push(`${where}: "${sim.picture}" has ${SLIDER_STEPS[sim.picture]} settings but there are ${sim.states.length} captions`);
+      if (sim.type === "stepper") {
+        if (sim.frames.length < 3) out.push(`${where}: stepper needs at least 3 frames`);
+        if (sim.picture && sim.frames.length !== PICTURE_STEPS[sim.picture]) out.push(`${where}: "${sim.picture}" has ${PICTURE_STEPS[sim.picture]} steps but there are ${sim.frames.length} captions`);
+        const bars = sim.frames.map((f) => f.bars?.map((b) => b.label).join() ?? "");
+        if (new Set(bars).size > 1) out.push(`${where}: every frame needs the same bars in the same order`);
+      }
+      if (sim.type === "world" && sim.seeds.length < 2) out.push(`${where}: needs at least 2 seeds`);
       if (sim.type === "chain") {
         if (!sim.nodes[sim.first]) out.push(`${where}: chain start node "${sim.first}" missing`);
         for (const [id, choices] of Object.entries(sim.nodes)) {
@@ -127,6 +134,10 @@ export function validateLesson(moduleNumber: number, lesson: CourseLesson): stri
   const where = `Lesson ${lesson.id}`;
   if (lesson.id !== `${moduleNumber}.${lesson.number}`) out.push(`${where}: id doesn't match module ${moduleNumber}, lesson ${lesson.number}`);
   if (lesson.goals.length < 1) out.push(`${where}: needs at least one goal`);
+  // The guide shows these to parents as "Students can …", so "your design" would be the wrong person.
+  for (const goal of lesson.goals) {
+    if (/\byou(r|rs|rself)?\b/i.test(goal.replace(/"[^"]*"/g, ""))) out.push(`${where}: goal "${goal}" should say "they", not "you"`);
+  }
   if (lesson.takeaways.length < 2) out.push(`${where}: needs at least 2 takeaways`);
   if (lesson.steps.length < 2) out.push(`${where}: needs at least 2 learn steps`);
   unique(where, lesson.steps.map((s) => s.id), out);

@@ -45,21 +45,21 @@ export default function TrustPlay({ game, seed, onDone }: PlayProps<TrustGame>) 
       <RoundHeader index={index} results={rounds.map((_, i) => log[i]?.ok)} />
       {facts && <p className="rounded-2xl bg-surface px-5 py-3.5 text-[0.9375rem] ring-1 ring-line">{facts}</p>}
       <Split>
-        <Stage className="lg:!items-stretch">
+        <Stage key={index} listen className="pt-16 lg:!items-stretch lg:pt-8">
           <div className="flex w-full flex-col gap-4 text-left">
             <p className="max-w-[85%] self-end rounded-3xl rounded-br-md bg-surface px-5 py-3.5 text-lg">
               <span className="sr-only">Question: </span>
-              {r.ask}
+              <span data-read>{r.ask}</span>
             </p>
             <div className="max-w-[92%] self-start">
               <p className="mb-1.5 text-sm font-medium text-muted">{game.ai}</p>
-              <p className="rounded-3xl rounded-bl-md bg-ink px-5 py-3.5 text-xl leading-snug font-semibold text-canvas">{r.answer}</p>
+              <p data-read className="rounded-3xl rounded-bl-md bg-ink px-5 py-3.5 text-xl leading-snug font-semibold text-canvas">{r.answer}</p>
             </div>
           </div>
         </Stage>
         <div className="flex flex-col justify-center gap-5">
           <div>
-            <h2 className="text-lg">Do you believe it?</h2>
+            <h2 data-read className="text-lg">Do you believe it?</h2>
             <div className="mt-3 grid grid-cols-2 gap-3">
               {[true, false].map((b) => (
                 <button key={String(b)} aria-pressed={believe === b} disabled={sure !== null} onClick={() => setBelieve(b)} className={`option px-4 py-4 text-lg font-semibold ${believe === b ? "option--on" : sure !== null ? "option--rest" : ""}`}>

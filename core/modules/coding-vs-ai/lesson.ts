@@ -11,21 +11,6 @@ export const CODING_VS_AI_LESSON: readonly LessonStep[] = [
     body: [
       "There are two main ways to get a computer to do a job. You can write the rules yourself, or you can give it examples and let it find the rules.",
     ],
-    visual: {
-      kind: "compare",
-      items: [
-        {
-          emoji: "📜",
-          title: "Coding rules",
-          text: "A programmer writes exact steps: \"IF the email says FREE MONEY, move it to spam.\"",
-        },
-        {
-          emoji: "🧠",
-          title: "Training AI",
-          text: "Show it thousands of emails labeled \"spam\" or \"not spam,\" and it figures out the pattern.",
-        },
-      ],
-    },
     check: {
       hint: "Training means learning from examples. Which choice has lots of examples?",
       question: "Which of these is training an AI, not writing rules?",
@@ -89,14 +74,6 @@ export const CODING_VS_AI_LESSON: readonly LessonStep[] = [
     emoji: "🏋️",
     title: "How training works",
     body: ["Training an AI happens in three steps:"],
-    visual: {
-      kind: "chips",
-      items: [
-        { emoji: "🏷️", label: "1. Collect labeled examples", detail: "photos tagged \"cat\" or \"dog\"" },
-        { emoji: "🔁", label: "2. Guess, check, adjust", detail: "it guesses, sees if it was right, and tweaks itself, thousands of times" },
-        { emoji: "🧪", label: "3. Test on new examples", detail: "photos it has never seen, to check that it really learned" },
-      ],
-    },
     after: [
       "The thing that gets trained is called a model. After training, the model can make guesses about new things on its own.",
     ],

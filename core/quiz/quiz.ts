@@ -28,8 +28,6 @@ export interface QuizSummary {
   total: number;
   /** One row per lesson, in lesson order. */
   byLesson: LessonScore[];
-  /** Lessons where the student got less than two thirds right. */
-  toReview: ModuleId[];
 }
 
 /** Scores a finished quiz. `answers` maps question id to the option id the student picked. */
@@ -48,8 +46,7 @@ export function summarizeQuiz(quiz: Quiz, answers: Readonly<Record<string, strin
   }
   const order = MODULES.map((m) => m.id);
   const byLesson = [...rows.values()].sort((a, b) => order.indexOf(a.lessonId) - order.indexOf(b.lessonId));
-  const toReview = byLesson.filter((r) => r.correct * 3 < r.total * 2).map((r) => r.lessonId);
-  return { correct, total: quiz.questions.length, byLesson, toReview };
+  return { correct, total: quiz.questions.length, byLesson };
 }
 
 // --- Saved results ---

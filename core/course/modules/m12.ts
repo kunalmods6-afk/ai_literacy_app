@@ -34,7 +34,6 @@ export const MODULE_12: CourseModuleDef = {
             ["A coin for arcade games", "In AI, a token is a piece of text."],
             ["A whole paragraph of text", "Tokens are much smaller: words or parts of words."],
           ),
-          { visual: { kind: "chips", items: [{ emoji: "🧩", label: "un" }, { emoji: "🧩", label: "believ" }, { emoji: "🧩", label: "able" }] } },
         ),
         step(
           "why",
@@ -227,11 +226,12 @@ export const MODULE_12: CourseModuleDef = {
           type: "slider",
           label: "Temperature",
           ends: ["Low: predictable", "High: wild"],
+          picture: "words",
           states: [
-            { value: "Very low", emoji: "🧊", title: "\"The cat sat on the mat.\"", text: "The most likely words every time. Clear, but plain." },
-            { value: "Medium", emoji: "🌤️", title: "\"The sleepy cat stretched across the warm windowsill.\"", text: "Mostly likely words, with a few interesting picks. Often the best balance." },
-            { value: "High", emoji: "🔥", title: "\"The cat composed a jazz song for the moon.\"", text: "Creative and surprising. Fun for stories, bad for facts." },
-            { value: "Way too high", emoji: "🌋", title: "\"Cat purple whisker the quickly seventeen hat.\"", text: "Too many unlikely words: it stops making sense." },
+            { value: "Very low", title: "\"The cat sat on the mat.\"", text: "The most likely words every time. Clear, but plain." },
+            { value: "Medium", title: "\"The sleepy cat stretched across the warm windowsill.\"", text: "Mostly likely words, with a few interesting picks. Often the best balance." },
+            { value: "High", title: "\"The cat composed a jazz song for the moon.\"", text: "Creative and surprising. Fun for stories, bad for facts." },
+            { value: "Way too high", title: "\"Cat purple whisker the quickly seventeen hat.\"", text: "Too many unlikely words: it stops making sense." },
           ],
         },
         questions: [
@@ -289,8 +289,8 @@ export const MODULE_12: CourseModuleDef = {
         kind: "sort",
         prompt: "A chatbot with no tools (no search, no calculator). Can it do each task well on its own?",
         bins: [
-          { id: "can", label: "Can do it well", emoji: "✅" },
-          { id: "cant", label: "Can't do it reliably alone", emoji: "🚫" },
+          { id: "can", label: "Can do it well", emoji: "💪" },
+          { id: "cant", label: "Can't do it reliably alone", emoji: "🤝" },
         ],
         items: [
           { id: "poem", emoji: "✍️", text: "Write a poem about autumn", bin: "can", why: "Creative writing from patterns is a strength." },

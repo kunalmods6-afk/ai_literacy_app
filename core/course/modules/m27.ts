@@ -90,7 +90,7 @@ export const MODULE_27: CourseModuleDef = {
       title: "Think Before You Post",
       icon: "📸",
       summary: "Learn how photos can be copied or edited, and what to do if it happens.",
-      goals: ["explain how photos you post can be copied or edited", "choose safe steps if someone misuses a picture"],
+      goals: ["explain how photos posted online can be copied or edited", "choose safe steps if someone misuses a picture"],
       steps: [
         step(
           "copy",

@@ -129,7 +129,7 @@ export const MODULE_30: CourseModuleDef = {
             id: "labels",
             label: "Labels",
             options: [
-              { id: "checked", emoji: "✅", text: "Labels checked by two people using the city's recycling rules", points: 2, note: "Careful labels make a careful AI." },
+              { id: "checked", emoji: "👥", text: "Labels checked by two people using the city's recycling rules", points: 2, note: "Careful labels make a careful AI." },
               { id: "guess", emoji: "🤷", text: "Whoever's around guesses the bin", points: 0, note: "Wrong labels teach wrong answers." },
             ],
           },
@@ -163,7 +163,7 @@ export const MODULE_30: CourseModuleDef = {
       title: "Plan for Fairness and Safety",
       icon: "🛡️",
       summary: "Add tests, a human check, and a way to report problems.",
-      goals: ["add tests, a human check, and a way to report problems to your design"],
+      goals: ["plan tests, a human check, and a way for people to report problems"],
       steps: [
         step(
           "test",
@@ -246,7 +246,7 @@ export const MODULE_30: CourseModuleDef = {
       title: "Test With Users",
       icon: "🧑‍🤝‍🧑",
       summary: "Respond to feedback from people testing your AI.",
-      goals: ["respond to feedback from people testing your design"],
+      goals: ["respond to feedback from people testing their design"],
       steps: [
         step(
           "feedback",
@@ -301,7 +301,7 @@ export const MODULE_30: CourseModuleDef = {
       title: "Pitch It",
       icon: "🎤",
       summary: "Put together your project card and finish the course.",
-      goals: ["put together a project card that explains your AI design"],
+      goals: ["put together a project card that explains their AI design"],
       steps: [
         step(
           "pitch",

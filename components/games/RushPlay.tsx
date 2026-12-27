@@ -1,7 +1,7 @@
 "use client";
 
 // "Beat the clock": sort 12 cards into two piles. Arrow keys work too. The clock stops while a miss
-// is explained, and it can be turned off before starting.
+// is explained, and it can be turned off before starting. Without it, there's a Listen button.
 
 import { useEffect, useState } from "react";
 import { ActionBar, RoundHeader, Stage } from "@/components/lesson/ActivityParts";
@@ -57,7 +57,7 @@ export default function RushPlay({ game, seed, onDone, timed }: PlayProps<RushGa
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5" data-read-area>
       <RoundHeader index={Math.min(index, deck.length - 1)} results={deck.map((_, i) => results[i])} />
       {timed && (
         <div className="flex items-center gap-4">
@@ -69,9 +69,9 @@ export default function RushPlay({ game, seed, onDone, timed }: PlayProps<RushGa
           </p>
         </div>
       )}
-      <Stage className="min-h-48 lg:!min-h-60">
+      <Stage key={index} listen={!timed} className="min-h-48 lg:!min-h-60">
         {card ? (
-          <p key={index} className="animate-pop max-w-lg text-2xl leading-snug font-semibold tracking-[-0.01em] sm:text-3xl sm:leading-snug">
+          <p data-read className="animate-pop max-w-lg text-2xl leading-snug font-semibold tracking-[-0.01em] sm:text-3xl sm:leading-snug">
             {card.text}
           </p>
         ) : (
@@ -86,7 +86,7 @@ export default function RushPlay({ game, seed, onDone, timed }: PlayProps<RushGa
             disabled={locked}
             className={`option px-4 py-5 text-lg font-semibold ${miss && card ? (card.bin === i ? "option--right" : "option--wrong") : ""}`}
           >
-            {b}
+            <span data-read>{b}</span>
             <span className="mt-1 hidden text-sm font-normal text-muted sm:block" aria-hidden>
               {i === 0 ? "← key" : "→ key"}
             </span>

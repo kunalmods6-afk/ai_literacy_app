@@ -5,6 +5,7 @@
 
 import { useState } from "react";
 import { ActionBar } from "@/components/lesson/ActivityParts";
+import Listen from "@/components/lesson/Listen";
 import { seededRandom, shuffleFor } from "@/core/lesson/shuffle";
 import { TARGET, bestLine, tuneCost, tuneItems, tuneScore, type TuneItem } from "@/core/games/rules";
 import type { TuneGame } from "@/core/games/types";
@@ -53,14 +54,15 @@ export default function TunePlay({ game, seed, onDone }: PlayProps<TuneGame>) {
 
   return (
     <div className="lesson-wide space-y-5">
-      <div className="unit-panel rounded-3xl px-6 py-6 sm:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div key={dayIndex} data-read-area className="unit-panel rounded-3xl px-6 py-6 sm:px-8">
+        <div className="flex flex-wrap items-center gap-3">
           <TurnLabel>Day {dayIndex + 1} of 5</TurnLabel>
-          <p className="text-sm text-muted">
+          <Listen to="news" className="order-last" />
+          <p className="ml-auto text-sm text-muted">
             Average so far: <span className="font-semibold text-ink tabular-nums">{scores.length ? average : "none yet"}</span> · Goal: {TARGET.tune}
           </p>
         </div>
-        <p className="mt-4 max-w-3xl text-xl leading-snug font-semibold tracking-[-0.01em] sm:text-2xl">{day.text}</p>
+        <p data-read className="mt-4 max-w-3xl text-xl leading-snug font-semibold tracking-[-0.01em] sm:text-2xl">{day.text}</p>
       </div>
 
       <section className="rounded-3xl bg-surface p-5 sm:p-7" aria-label="The AI's scores">

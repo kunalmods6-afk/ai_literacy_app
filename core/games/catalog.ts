@@ -1,5 +1,6 @@
 // Every game in one list, in the order they appear on the games page.
 
+import { coverOf, type GameCover } from "./cover";
 import type { Game, GameKind, Place } from "./types";
 import { PLACES } from "./types";
 import { RUN_1 } from "./content/run1";
@@ -29,18 +30,19 @@ export const GAMES: Game[] = PLACES.flatMap((p) => mix(ALL.filter((g) => g.place
 
 export const getGame = (id: string) => GAMES.find((g) => g.id === id);
 
-/** What a card needs, without the game's content, so the games page stays small. */
+/** What a card needs, without the whole game, so the games page stays small. */
 export interface GameCard {
   id: string;
   kind: GameKind;
   place: Place;
   title: string;
   blurb: string;
+  cover: GameCover;
 }
-export const gameCards = (): GameCard[] => GAMES.map(({ id, kind, place, title, blurb }) => ({ id, kind, place, title, blurb }));
+const cardOf = (g: Game): GameCard => ({ id: g.id, kind: g.kind, place: g.place, title: g.title, blurb: g.blurb, cover: coverOf(g) });
+export const gameCards = (): GameCard[] => GAMES.map(cardOf);
 
 /** The next game in the list, going back to the first after the last. */
 export function nextGame(id: string): GameCard {
-  const { id: nextId, kind, place, title, blurb } = GAMES[(GAMES.findIndex((g) => g.id === id) + 1) % GAMES.length];
-  return { id: nextId, kind, place, title, blurb };
+  return cardOf(GAMES[(GAMES.findIndex((g) => g.id === id) + 1) % GAMES.length]);
 }

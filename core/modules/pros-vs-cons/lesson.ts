@@ -9,15 +9,6 @@ export const PROS_CONS_LESSON: readonly LessonStep[] = [
     emoji: "💪",
     title: "What AI is great at",
     body: ["AI shines at jobs that involve huge amounts of data and lots of repeating:"],
-    visual: {
-      kind: "chips",
-      items: [
-        { emoji: "⚡", label: "Speed", detail: "checks millions of things in seconds" },
-        { emoji: "🔁", label: "Never gets tired", detail: "does the same task all day and night" },
-        { emoji: "🔍", label: "Spotting patterns", detail: "like helping doctors notice problems in medical scans" },
-        { emoji: "🌐", label: "Translating", detail: "turns text into dozens of languages instantly" },
-      ],
-    },
     check: {
       hint: "AI shines with huge amounts of data and a pattern to look for. Which job has both?",
       question: "Which job is AI especially good at?",

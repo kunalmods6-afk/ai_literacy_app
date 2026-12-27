@@ -24,22 +24,23 @@ export function HomeStart({ outline }: { outline: CourseOutline }) {
   );
 }
 
-export function HomeLinks({ outline, moduleCount, gameCount }: { outline: CourseOutline; moduleCount: number; gameCount: number }) {
+export function HomeLinks({ outline, moduleCount, gameCount, labCount }: { outline: CourseOutline; moduleCount: number; gameCount: number; labCount: number }) {
   const o = useCourseOverview(outline);
   const earned = o.badges.filter((b) => b.earned).length;
   const links: { href: string; title: string; sub: string; art: ArtName; unit: number }[] = [
-    { href: "/modules", title: "Modules", sub: `${moduleCount} to explore`, art: "modules", unit: 1 },
+    { href: "/modules", title: "Modules", sub: `All ${moduleCount}`, art: "modules", unit: 1 },
     { href: "/games", title: "Games", sub: `${gameCount} to play`, art: "games", unit: 3 },
-    { href: "/daily", title: "Daily challenge", sub: "One a day", art: "daily", unit: 4 },
+    { href: "/lab", title: "AI Lab", sub: `${labCount} to train`, art: "lab", unit: 5 },
+    { href: "/daily", title: "Daily", sub: "One a day", art: "daily", unit: 4 },
     { href: "/glossary", title: "Glossary", sub: "AI words", art: "glossary", unit: 2 },
-    { href: "/badges", title: "Badges", sub: o.ready && earned > 0 ? `${earned} earned` : "Earn as you learn", art: "badges", unit: 6 },
+    { href: "/badges", title: "Badges", sub: o.ready && earned > 0 ? `${earned} earned` : "Collect them", art: "badges", unit: 6 },
   ];
   return (
-    <nav aria-label="Go to" className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-5">
+    <nav aria-label="Go to" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
       {links.map((l) => (
-        <Link key={l.href} href={l.href} data-unit={l.unit} className="card-link flex items-center gap-4 rounded-3xl bg-surface p-4">
-          <span className="unit-panel grid h-12 w-12 shrink-0 place-items-center rounded-xl">
-            <ModuleArt name={l.art} className="h-7 w-7" />
+        <Link key={l.href} href={l.href} data-unit={l.unit} className="card-link flex items-center gap-3 rounded-3xl bg-surface p-3.5">
+          <span className="unit-panel grid h-11 w-11 shrink-0 place-items-center rounded-xl">
+            <ModuleArt name={l.art} className="h-6.5 w-6.5" />
           </span>
           <span className="min-w-0">
             <span className="block font-semibold">{l.title}</span>

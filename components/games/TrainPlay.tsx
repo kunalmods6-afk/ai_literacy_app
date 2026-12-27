@@ -4,6 +4,7 @@
 
 import { useState } from "react";
 import { ActionBar } from "@/components/lesson/ActivityParts";
+import Listen from "@/components/lesson/Listen";
 import { TARGET, TRAIN_PACKS, TRAIN_ROUNDS, accuracy, trainResult, trainScore } from "@/core/games/rules";
 import type { TrainGame } from "@/core/games/types";
 import { shuffleFor } from "@/core/lesson/shuffle";
@@ -55,14 +56,15 @@ export default function TrainPlay({ game, seed, onDone }: PlayProps<TrainGame>) 
         <Meter label="Right on average" value={seen ? Math.round(result.overall) : 0} suffix={seen ? "%" : ""} />
         <Meter label="Worst group" value={seen ? Math.round(result.worst) : 0} suffix={seen ? "%" : ""} tone="warn" />
       </div>
-      <div className="rounded-3xl bg-surface p-5 sm:p-7">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg">
+      <div data-read-area className="rounded-3xl bg-surface p-5 sm:p-7">
+        <div className="flex flex-wrap items-center gap-3">
+          <h2 className="mr-auto text-lg">
             Round {round + 1} of {TRAIN_ROUNDS}
           </h2>
           <p className="font-semibold" role="status">
             {tested ? "Test results are in" : left === 0 ? "All packs handed out" : `${left} pack${left === 1 ? "" : "s"} of ${game.unit} left`}
           </p>
+          <Listen to="list" />
         </div>
         <ul className="mt-4 divide-y divide-line">
           {order.map((i) => {
@@ -71,8 +73,8 @@ export default function TrainPlay({ game, seed, onDone }: PlayProps<TrainGame>) 
             return (
               <li key={g.name} className="grid items-center gap-x-6 gap-y-2.5 py-3.5 md:grid-cols-[1.3fr_1fr_auto]">
                 <div>
-                  <p className="font-semibold">{g.name}</p>
-                  <p className="text-[0.9375rem] leading-snug text-muted">{g.note}</p>
+                  <p data-read className="font-semibold">{g.name}</p>
+                  <p data-read className="text-[0.9375rem] leading-snug text-muted">{g.note}</p>
                 </div>
                 <div className="text-sm">
                   {!seen ? (

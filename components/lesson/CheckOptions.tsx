@@ -6,7 +6,7 @@ import { useMemo } from "react";
 import { asSentence, withoutPraise } from "@/core/lesson/feedback";
 import type { QuickCheck } from "@/core/lesson/types";
 import type { CheckFeedback } from "@/core/lesson/grading";
-import { shuffleFor } from "@/core/lesson/shuffle";
+import { shuffleAnswers } from "@/core/lesson/shuffle";
 import { useShuffleSeed } from "@/components/lesson/useShuffleSeed";
 
 /**
@@ -29,7 +29,7 @@ export function CheckOptions({
 }) {
   const seed = useShuffleSeed();
   const options = useMemo(
-    () => shuffleFor(check.options, `${check.question}#${round}`, seed),
+    () => shuffleAnswers(`${check.question}#${round}`, check.options, seed),
     [check.options, check.question, round, seed],
   );
   return (
@@ -59,7 +59,7 @@ export function CheckOptions({
             >
               {showAsRight ? "✓" : showAsWrong ? "✕" : String.fromCharCode(65 + i)}
             </span>
-            <span>{o.text}</span>
+            <span data-read>{o.text}</span>
           </button>
         );
       })}
@@ -69,11 +69,11 @@ export function CheckOptions({
 
 /** Why the answer is right, or what the best answer was. The headline already gives the praise. */
 export function ResultText({ result }: { result: CheckFeedback }) {
-  if (result.correct) return <p>{withoutPraise(result.feedback)}</p>;
+  if (result.correct) return <p data-read>{withoutPraise(result.feedback)}</p>;
   return (
     <>
-      <p>{result.feedback}</p>
-      <p className="mt-1.5 text-muted">
+      <p data-read>{result.feedback}</p>
+      <p data-read className="mt-1.5 text-muted">
         <strong className="text-ink">Best answer:</strong> {asSentence(result.correctOption.text)} {withoutPraise(result.correctOption.feedback)}
       </p>
     </>

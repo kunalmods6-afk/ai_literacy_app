@@ -49,17 +49,6 @@ export const MODULE_2: CourseModuleDef = {
             ["Black", "Black would be 0, 0, 0: no light of any color."],
             ["White", "White would be 255, 255, 255: every color turned all the way up."],
           ),
-          {
-            visual: {
-              kind: "chips",
-              items: [
-                { emoji: "🟥", label: "255, 0, 0", detail: "Red" },
-                { emoji: "🟩", label: "0, 255, 0", detail: "Green" },
-                { emoji: "⬛", label: "0, 0, 0", detail: "Black" },
-                { emoji: "⬜", label: "255, 255, 255", detail: "White" },
-              ],
-            },
-          },
         ),
         step(
           "ai-sees",
@@ -175,17 +164,6 @@ export const MODULE_2: CourseModuleDef = {
             ["It is definitely a dog, with no doubt", "Confidence isn't proof. AI can be very confident and very wrong."],
             ["98% of the picture is taken up by dog", "The score is about the AI's guess, not how much of the picture is covered."],
           ),
-          {
-            visual: {
-              kind: "guesses",
-              caption: "An image AI's top guesses for a photo of a husky",
-              items: [
-                { label: "Dog", percent: 98 },
-                { label: "Wolf", percent: 1 },
-                { label: "Cat", percent: 1 },
-              ],
-            },
-          },
         ),
         step(
           "fooled",

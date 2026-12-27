@@ -16,7 +16,7 @@ export const MODULE_4: CourseModuleDef = {
       title: "AI-Made Pictures and Videos",
       icon: "🖼️",
       summary: "Learn why looking closely isn't enough, and which clues you can trust.",
-      goals: ["explain why you often can't tell AI-made media just by looking", "choose clues that really help judge a post"],
+      goals: ["explain why AI-made media often can't be spotted just by looking", "choose clues that really help judge a post"],
       steps: [
         step(
           "look",
@@ -56,8 +56,8 @@ export const MODULE_4: CourseModuleDef = {
         kind: "sort",
         prompt: "You see a shocking photo online. Is each clue a reliable way to check it, or an unreliable one?",
         bins: [
-          { id: "good", label: "Reliable check", emoji: "✅" },
-          { id: "bad", label: "Unreliable", emoji: "❌" },
+          { id: "good", label: "Reliable check", emoji: "🧭" },
+          { id: "bad", label: "Unreliable", emoji: "🎲" },
         ],
         items: [
           { id: "news", emoji: "📰", text: "Several trusted news sites report the same event.", bin: "good", why: "Independent, trusted sources confirming it is strong evidence." },
@@ -172,7 +172,7 @@ export const MODULE_4: CourseModuleDef = {
       title: "Why Your Feed Looks the Way It Does",
       icon: "🫧",
       summary: "Watch a feed shrink into a bubble, one like at a time.",
-      goals: ["analyze how a recommendation system narrows what you see"],
+      goals: ["analyze how a recommendation system narrows what people see"],
       steps: [
         step(
           "recommend",
@@ -218,11 +218,11 @@ export const MODULE_4: CourseModuleDef = {
               title: "Day 1: a mixed feed",
               text: "The new account sees a bit of everything.",
               bars: [
+                { label: "Pranks", percent: 20 },
                 { label: "Sports", percent: 20 },
                 { label: "Science", percent: 20 },
                 { label: "Music", percent: 20 },
                 { label: "Cooking", percent: 20 },
-                { label: "Pranks", percent: 20 },
               ],
             },
             {
@@ -241,10 +241,10 @@ export const MODULE_4: CourseModuleDef = {
               text: "Skipping counts too. The feed shows less science and more pranks.",
               bars: [
                 { label: "Pranks", percent: 65 },
-                { label: "Music", percent: 15 },
                 { label: "Sports", percent: 10 },
-                { label: "Cooking", percent: 7 },
                 { label: "Science", percent: 3 },
+                { label: "Music", percent: 15 },
+                { label: "Cooking", percent: 7 },
               ],
             },
             {
@@ -252,10 +252,10 @@ export const MODULE_4: CourseModuleDef = {
               text: "Now almost everything is pranks, and they're getting more extreme to keep the person watching.",
               bars: [
                 { label: "Pranks", percent: 88 },
-                { label: "Music", percent: 6 },
                 { label: "Sports", percent: 3 },
-                { label: "Cooking", percent: 2 },
                 { label: "Science", percent: 1 },
+                { label: "Music", percent: 6 },
+                { label: "Cooking", percent: 2 },
               ],
             },
             {
@@ -263,9 +263,9 @@ export const MODULE_4: CourseModuleDef = {
               text: "The student searches for space videos and watches a few. The feed starts to mix again.",
               bars: [
                 { label: "Pranks", percent: 55 },
+                { label: "Sports", percent: 4 },
                 { label: "Science", percent: 30 },
                 { label: "Music", percent: 8 },
-                { label: "Sports", percent: 4 },
                 { label: "Cooking", percent: 3 },
               ],
             },

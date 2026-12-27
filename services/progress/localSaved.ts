@@ -19,6 +19,10 @@ export const STORAGE_KEYS = {
 
 /** Game scores stay in this browser and are never uploaded (see localGameStore.ts). */
 export const GAMES_KEY = "ai-literacy-games-v1";
+/** Finished lab challenges (localLabStore.ts). This browser only. */
+export const LAB_KEY = "ai-literacy-lab-v1";
+/** The step a student was on in half-finished lessons (localPlaceStore.ts). This browser only. */
+export const PLACES_KEY = "ai-literacy-places-v1";
 
 /** Fired after any local save, so the account sync knows to upload. */
 export const SAVED_EVENT = "ai-literacy-saved";
@@ -61,7 +65,7 @@ export function writeLocalSaved(data: SavedData) {
 }
 
 export function clearLocalSaved() {
-  for (const key of [...Object.values(STORAGE_KEYS), GAMES_KEY]) {
+  for (const key of [...Object.values(STORAGE_KEYS), GAMES_KEY, LAB_KEY, PLACES_KEY]) {
     try {
       window.localStorage.removeItem(key);
     } catch {

@@ -33,16 +33,6 @@ export const MODULE_11: CourseModuleDef = {
             ["It measures how heavy the computer is", "Here, weight means importance, not heaviness."],
             ["It decides the final answer by itself", "The total of all weighted inputs decides, compared to the threshold."],
           ),
-          {
-            visual: {
-              kind: "chips",
-              items: [
-                { emoji: "☀️", label: "Sunny? yes", detail: "× weight 1 = 1" },
-                { emoji: "📚", label: "Homework done? yes", detail: "× weight 2 = 2" },
-                { emoji: "➕", label: "Total = 3", detail: "Threshold is 3, so: YES, go to the park!" },
-              ],
-            },
-          },
         ),
         step(
           "brain",
@@ -267,15 +257,16 @@ export const MODULE_11: CourseModuleDef = {
       activityTitle: "Down the error hill",
       activity: {
         kind: "sim",
-        prompt: "The ball 🔴 is the network's current weights. Lower is less error. Step through training.",
+        prompt: "The ball shows the network's weights right now. Lower on the hill means less error. Step through training.",
         sim: {
           type: "stepper",
+          picture: "hill",
           frames: [
-            { title: "Start: high error", text: "Random starting weights. The network gets most answers wrong.", grid: ["🔴 ⬜ ⬜ ⬜ ⬜ ⬜ ⬜", "🟫 ⬜ ⬜ ⬜ ⬜ ⬜ 🟫", "🟫 🟫 ⬜ ⬜ ⬜ 🟫 🟫", "🟫 🟫 🟫 ⬜ 🟫 🟫 🟫"], bars: [{ label: "Error", percent: 90 }] },
-            { title: "Feel the slope, take a step", text: "The ground slopes down to the right, so it nudges the weights that way.", grid: ["⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜", "🟫 🔴 ⬜ ⬜ ⬜ ⬜ 🟫", "🟫 🟫 ⬜ ⬜ ⬜ 🟫 🟫", "🟫 🟫 🟫 ⬜ 🟫 🟫 🟫"], bars: [{ label: "Error", percent: 60 }] },
-            { title: "Keep stepping", text: "Each small step lowers the error a bit more.", grid: ["⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜", "🟫 ⬜ ⬜ ⬜ ⬜ ⬜ 🟫", "🟫 🟫 🔴 ⬜ ⬜ 🟫 🟫", "🟫 🟫 🟫 ⬜ 🟫 🟫 🟫"], bars: [{ label: "Error", percent: 30 }] },
-            { title: "The bottom", text: "No direction goes lower. Training has found good weights.", grid: ["⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜", "🟫 ⬜ ⬜ ⬜ ⬜ ⬜ 🟫", "🟫 🟫 ⬜ ⬜ ⬜ 🟫 🟫", "🟫 🟫 🟫 🔴 🟫 🟫 🟫"], bars: [{ label: "Error", percent: 8 }] },
-            { title: "Too-big steps", text: "If the steps are too big, the ball jumps from one side to the other and never settles at the bottom.", grid: ["⬜ ⬜ ⬜ ⬜ ⬜ ⬜ ⬜", "🔴 ⬜ ⬜ ↔️ ⬜ ⬜ 🔴", "🟫 🟫 ⬜ ⬜ ⬜ 🟫 🟫", "🟫 🟫 🟫 ⬜ 🟫 🟫 🟫"], bars: [{ label: "Error", percent: 70 }] },
+            { title: "Start: high error", text: "Random starting weights. The network gets most answers wrong." },
+            { title: "Feel the slope, take a step", text: "The ground slopes down to the right, so training nudges the weights that way." },
+            { title: "Keep stepping", text: "Each small step lowers the error a bit more. The steps get shorter as the ground gets flatter." },
+            { title: "The bottom", text: "No direction goes lower. Training has found good weights." },
+            { title: "Too-big steps", text: "If the steps are too big, the ball jumps from one side to the other and never settles at the bottom." },
           ],
         },
         questions: [

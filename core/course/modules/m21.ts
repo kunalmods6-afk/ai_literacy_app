@@ -77,7 +77,7 @@ export const MODULE_21: CourseModuleDef = {
       title: "Ask for Hints, Not Answers",
       icon: "💡",
       summary: "Choose requests that keep you thinking.",
-      goals: ["choose AI requests that give hints and keep you thinking"],
+      goals: ["choose AI requests that give hints and keep them thinking"],
       steps: [
         step(
           "hint",
@@ -209,7 +209,7 @@ export const MODULE_21: CourseModuleDef = {
       title: "Being Honest About AI",
       icon: "🙌",
       summary: "Decide when and how to say you used AI.",
-      goals: ["decide when and how to tell a teacher you used AI"],
+      goals: ["decide when and how to tell a teacher they used AI"],
       steps: [
         step(
           "honest",

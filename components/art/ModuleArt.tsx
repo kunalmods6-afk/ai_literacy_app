@@ -13,7 +13,7 @@ const line2 = { ...line, stroke: B };
 const dots = (pts: number[][], r: number, fill = A) => pts.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill={fill} />);
 const boxes = (pts: number[][], s: number, fill = A) => pts.map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width={s} height={s} rx={s * 0.22} fill={fill} />);
 
-export type ArtName = number | "modules" | "daily" | "glossary" | "badges" | "lost" | "games" | "run" | "tune" | "train" | "rush" | "trust" | "case";
+export type ArtName = number | "modules" | "daily" | "glossary" | "badges" | "lost" | "games" | "lab" | "run" | "tune" | "train" | "rush" | "trust" | "case";
 
 const ART: Record<string, ReactNode> = {
   // Examples go in, a guess comes out.
@@ -289,6 +289,14 @@ const ART: Record<string, ReactNode> = {
       <path d="M28 26 H68 Q92 26 92 56 Q92 78 80 78 Q72 78 64 64 H32 Q24 78 16 78 Q4 78 4 56 Q4 26 28 26 Z" fill={A} />
       <path d="M30 36 V54 M21 45 H39" stroke="var(--art-bg)" strokeWidth="7" />
       {dots([[62, 50], [74, 40]], 6, B)}
+    </>
+  ),
+  // A flask with pixels in it.
+  lab: (
+    <>
+      <path d="M31 58 H65 L79 80 Q82 88 74 88 H22 Q14 88 17 80 Z" fill={B} />
+      <path d="M38 8 V36 L13 78 Q8 90 21 90 H75 Q88 90 83 78 L58 36 V8 M30 8 H66" {...line} />
+      {boxes([[34, 68], [52, 70], [43, 50]], 11)}
     </>
   ),
   // Three meters: how it's going, how much people trust you, how risky it is.

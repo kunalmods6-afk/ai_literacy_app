@@ -10,6 +10,7 @@ import type { GameCard } from "@/core/games/catalog";
 import { KIND_INFO, reachedGoal } from "@/core/games/rules";
 import { PLACES } from "@/core/games/types";
 import { useGameScores } from "@/services/progress/localGameStore";
+import GameCover from "./GameCover";
 
 export default function GamesView({ games }: { games: GameCard[] }) {
   const router = useRouter();
@@ -32,7 +33,7 @@ export default function GamesView({ games }: { games: GameCard[] }) {
   }
 
   return (
-    <div data-unit={place.unit}>
+    <div>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <h1 className="text-4xl sm:text-5xl">Games</h1>
@@ -63,7 +64,7 @@ export default function GamesView({ games }: { games: GameCard[] }) {
         ))}
       </div>
 
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label={`${place.title} games`}>
+      <ul className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label={`${place.title} games`}>
         {games
           .filter((g) => g.place === place.id)
           .map((g) => {
@@ -71,15 +72,16 @@ export default function GamesView({ games }: { games: GameCard[] }) {
             const met = best !== undefined && reachedGoal(g, best);
             return (
               <li key={g.id} className="flex">
-                <Link href={`/games/${g.id}`} className="card-link flex w-full gap-4 rounded-3xl bg-surface p-4">
-                  <span className="unit-panel grid h-16 w-16 shrink-0 place-items-center rounded-2xl">
-                    <ModuleArt name={g.kind} className="h-10 w-10" />
-                  </span>
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="leading-snug font-semibold tracking-[-0.01em]">{g.title}</span>
+                <Link href={`/games/${g.id}`} data-unit={KIND_INFO[g.kind].unit} className="card-link flex w-full flex-col overflow-hidden rounded-3xl bg-surface">
+                  <GameCover cover={g.cover} className="h-44" />
+                  <span className="flex min-w-0 flex-1 flex-col p-4 sm:px-5">
+                    <span className="text-lg leading-snug font-semibold tracking-[-0.012em]">{g.title}</span>
                     <span className="mt-1 text-[0.9375rem] leading-snug text-muted">{g.blurb}</span>
-                    <span className="mt-auto flex justify-between gap-3 pt-2.5 text-sm text-muted">
-                      <span>{KIND_INFO[g.kind].name}</span>
+                    <span className="mt-auto flex items-center justify-between gap-3 pt-3.5 text-sm text-muted">
+                      <span className="flex items-center gap-2 font-medium">
+                        <ModuleArt name={g.kind} className="h-5 w-5" />
+                        {KIND_INFO[g.kind].name}
+                      </span>
                       {best !== undefined && <span className={`font-semibold ${met ? "text-success" : "text-ink"}`}>{met ? `Goal met: ${best}` : `Best: ${best}`}</span>}
                     </span>
                   </span>

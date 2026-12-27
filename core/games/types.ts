@@ -3,14 +3,14 @@
 // and a target to reach.
 
 export const PLACES = [
-  { id: "school", title: "School", unit: 1 },
-  { id: "friends", title: "Friends and phones", unit: 3 },
-  { id: "online", title: "Online", unit: 5 },
-  { id: "shop", title: "Shopping", unit: 6 },
-  { id: "health", title: "Health and safety", unit: 4 },
-  { id: "travel", title: "Getting around", unit: 5 },
-  { id: "nature", title: "Nature", unit: 2 },
-  { id: "work", title: "Work", unit: 3 },
+  { id: "school", title: "School" },
+  { id: "friends", title: "Friends and phones" },
+  { id: "online", title: "Online" },
+  { id: "shop", title: "Shopping" },
+  { id: "health", title: "Health and safety" },
+  { id: "travel", title: "Getting around" },
+  { id: "nature", title: "Nature" },
+  { id: "work", title: "Work" },
 ] as const;
 export type Place = (typeof PLACES)[number]["id"];
 

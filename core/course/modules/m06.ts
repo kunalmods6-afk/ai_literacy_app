@@ -9,7 +9,7 @@ function feature(id: string, emoji: string, label: string, useful: boolean, note
     id,
     label: `${emoji} ${label}`,
     options: [
-      { id: "use", emoji: "✅", text: "Use it", points: useful ? 2 : 0, note },
+      { id: "use", emoji: "📥", text: "Use it", points: useful ? 2 : 0, note },
       { id: "skip", emoji: "⏭️", text: "Skip it", points: useful ? 0 : 2, note },
     ],
   };

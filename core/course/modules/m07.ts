@@ -318,11 +318,12 @@ export const MODULE_7: CourseModuleDef = {
           type: "slider",
           label: "Spam threshold",
           ends: ["Low (flag a lot)", "High (flag only very sure)"],
+          picture: "threshold",
           states: [
-            { value: "Threshold 30%", emoji: "🚧", title: "Catches all 20 spam, but flags 15 real emails", text: "No misses, but lots of false alarms. Important emails end up in spam.", bars: [{ label: "Spam caught", percent: 100 }, { label: "Real emails wrongly flagged", percent: 19 }] },
-            { value: "Threshold 50%", emoji: "⚖️", title: "Catches 19 spam, flags 5 real emails", text: "Fewer false alarms, and one spam slips through.", bars: [{ label: "Spam caught", percent: 95 }, { label: "Real emails wrongly flagged", percent: 6 }] },
-            { value: "Threshold 70%", emoji: "🎯", title: "Catches 17 spam, flags 1 real email", text: "A balance many email apps aim for.", bars: [{ label: "Spam caught", percent: 85 }, { label: "Real emails wrongly flagged", percent: 1 }] },
-            { value: "Threshold 90%", emoji: "🕳️", title: "Catches 10 spam, flags 0 real emails", text: "No false alarms, but half the spam gets into the inbox.", bars: [{ label: "Spam caught", percent: 50 }, { label: "Real emails wrongly flagged", percent: 0 }] },
+            { value: "Threshold 30%", title: "Catches all 20 spam, but flags 15 real emails", text: "No misses, but lots of false alarms. Important emails end up in spam." },
+            { value: "Threshold 50%", title: "Catches 19 spam, flags 5 real emails", text: "Fewer false alarms, and one spam slips through." },
+            { value: "Threshold 70%", title: "Catches 17 spam, flags 1 real email", text: "A balance many email apps aim for." },
+            { value: "Threshold 90%", title: "Catches 10 spam, flags 0 real emails", text: "No false alarms, but half the spam gets into the inbox." },
           ],
         },
         questions: [
@@ -412,12 +413,13 @@ export const MODULE_7: CourseModuleDef = {
         prompt: "A model is learning to sort pictures of recycling into paper, plastic, and metal. Step through its training.",
         sim: {
           type: "stepper",
+          picture: "learning",
           frames: [
-            { title: "Round 0: before training", text: "It's just guessing. With 3 choices, guessing gets about 33%.", bars: [{ label: "Training score", percent: 33 }, { label: "Test score", percent: 33 }] },
-            { title: "Round 1", text: "Big improvement. It noticed shiny things are often metal.", bars: [{ label: "Training score", percent: 65 }, { label: "Test score", percent: 62 }] },
-            { title: "Round 5", text: "Still improving on both. It's learning real patterns.", bars: [{ label: "Training score", percent: 86 }, { label: "Test score", percent: 83 }] },
-            { title: "Round 10", text: "The test score has leveled off. This is about the best it gets.", bars: [{ label: "Training score", percent: 91 }, { label: "Test score", percent: 86 }] },
-            { title: "Round 30", text: "Training score is nearly perfect, but test score dropped. It's memorizing its training pictures.", bars: [{ label: "Training score", percent: 99 }, { label: "Test score", percent: 79 }] },
+            { title: "Round 0: before training", text: "It's just guessing. With 3 choices, guessing gets about 33%." },
+            { title: "Round 1", text: "Big improvement. It noticed shiny things are often metal." },
+            { title: "Round 5", text: "Still improving on both. It's learning real patterns." },
+            { title: "Round 10", text: "The test score has leveled off. This is about the best it gets." },
+            { title: "Round 30", text: "The training score is nearly perfect, but the test score dropped. It's memorizing its training pictures." },
           ],
         },
         questions: [

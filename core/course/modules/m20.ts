@@ -170,7 +170,7 @@ export const MODULE_20: CourseModuleDef = {
         kind: "sort",
         prompt: "Sort each AI use into the EU AI Act's risk levels.",
         bins: [
-          { id: "banned", label: "Banned", emoji: "⛔" },
+          { id: "banned", label: "Banned", emoji: "🔒" },
           { id: "high", label: "High risk: strict checks", emoji: "🔶" },
           { id: "transparent", label: "Must tell people", emoji: "📢" },
           { id: "minimal", label: "Minimal risk", emoji: "🟢" },
@@ -296,7 +296,7 @@ export const MODULE_20: CourseModuleDef = {
             label: "Learning",
             options: [
               { id: "practice", emoji: "📚", text: "AI is for practice and explanations, not for doing graded work", points: 2, note: "Protects learning while allowing helpful uses." },
-              { id: "ban", emoji: "⛔", text: "AI is banned for everything, always", points: 1, note: "Simple, but blocks helpful uses like practice." },
+              { id: "ban", emoji: "🔒", text: "AI is banned for everything, always", points: 1, note: "Simple, but blocks helpful uses like practice." },
               { id: "anything", emoji: "🎉", text: "Use AI for anything, anytime", points: 0, note: "Students could skip the learning." },
             ],
           },

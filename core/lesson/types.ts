@@ -16,20 +16,13 @@ export interface QuickCheck {
   hint?: string;
 }
 
-/** Optional example shown under the text. */
-export type LessonVisual =
-  | { kind: "compare"; items: { emoji: string; title: string; text: string }[] }
-  | { kind: "chips"; items: { emoji: string; label: string; detail?: string }[] }
-  | { kind: "guesses"; caption: string; items: { label: string; percent: number }[] };
-
 export interface LessonStep {
   id: string;
   emoji: string;
   title: string;
-  /** Paragraphs shown before the visual. Keep each one short. */
+  /** Paragraphs shown before the picture (core/figures has one for every step). Keep each one short. */
   body: string[];
-  visual?: LessonVisual;
-  /** Paragraphs shown after the visual (optional). */
+  /** Paragraphs shown after the picture (optional). */
   after?: string[];
   check: QuickCheck;
   /** Optional harder bonus question for fast finishers, shown after the main check. Not scored or saved. */

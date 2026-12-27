@@ -5,9 +5,9 @@
 export type Decision = "yes" | "human" | "no";
 
 export const DECISIONS: readonly { id: Decision; emoji: string; label: string }[] = [
-  { id: "yes", emoji: "✅", label: "Yes" },
+  { id: "yes", emoji: "👍", label: "Yes" },
   { id: "human", emoji: "👀", label: "Only with a human checking" },
-  { id: "no", emoji: "⛔", label: "No" },
+  { id: "no", emoji: "✋", label: "No" },
 ];
 
 export interface ReasonOption {

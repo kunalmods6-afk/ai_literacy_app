@@ -1,16 +1,19 @@
 import { describe, expect, it } from "vitest";
-import type { ModuleId } from "../modules/registry";
-import { badgesFor, milestonesCrossed } from "./badges";
+import { MODULES } from "../modules/registry";
+import { recordCompletion, type ProgressMap } from "../progress/progress";
+import { BASICS_LESSONS } from "../modules/basics";
+import { badgesFor, newlyEarned } from "./badges";
 import { COURSE } from "./catalog";
-import { courseOutline } from "./outline";
-import { checkToSuggest, courseStats, hasStarted, nextLesson } from "./overview";
-import { parseCourseProgress, type CourseProgress } from "./progress";
+import { courseOutline, courseShape } from "./outline";
+import { checkToSuggest, courseStats, doneLessons, hasStarted, nextLesson } from "./overview";
+import { lessonCounts, parseCourseProgress, recordLesson, type CourseProgress } from "./progress";
 import { seededRandom } from "../lesson/shuffle";
-import { moduleCheckId, moduleCheckRounds, passedCheck, pickPractice, practiceRounds } from "./review";
+import { lessonRounds, moduleCheckId, needsReview, passedCheck, pickPractice, scoreByLesson } from "./review";
 
 const outline = courseOutline();
-const none = new Set<ModuleId>();
-const allBasics = new Set<ModuleId>(["what-is-ai", "ai-in-real-world", "pros-vs-cons", "coding-vs-ai"]);
+const none: ProgressMap = {};
+/** Module 1 finished, with 3 of 4 points in every lesson. */
+const allBasics = MODULES.reduce<ProgressMap>((p, m) => recordCompletion(p, m.id, 3, 4), {});
 
 function allCourseDone(): CourseProgress {
   const p: CourseProgress = {};
@@ -44,6 +47,12 @@ describe("nextLesson and hasStarted", () => {
 
   it("moves into Module 2 after Module 1, skipping finished lessons", () => {
     expect(nextLesson(outline, allBasics, { "2.1": [1, 2] })?.id).toBe("2.2");
+  });
+
+  it("goes back to a lesson that was left halfway, unless it's finished now", () => {
+    expect(nextLesson(outline, allBasics, {}, ["7.3", "2.4"])?.id).toBe("7.3");
+    expect(nextLesson(outline, allBasics, { "7.3": [1, 2] }, ["7.3", "2.4"])?.id).toBe("2.4");
+    expect(nextLesson(outline, allBasics, { "7.3": [1, 2] }, ["7.3"])?.id).toBe("2.1");
     expect(hasStarted(allBasics, {})).toBe(true);
   });
 
@@ -73,16 +82,38 @@ describe("courseStats", () => {
     expect(s.checksPassed).toBe(1);
     expect(s.lessonsDone).toBe(1);
   });
+
+  it("counts a perfect Module 1 lesson like any other", () => {
+    const first = recordCompletion(none, "what-is-ai", 8, 8);
+    expect(courseStats(outline, first, {}).perfectLessons).toBe(1);
+    expect(courseStats(outline, allBasics, {}).perfectLessons).toBe(0);
+    expect(lessonCounts(first, { "2.1": [4, 4], "2.2": [1, 4], "2.q": [10, 10] })).toEqual({ lessons: 3, perfect: 2 });
+  });
 });
 
 describe("module checks", () => {
   it("uses every learn-step question in the module, each labeled with its lesson", () => {
     for (const m of COURSE) {
-      const rounds = moduleCheckRounds(m);
+      const rounds = lessonRounds(m.lessons);
       expect(rounds.length).toBe(m.lessons.reduce((n, l) => n + l.steps.length, 0));
       expect(new Set(rounds.map((r) => r.id)).size).toBe(rounds.length);
       expect(rounds[0].setup).toContain(`Lesson ${m.number}.1`);
     }
+  });
+
+  it("shows how each lesson went, in course order", () => {
+    const rounds = lessonRounds(COURSE.find((m) => m.number === 7)!.lessons);
+    const missed = [rounds[0].id, rounds.at(-1)!.id];
+    const rows = scoreByLesson([...rounds].reverse(), missed);
+    expect(rows.map((r) => r.lessonId)).toEqual(["7.1", "7.2", "7.3", "7.4", "7.5"]);
+    expect(rows.reduce((n, r) => n + r.total, 0)).toBe(rounds.length);
+    expect(rows.filter((r) => r.correct < r.total).map((r) => r.lessonId)).toEqual(["7.1", "7.5"]);
+    expect(scoreByLesson(lessonRounds([...COURSE[8].lessons, ...COURSE[0].lessons]), []).map((r) => r.lessonId)[0]).toBe("2.1");
+  });
+
+  it("suggests another look below two thirds right", () => {
+    expect([needsReview(1, 2), needsReview(1, 3), needsReview(0, 1)]).toEqual([true, true, true]);
+    expect([needsReview(2, 3), needsReview(2, 2)]).toEqual([false, false]);
   });
 
   it("saves under an id that the progress reader accepts", () => {
@@ -117,8 +148,57 @@ describe("badges", () => {
   });
 });
 
+describe("new badges on finish screens", () => {
+  const shape = courseShape();
+  const badges = (basics: ProgressMap, course: CourseProgress, streak = 0) => badgesFor(shape, courseStats(shape, basics, course), streak);
+  const ids = (a: ReturnType<typeof badges>, b: ReturnType<typeof badges>) => newlyEarned(a, b).map((x) => x.id);
+
+  it("gives the same badges as the full outline, in about 2 KB", () => {
+    const p = { ...allCourseDone(), "7.q": [10, 10] } as CourseProgress;
+    expect(badges(allBasics, p, 3)).toEqual(badgesFor(outline, courseStats(outline, allBasics, p), 3));
+    expect(JSON.stringify(shape).length).toBeLessThan(3000);
+  });
+
+  it("announces a first lesson, a perfect one, and nothing the second time", () => {
+    const first = recordCompletion(none, "what-is-ai", 12, 12);
+    expect(ids(badges(none, {}), badges(first, {}))).toEqual(["first-lesson", "perfect-1"]);
+    expect(ids(badges(first, {}), badges(recordCompletion(first, "what-is-ai", 12, 12), {}))).toEqual([]);
+  });
+
+  it("announces a finished module, a passed check and a streak", () => {
+    const m = COURSE[0];
+    const almost = Object.fromEntries(m.lessons.slice(1).map((l) => [l.id, [1, 4]])) as CourseProgress;
+    const whole = recordLesson(almost, m.lessons[0].id, 1, 4);
+    expect(ids(badges(none, almost), badges(none, whole))).toEqual(["module-1"]);
+    expect(ids(badges(none, whole), badges(none, recordLesson(whole, "2.q", 7, 10)))).toEqual([]);
+    expect(ids(badges(none, whole), badges(none, recordLesson(whole, "2.q", 8, 10)))).toEqual(["check-1"]);
+    expect(ids(badges(none, {}, 2), badges(none, {}, 3))).toEqual(["streak-3"]);
+  });
+
+  it("announces every badge exactly once on the way through the whole course", () => {
+    const seen: string[] = [];
+    let basics = none;
+    let course: CourseProgress = {};
+    const step = (b: ProgressMap, c: CourseProgress) => {
+      seen.push(...ids(badges(basics, course), badges(b, c)));
+      [basics, course] = [b, c];
+    };
+    for (const m of MODULES) step(recordCompletion(basics, m.id, 4, 4), course);
+    for (const m of COURSE) for (const id of [...m.lessons.map((l) => l.id), moduleCheckId(m.number)]) step(basics, recordLesson(course, id, 10, 10));
+    for (let day = 1; day <= 7; day++) seen.push(...ids(badges(basics, course, day - 1), badges(basics, course, day)));
+    expect([...seen].sort()).toEqual(badges(basics, course, 7).map((b) => b.id).sort());
+  });
+});
+
 describe("unit practice", () => {
-  const rounds = practiceRounds(COURSE.filter((m) => m.number >= 6 && m.number <= 10));
+  const rounds = lessonRounds(COURSE.filter((m) => m.number >= 6 && m.number <= 10).flatMap((m) => m.lessons));
+
+  it("opens up for a student who has only done Module 1", () => {
+    const unit1 = lessonRounds([...BASICS_LESSONS, ...COURSE.filter((m) => m.number <= 5).flatMap((m) => m.lessons)]);
+    const picked = pickPractice(unit1, doneLessons(recordCompletion(none, "what-is-ai", 5, 12), {}), 10, seededRandom(2));
+    expect(picked.length).toBe(BASICS_LESSONS[0].steps.length);
+    expect(new Set(picked.map((r) => r.lessonId))).toEqual(new Set(["1.1"]));
+  });
 
   it("tags every question with a real lesson id", () => {
     const ids = new Set(COURSE.flatMap((m) => m.lessons.map((l) => l.id)));
@@ -139,14 +219,6 @@ describe("unit practice", () => {
   it("caps at the count", () => {
     const all = new Set(rounds.map((r) => r.lessonId));
     expect(pickPractice(rounds, all, 10, seededRandom(1))).toHaveLength(10);
-  });
-});
-
-describe("milestonesCrossed", () => {
-  it("reports badges reached by this lesson only", () => {
-    expect(milestonesCrossed({ lessons: 0, perfect: 0 }, { lessons: 1, perfect: 1 }).map((m) => m.id)).toEqual(["first-lesson", "perfect-1"]);
-    expect(milestonesCrossed({ lessons: 9, perfect: 3 }, { lessons: 10, perfect: 3 }).map((m) => m.id)).toEqual(["lessons-10"]);
-    expect(milestonesCrossed({ lessons: 10, perfect: 3 }, { lessons: 10, perfect: 3 })).toEqual([]);
   });
 });
 

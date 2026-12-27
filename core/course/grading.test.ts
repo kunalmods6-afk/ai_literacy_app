@@ -151,4 +151,11 @@ describe("course progress", () => {
     expect(parseCourseProgress("not json")).toEqual({});
     expect(mergeCourseProgress({ "2.1": [1, 3] }, { "2.1": [3, 3], "2.2": [1, 4] })).toEqual({ "2.1": [3, 3], "2.2": [1, 4] });
   });
+
+  it("compares by percentage when the number of questions has changed", () => {
+    // Passed with 9 of 10. The check now has 13 questions, and a retake goes worse.
+    expect(recordLesson({ "2.q": [9, 10] }, "2.q", 9, 13)["2.q"]).toEqual([9, 10]);
+    expect(recordLesson({ "2.q": [9, 10] }, "2.q", 13, 13)["2.q"]).toEqual([13, 13]);
+    expect(mergeCourseProgress({ "2.q": [9, 10] }, { "2.q": [10, 13] })["2.q"]).toEqual([9, 10]);
+  });
 });

@@ -1,19 +1,52 @@
 "use client";
 
 // Simulators: things to play with before answering questions. Each one is a small, prepared
-// model of an idea (a pixel grid, a slider, a step-by-step process, a next-word chain, a neuron,
-// a tic-tac-toe opponent). Nothing here calls a real AI.
+// model of an idea (a pixel grid, a slider, a step-by-step process, worlds grown from seeds, a
+// next-word chain, a neuron, a tic-tac-toe opponent). Nothing here calls a real AI.
 
-import { useState } from "react";
-import type { ChainSim, NeuronSim, PixelSim, SliderSim, StepperSim } from "@/core/course/types";
+import dynamic from "next/dynamic";
+import { useRef, useState } from "react";
+import WorldMap from "@/components/figures/WorldMap";
+import Listen from "@/components/lesson/Listen";
+import type { ChainSim, NeuronSim, PixelSim, SliderSim, StepperSim, WorldSim } from "@/core/course/types";
 import { neuronAgreement, neuronFires, neuronTotal, pixelNumbers } from "@/core/course/grading";
 import { bestMove, emptyBoard, winner, winningLine, type Board } from "@/core/course/tictactoe";
-import { Visual } from "@/components/lesson/LessonStepView";
 
 const panel = "rounded-3xl bg-surface p-5 sm:p-8";
 
+/** How likely each guess is. The top one is darkest. */
 function Bars({ bars }: { bars: { label: string; percent: number }[] }) {
-  return <Visual visual={{ kind: "guesses", caption: "", items: bars }} />;
+  return (
+    <ul className="space-y-3 rounded-3xl bg-surface p-5 sm:p-6">
+      {bars.map((b, i) => (
+        <li key={b.label} className="grid grid-cols-[6.5rem_1fr_2.75rem] items-center gap-3">
+          <span className="text-[0.9375rem] leading-tight font-medium">{b.label}</span>
+          <span className="h-4 overflow-hidden rounded-full bg-fill" aria-hidden>
+            <span className={`block h-full rounded-full transition-[width] duration-500 ${i === 0 ? "bg-[var(--unit)]" : "bg-[color-mix(in_srgb,var(--unit)_45%,var(--surface))]"}`} style={{ width: `${b.percent}%` }} />
+          </span>
+          <span className="text-right font-semibold tabular-nums">{b.percent}%</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Chips({ chips }: { chips: { emoji: string; label: string; detail?: string }[] }) {
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2">
+      {chips.map((c) => (
+        <li key={c.label} className="flex items-center gap-3 rounded-2xl bg-surface px-4 py-3">
+          <span className="text-2xl" aria-hidden>
+            {c.emoji}
+          </span>
+          <span>
+            <span className="block font-semibold">{c.label}</span>
+            {c.detail && <span className="block text-sm text-muted">{c.detail}</span>}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 // ---------- Pixel grid ----------
@@ -76,40 +109,59 @@ export function PixelSimView({ sim }: { sim: PixelSim }) {
 
 // ---------- Slider ----------
 
+const SliderPicture = dynamic(() => import("./SliderPicture"), { loading: () => <div className="h-72" /> });
+
 export function SliderSimView({ sim }: { sim: SliderSim }) {
   const [i, setI] = useState(0);
-  const st = sim.states[i];
   return (
-    <div className={`${panel} grid items-center gap-6 lg:grid-cols-2 lg:gap-10`}>
-      <label className="block">
-        <span className="text-lg font-semibold">{sim.label}</span>
-        <input
-          type="range"
-          min={0}
-          max={sim.states.length - 1}
-          step={1}
-          value={i}
-          onChange={(e) => setI(Number(e.target.value))}
-          className="range mt-6 w-full"
-          aria-valuetext={st.value}
-        />
-        <span className="mt-3 flex justify-between text-sm text-muted">
-          <span>{sim.ends[0]}</span>
-          <span>{sim.ends[1]}</span>
-        </span>
-      </label>
-      <div key={i} className="unit-panel animate-pop min-h-60 rounded-2xl p-6">
-        <p className="font-bold text-primary">{st.value}</p>
-        <p className="mt-1 text-xl font-semibold">
-          <span aria-hidden>{st.emoji} </span>
-          {st.title}
-        </p>
-        <p className="mt-1">{st.text}</p>
-        {st.bars && (
-          <div className="mt-4">
-            <Bars bars={st.bars} />
-          </div>
-        )}
+    <div className={`${panel} grid grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-10`} data-read-area>
+      {/* Phones: picture, slider, caption, so all three stay in view. Laptops: the picture is on the right. */}
+      <div className="contents lg:block">
+        {/* Every caption takes up its space all the time, so the slider never moves. */}
+        <div className="order-3 grid" aria-live="polite">
+          {sim.states.map((st, n) => (
+            <div key={n} className={`[grid-area:1/1] lg:self-end ${n === i ? "animate-pop" : "invisible"}`} aria-hidden={n !== i}>
+              <div className="flex items-center justify-between gap-4">
+                <p className="font-semibold text-primary">{st.value}</p>
+                {n === i && <Listen to="result" />}
+              </div>
+              <h3 data-read={n === i || undefined} className="mt-1 text-2xl font-semibold">
+                {st.title}
+              </h3>
+              <p data-read={n === i || undefined} className="mt-2 text-lg">
+                {st.text}
+              </p>
+            </div>
+          ))}
+        </div>
+        <label className="order-2 block lg:mt-8">
+          <span className="font-semibold">{sim.label}</span>
+          <input
+            type="range"
+            min={0}
+            max={sim.states.length - 1}
+            step={1}
+            value={i}
+            onChange={(e) => setI(Number(e.target.value))}
+            className="range mt-2 w-full"
+            aria-valuetext={sim.states[i].value}
+          />
+          {/* One mark for each place the slider stops. */}
+          <span className="flex justify-between px-2.5" aria-hidden>
+            {sim.states.map((_, n) => (
+              <span key={n} className={`h-1 w-1 rounded-full ${n === i ? "bg-primary" : "bg-line-strong"}`} />
+            ))}
+          </span>
+          <span className="mt-2 flex justify-between text-sm text-muted">
+            <span>{sim.ends[0]}</span>
+            <span>{sim.ends[1]}</span>
+          </span>
+        </label>
+      </div>
+      <div className="unit-panel order-1 min-w-0 rounded-3xl p-4 sm:p-5">
+        <div className="mx-auto max-w-md">
+          <SliderPicture name={sim.picture} step={i} />
+        </div>
       </div>
     </div>
   );
@@ -117,11 +169,24 @@ export function SliderSimView({ sim }: { sim: SliderSim }) {
 
 // ---------- Stepper ----------
 
-export function StepperSimView({ sim }: { sim: StepperSim }) {
+const loadPicture = () => import("./StepPicture");
+const StepPicture = dynamic(loadPicture, { loading: () => <div className="h-72" /> });
+
+/** Its "Next step" button turns into the way on to the questions, so there's always one thing to press. */
+export function StepperSimView({ sim, onDone, doneLabel }: { sim: StepperSim; onDone: () => void; doneLabel: string }) {
   const [i, setI] = useState(0);
+  const changed = useRef(0);
+  const last = sim.frames.length - 1;
   const f = sim.frames[i];
+  function go(to: number) {
+    // Someone clicking fast shouldn't skip the last step.
+    if (to > last && performance.now() - changed.current < 600) return;
+    changed.current = performance.now();
+    if (to > last) onDone();
+    else setI(to);
+  }
   return (
-    <div className={`${panel} space-y-4`}>
+    <div className={`${panel} space-y-5`} data-read-area>
       <div className="flex items-center gap-4">
         <div className="flex flex-1 gap-1.5" aria-hidden>
           {sim.frames.map((_, n) => (
@@ -131,39 +196,98 @@ export function StepperSimView({ sim }: { sim: StepperSim }) {
         <p className="text-sm font-medium text-muted tabular-nums">
           {i + 1} of {sim.frames.length}
         </p>
+        <Listen key={i} to="step" />
       </div>
-      <div key={i} className="animate-pop grid min-h-72 items-center gap-6 pt-2 lg:grid-cols-2 lg:gap-10">
-        <div>
-          <h3 className="text-2xl font-semibold">{f.title}</h3>
-          <p className="mt-2 text-lg">{f.text}</p>
-        </div>
-        {f.grid && (
-          <div className="unit-panel w-fit justify-self-center rounded-3xl p-5 text-3xl leading-tight" aria-hidden>
-            {f.grid.map((row, r) => (
-              <div key={r} className="flex gap-1">
-                {row.split(" ").map((cell, c) => (
-                  <span key={c} className="grid h-11 w-11 place-items-center sm:h-12 sm:w-12">
-                    {cell}
-                  </span>
-                ))}
+      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-10">
+        {/* Phones: caption, picture, buttons. Laptops: the picture moves to the right of the other two. */}
+        <div className="contents lg:block">
+          {/* Every caption takes up its space all the time, so nothing below it moves. */}
+          <div className="order-1 grid" aria-live="polite">
+            {sim.frames.map((frame, n) => (
+              <div key={n} className={`[grid-area:1/1] lg:self-end ${n === i ? "animate-pop" : "invisible"}`} aria-hidden={n !== i}>
+                <h3 data-read={n === i || undefined} className="text-2xl font-semibold">
+                  {frame.title}
+                </h3>
+                <p data-read={n === i || undefined} className="mt-2 text-lg">
+                  {frame.text}
+                </p>
               </div>
             ))}
           </div>
-        )}
-        {f.chips && <Visual visual={{ kind: "chips", items: f.chips }} />}
-        {f.bars && <Bars bars={f.bars} />}
+          <div className="order-3 lg:mt-8">
+            <div className="flex gap-3">
+              <button onClick={() => go(i - 1)} disabled={i === 0} className="btn-secondary px-6 py-3 disabled:opacity-40">
+                Back
+              </button>
+              <button onClick={() => go(i + 1)} className="btn-primary flex-1 py-3">
+                {i === last ? doneLabel : "Next step"}
+              </button>
+            </div>
+            <button onClick={onDone} className={`mt-3 w-full py-1.5 text-sm font-medium text-muted hover:text-ink hover:underline ${i === last ? "invisible" : ""}`}>
+              Skip to the questions
+            </button>
+          </div>
+        </div>
+        <div className="order-2 min-w-0">
+          {sim.picture && (
+            <div className="unit-panel rounded-3xl p-4 sm:p-5">
+              <div className="mx-auto max-w-md">
+                <StepPicture name={sim.picture} step={i} />
+              </div>
+            </div>
+          )}
+          {f.chips && <Chips chips={f.chips} />}
+          {f.bars && <Bars bars={f.bars} />}
+        </div>
       </div>
-      <div className="flex gap-3">
-        <button onClick={() => setI(Math.max(0, i - 1))} disabled={i === 0} className="btn-secondary rounded-2xl px-5 py-2.5 font-bold disabled:opacity-40">
-          Back
-        </button>
-        <button
-          onClick={() => setI(Math.min(sim.frames.length - 1, i + 1))}
-          disabled={i === sim.frames.length - 1}
-          className="btn-secondary flex-1 py-2.5"
-        >
-          {i === sim.frames.length - 1 ? "That's every step" : "Next step"}
-        </button>
+    </div>
+  );
+}
+
+// ---------- Worlds from seeds ----------
+
+const MAP = { width: 36, height: 24, island: true };
+
+export function WorldSimView({ sim }: { sim: WorldSim }) {
+  const [seeds, setSeeds] = useState(sim.seeds);
+  const [seed, setSeed] = useState(sim.seeds[0]);
+  const [seen, setSeen] = useState([sim.seeds[0]]);
+  const [again, setAgain] = useState(false);
+
+  function grow(next: number) {
+    setSeed(next);
+    setAgain(seen.includes(next));
+    if (!seen.includes(next)) setSeen([...seen, next]);
+    // The lesson's own seeds stay. Of the surprises, only the last two do.
+    if (!seeds.includes(next)) setSeeds([...sim.seeds, ...[...seeds.slice(sim.seeds.length), next].slice(-2)]);
+  }
+  return (
+    <div className={`${panel} grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-10`}>
+      <WorldMap key={seed} seed={seed} {...MAP} className="animate-pop rounded-2xl" />
+      <div>
+        <p className="text-2xl font-semibold tabular-nums">Seed {seed}</p>
+        <p className="mt-2 min-h-[4.5rem] text-lg" role="status">
+          {again ? `You've been here before. Seed ${seed} grows exactly this world, every single time.` : "The rules built this world. The seed decided all the details."}
+        </p>
+        <div className="mt-4 grid grid-cols-3 gap-2.5">
+          {seeds.map((s) => (
+            <button key={s} onClick={() => grow(s)} aria-pressed={s === seed} className={`option p-1.5 text-center text-sm font-semibold tabular-nums ${s === seed ? "option--on" : ""}`}>
+              <WorldMap seed={s} {...MAP} className="rounded-lg" />
+              <span className="mt-1 block">{s}</span>
+            </button>
+          ))}
+          <button onClick={() => grow(1 + Math.floor(Math.random() * 9999))} className="option p-1.5 text-center text-sm font-semibold">
+            <span className="grid aspect-[3/2] place-items-center rounded-lg bg-fill" aria-hidden>
+              <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="4" />
+                {[[8.5, 8.5], [15.5, 8.5], [12, 12], [8.5, 15.5], [15.5, 15.5]].map(([x, y]) => (
+                  <circle key={`${x}${y}`} cx={x} cy={y} r="1.3" fill="currentColor" stroke="none" />
+                ))}
+              </svg>
+            </span>
+            <span className="mt-1 block">Surprise</span>
+          </button>
+        </div>
       </div>
     </div>
   );

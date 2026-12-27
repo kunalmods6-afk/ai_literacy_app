@@ -1,20 +1,23 @@
 "use client";
 
-// "Crack the case": spend a few checks to turn over clues, then give a verdict.
+// "Crack the case": spend a few checks to turn over clues, then give a verdict. `exhibits` has a
+// picture for each case, already drawn on the server.
 
 import { useState } from "react";
 import { ActionBar, Split, Stage } from "@/components/lesson/ActivityParts";
 import { CASE_CHECKS, caseScore } from "@/core/games/rules";
 import type { CaseGame } from "@/core/games/types";
 import { shuffleFor } from "@/core/lesson/shuffle";
+import type { Exhibit } from "./exhibits";
 import { TurnLabel, type PlayProps } from "./parts";
 
-export default function CasePlay({ game, seed, onDone }: PlayProps<CaseGame>) {
+export default function CasePlay({ game, seed, onDone, exhibits }: PlayProps<CaseGame> & { exhibits?: Exhibit[] }) {
   const [index, setIndex] = useState(0);
   const [opened, setOpened] = useState<string[][]>(() => game.cases.map(() => []));
   const [verdicts, setVerdicts] = useState<number[]>([]);
 
   const c = game.cases[index];
+  const exhibit = exhibits?.[index];
   const checks = shuffleFor(c.checks, c.post, seed);
   const left = CASE_CHECKS - opened.flat().length;
   const verdict = verdicts[index];
@@ -49,9 +52,16 @@ export default function CasePlay({ game, seed, onDone }: PlayProps<CaseGame>) {
         </p>
       </div>
       <Split>
-        <Stage>
-          <TurnLabel>Case {index + 1}</TurnLabel>
-          <p className="max-w-md text-2xl leading-snug font-semibold tracking-[-0.01em]">{c.post}</p>
+        {/* On a phone the picture is as wide as the panel, so it starts below the Listen button. */}
+        <Stage key={index} listen className={exhibit ? "pt-16 lg:pt-8" : ""}>
+          {exhibit ? (
+            <div className="animate-pop flex w-full justify-center">
+              {exhibit.show}
+            </div>
+          ) : (
+            <TurnLabel>Case {index + 1}</TurnLabel>
+          )}
+          <p data-read className={`max-w-md leading-snug font-semibold tracking-[-0.01em] text-balance ${exhibit ? "text-xl" : "text-2xl"}`}>{exhibit?.say ?? c.post}</p>
         </Stage>
         <div className="flex flex-col gap-5">
           <div>
@@ -60,13 +70,13 @@ export default function CasePlay({ game, seed, onDone }: PlayProps<CaseGame>) {
               {checks.map((k) =>
                 opened[index].includes(k.label) ? (
                   <li key={k.label} className="animate-pop rounded-2xl bg-surface px-5 py-3 ring-1 ring-line">
-                    <p className="text-sm text-muted">{k.label}</p>
-                    <p className="font-semibold">{k.finding}</p>
+                    <p data-read className="text-sm text-muted">{k.label}</p>
+                    <p data-read className="font-semibold">{k.finding}</p>
                   </li>
                 ) : (
                   <li key={k.label}>
                     <button onClick={() => open(k.label)} disabled={left === 0 || decided} className={`option w-full px-5 py-3 text-left font-medium ${left === 0 || decided ? "option--rest" : ""}`}>
-                      {k.label}
+                      <span data-read>{k.label}</span>
                     </button>
                   </li>
                 ),
@@ -74,7 +84,7 @@ export default function CasePlay({ game, seed, onDone }: PlayProps<CaseGame>) {
             </ul>
           </div>
           <div>
-            <h2 className="text-lg">Your verdict</h2>
+            <h2 data-read className="text-lg">Your verdict</h2>
             <div className="mt-3 grid grid-cols-2 gap-3">
               {c.verdicts.map((v, i) => (
                 <button
@@ -83,7 +93,7 @@ export default function CasePlay({ game, seed, onDone }: PlayProps<CaseGame>) {
                   disabled={decided}
                   className={`option px-3 py-4 text-lg font-semibold ${decided ? (i === c.answer ? "option--right" : i === verdict ? "option--wrong" : "option--rest") : ""}`}
                 >
-                  {v}
+                  <span data-read>{v}</span>
                 </button>
               ))}
             </div>

@@ -45,14 +45,14 @@ export default function RunPlay({ game, seed, onDone }: PlayProps<RunGame>) {
         <Meter label="Risk of trouble" value={state.risk} suffix="%" tone="warn" lowIsGood delta={d && d.after.risk - d.before.risk} />
       </div>
       <Split>
-        <Stage>
+        <Stage key={turn} listen>
           <TurnLabel>
             {game.turn} {turn + 1} of {RUN_TURNS}
           </TurnLabel>
-          <p className="max-w-md text-2xl leading-snug font-semibold tracking-[-0.01em]">{event.text}</p>
+          <p data-read className="max-w-md text-2xl leading-snug font-semibold tracking-[-0.01em]">{event.text}</p>
         </Stage>
         <div className="flex flex-col justify-center gap-3">
-          <h2 className="mb-1 text-lg">What do you do?</h2>
+          <h2 data-read className="mb-1 text-lg">What do you do?</h2>
           {choices.map((c) => (
             <button
               key={c.text}
@@ -60,7 +60,7 @@ export default function RunPlay({ game, seed, onDone }: PlayProps<RunGame>) {
               disabled={!!picked}
               className={`option px-5 py-4 text-left text-lg font-medium ${picked ? (picked.choice === c ? "option--on" : "option--rest") : ""}`}
             >
-              {c.text}
+              <span data-read>{c.text}</span>
             </button>
           ))}
         </div>

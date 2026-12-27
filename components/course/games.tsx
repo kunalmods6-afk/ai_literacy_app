@@ -23,10 +23,11 @@ import {
   type Score,
 } from "@/core/course/grading";
 import { gradeCheck } from "@/core/lesson/grading";
-import { shuffleFor } from "@/core/lesson/shuffle";
+import { shuffleAnswers, shuffleFor } from "@/core/lesson/shuffle";
 import { ActionBar, RoundHeader, Split, Stage } from "@/components/lesson/ActivityParts";
 import { CheckOptions, ResultText } from "@/components/lesson/CheckOptions";
-import { Hint, Visual } from "@/components/lesson/LessonStepView";
+import { Hint } from "@/components/lesson/LessonStepView";
+import { useStepPicture } from "@/components/lesson/StepExtras";
 import { useShuffleSeed } from "@/components/lesson/useShuffleSeed";
 
 export type OnDone = (score: Score) => void;
@@ -79,8 +80,8 @@ export function SortGame({ activity, onDone }: { activity: SortActivity; onDone:
       <Prompt>{activity.prompt}</Prompt>
       <RoundHeader index={s.index} results={results} />
       <Split>
-        <Stage key={item.id} emoji={item.emoji} className="animate-pop">
-          <p className="text-2xl leading-tight font-semibold sm:text-[1.75rem]">{item.text}</p>
+        <Stage key={item.id} emoji={item.emoji} listen className="animate-pop">
+          <p data-read className="text-2xl leading-tight font-semibold sm:text-[1.75rem]">{item.text}</p>
         </Stage>
         <div className="grid gap-3">
           {activity.bins.map((b) => {
@@ -91,7 +92,7 @@ export function SortGame({ activity, onDone }: { activity: SortActivity; onDone:
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-fill text-2xl" aria-hidden>
                   {b.emoji}
                 </span>
-                <span>{b.label}</span>
+                <span data-read>{b.label}</span>
               </button>
             );
           })}
@@ -128,8 +129,8 @@ export function MatchGame({ activity, onDone }: { activity: MatchActivity; onDon
       <Prompt>{activity.prompt}</Prompt>
       <RoundHeader index={s.index} results={results} />
       <Split>
-        <Stage key={pair.id} emoji={pair.emoji} className="animate-pop">
-          <p className="text-2xl leading-tight font-semibold">{pair.left}</p>
+        <Stage key={pair.id} emoji={pair.emoji} listen className="animate-pop">
+          <p data-read className="text-2xl leading-tight font-semibold">{pair.left}</p>
         </Stage>
         <div className="grid gap-3">
           {rights.map((r) => {
@@ -137,7 +138,7 @@ export function MatchGame({ activity, onDone }: { activity: MatchActivity; onDon
             const state = s.answer === undefined ? choiceIdle : r.id === pair.id ? "option--right" : picked ? "option--wrong" : "option--rest";
             return (
               <button key={r.id} disabled={s.answer !== undefined} onClick={() => s.setAnswer(r.id)} className={`${choiceButton} ${state}`}>
-                {r.right}
+                <span data-read>{r.right}</span>
               </button>
             );
           })}
@@ -155,14 +156,17 @@ export function MatchGame({ activity, onDone }: { activity: MatchActivity; onDon
 
 // ---------- Multiple-choice rounds (PREDICT, and the questions after a simulator) ----------
 
-export function RoundsGame({ rounds, prompt, onDone }: { rounds: ChoiceRound[]; prompt: string; onDone: OnDone }) {
+/** `onDone` also gets the ids of the questions answered wrong. */
+export function RoundsGame({ rounds, prompt, onDone }: { rounds: ChoiceRound[]; prompt: ReactNode; onDone: (score: Score, missed: string[]) => void }) {
   const s = useRoundState<string>(rounds.length);
   const r = rounds[s.index];
+  const picture = useStepPicture(r.picture);
   const results = s.answers.map((a, i) => (a === undefined ? undefined : isRightOption(rounds[i], a)));
   const feedback = s.answer === undefined ? null : gradeCheck(r.check, s.answer);
 
   function finish() {
-    onDone({ correct: rounds.filter((rd, i) => isRightOption(rd, s.answers[i] ?? "")).length, total: rounds.length });
+    const missed = rounds.filter((rd, i) => !isRightOption(rd, s.answers[i] ?? "")).map((rd) => rd.id);
+    onDone({ correct: rounds.length - missed.length, total: rounds.length }, missed);
   }
 
   return (
@@ -170,16 +174,16 @@ export function RoundsGame({ rounds, prompt, onDone }: { rounds: ChoiceRound[]; 
       <Prompt>{prompt}</Prompt>
       <RoundHeader index={s.index} results={results} />
       <Split key={r.id} className="animate-pop">
-        <Stage emoji={r.emoji}>
-          <p className="max-w-md text-xl leading-snug font-medium">{r.setup}</p>
-          {r.visual && (
-            <div className="w-full text-left">
-              <Visual visual={r.visual} />
-            </div>
-          )}
+        <Stage emoji={r.emoji} listen>
+          <p data-read className="max-w-md text-xl leading-snug font-medium">
+            {r.setup}
+          </p>
+          {picture && <div className="fig-still w-full text-left">{picture}</div>}
         </Stage>
         <div className="self-center">
-          <h2 className="text-xl">{r.check.question}</h2>
+          <h2 data-read className="text-xl">
+            {r.check.question}
+          </h2>
           <CheckOptions check={r.check} pickedId={s.answer ?? null} result={feedback} onPick={(id) => s.answer === undefined && s.setAnswer(id)} />
           {!feedback && r.check.hint && <Hint text={r.check.hint} />}
         </div>
@@ -212,18 +216,22 @@ export function SpotGame({ activity, onDone }: { activity: SpotActivity; onDone:
       <Prompt>{activity.prompt}</Prompt>
       <RoundHeader index={s.index} results={results} />
       <Split key={r.id} className="animate-pop">
-        <Stage emoji={r.emoji}>
-          <p className="max-w-md text-xl leading-snug font-medium">{r.title}</p>
+        <Stage emoji={r.emoji} listen>
+          <p data-read className="max-w-md text-xl leading-snug font-medium">
+            {r.title}
+          </p>
         </Stage>
         <div className="self-center">
-          <h2 className="text-xl">Tap the part that&apos;s wrong</h2>
+          <h2 data-read className="text-xl">
+            Tap the part that&apos;s wrong
+          </h2>
           <div className="mt-4 flex flex-wrap gap-2.5 text-lg">
             {r.parts.map((p, i) => {
               const state =
                 s.answer === undefined ? "" : p.wrong ? "option--right" : s.answer === i ? "option--wrong" : "option--rest";
               return (
                 <button key={i} disabled={s.answer !== undefined} onClick={() => s.setAnswer(i)} className={`option px-4 py-3 text-left font-medium ${state}`}>
-                  {p.text}
+                  <span data-read>{p.text}</span>
                 </button>
               );
             })}
@@ -246,7 +254,7 @@ export function ScenarioGame({ activity, onDone }: { activity: ScenarioActivity;
   const seed = useShuffleSeed();
   const s = useRoundState<string>(activity.scenes.length);
   const sc = activity.scenes[s.index];
-  const choices = useMemo(() => shuffleFor(sc.choices, sc.id + sc.story, seed), [sc, seed]);
+  const choices = useMemo(() => shuffleAnswers(sc.question, sc.choices, seed), [sc, seed]);
   const results = s.answers.map((a, i) => (a === undefined ? undefined : activity.scenes[i].choices.some((c) => c.id === a && c.best)));
   const picked = sc.choices.find((c) => c.id === s.answer);
   const best = sc.choices.find((c) => c.best)!;
@@ -262,17 +270,21 @@ export function ScenarioGame({ activity, onDone }: { activity: ScenarioActivity;
       <Prompt>{activity.prompt}</Prompt>
       <RoundHeader index={s.index} results={results} />
       <Split key={sc.id} className="animate-pop">
-        <Stage emoji={sc.emoji}>
-          <p className="max-w-md text-xl leading-snug font-medium">{sc.story}</p>
+        <Stage emoji={sc.emoji} listen>
+          <p data-read className="max-w-md text-xl leading-snug font-medium">
+            {sc.story}
+          </p>
         </Stage>
         <div className="self-center">
-          <h2 className="text-xl">{sc.question}</h2>
+          <h2 data-read className="text-xl">
+            {sc.question}
+          </h2>
           <div className="mt-4 grid gap-3">
             {choices.map((c) => {
               const state = s.answer === undefined ? choiceIdle : c.best ? "option--right" : c.id === s.answer ? "option--wrong" : "option--rest";
               return (
                 <button key={c.id} disabled={s.answer !== undefined} onClick={() => s.setAnswer(c.id)} className={`${choiceButton} ${state}`}>
-                  {c.text}
+                  <span data-read>{c.text}</span>
                 </button>
               );
             })}
@@ -281,9 +293,9 @@ export function ScenarioGame({ activity, onDone }: { activity: ScenarioActivity;
       </Split>
       {picked && (
         <ActionBar right={picked.best} button={nextLabel(s.isLast)} onNext={() => s.next(finish)}>
-          <p>{picked.outcome}</p>
+          <p data-read>{picked.outcome}</p>
           {!picked.best && (
-            <p className="mt-1.5 text-muted">
+            <p data-read className="mt-1.5 text-muted">
               <strong className="text-ink">Best choice:</strong> {best.text}. {best.outcome}
             </p>
           )}

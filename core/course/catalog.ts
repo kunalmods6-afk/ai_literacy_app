@@ -2,7 +2,7 @@
 // module in core/modules/; Modules 2-30 are content files in core/course/modules/.
 // Plain data: no React, so a future mobile app can reuse it.
 
-import type { CourseLesson, CourseModuleDef, CourseUnit } from "./types";
+import type { Activity, CourseLesson, CourseModuleDef, CourseUnit } from "./types";
 import { BONUS } from "./bonus";
 import { MODULE_2 } from "./modules/m02";
 import { MODULE_3 } from "./modules/m03";
@@ -94,7 +94,7 @@ export interface ModuleCard {
   icon: string;
   summary: string;
   question: string;
-  lessons: { id: string; number: number; title: string; icon: string; summary: string; goals: string[]; minutes: number }[];
+  lessons: { id: string; number: number; title: string; icon: string; summary: string; goals: string[]; minutes: number; kind: Activity["kind"] }[];
 }
 
 export function moduleCard(m: CourseModuleDef): ModuleCard {
@@ -104,7 +104,7 @@ export function moduleCard(m: CourseModuleDef): ModuleCard {
     icon: m.icon,
     summary: m.summary,
     question: m.question,
-    lessons: m.lessons.map((l) => ({ id: l.id, number: l.number, title: l.title, icon: l.icon, summary: l.summary, goals: l.goals, minutes: estimateMinutes(l) })),
+    lessons: m.lessons.map((l) => ({ id: l.id, number: l.number, title: l.title, icon: l.icon, summary: l.summary, goals: l.goals, minutes: estimateMinutes(l), kind: l.activity.kind })),
   };
 }
 

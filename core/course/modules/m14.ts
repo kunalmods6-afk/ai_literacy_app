@@ -51,15 +51,16 @@ export const MODULE_14: CourseModuleDef = {
       activityTitle: "Watch the search",
       activity: {
         kind: "sim",
-        prompt: "The 🐭 needs to reach the 🧀. 🧱 are walls. Numbers show how many steps away each square is. Step through the search.",
+        prompt: "The mouse needs to reach the cheese without going through the brick walls. The numbers show how many steps away each square is. Step through the search.",
         sim: {
           type: "stepper",
+          picture: "search",
           frames: [
-            { title: "The maze", text: "Start at the mouse. Search outward.", grid: ["🐭 ⬜ 🧱 ⬜", "⬜ 🧱 ⬜ ⬜", "⬜ ⬜ ⬜ 🧱", "🧱 ⬜ ⬜ 🧀"] },
-            { title: "Step 1 and 2", text: "Squares 1 and 2 steps away get checked.", grid: ["🐭 1️⃣ 🧱 ⬜", "1️⃣ 🧱 ⬜ ⬜", "2️⃣ ⬜ ⬜ 🧱", "🧱 ⬜ ⬜ 🧀"] },
-            { title: "Steps 3 and 4", text: "The wave spreads around the walls.", grid: ["🐭 1️⃣ 🧱 ⬜", "1️⃣ 🧱 ⬜ ⬜", "2️⃣ 3️⃣ 4️⃣ 🧱", "🧱 4️⃣ ⬜ 🧀"] },
-            { title: "Steps 5 and 6", text: "Step 6 touches the cheese!", grid: ["🐭 1️⃣ 🧱 ⬜", "1️⃣ 🧱 5️⃣ ⬜", "2️⃣ 3️⃣ 4️⃣ 🧱", "🧱 4️⃣ 5️⃣ 6️⃣"] },
-            { title: "Trace back the path", text: "Follow the numbers backward from 6 to the start: that's a shortest path, 6 steps.", grid: ["🐭 ⬜ 🧱 ⬜", "👣 🧱 ⬜ ⬜", "👣 👣 👣 🧱", "🧱 ⬜ 👣 🧀"] },
+            { title: "The maze", text: "The search starts at the mouse and spreads outward." },
+            { title: "Steps 1 and 2", text: "It checks every square 1 step away, then every square 2 steps away." },
+            { title: "Steps 3 and 4", text: "The wave spreads around the walls." },
+            { title: "Steps 5 and 6", text: "Step 6 touches the cheese!" },
+            { title: "Trace back the path", text: "Follow the numbers backward from 6 to the start: that's a shortest path, 6 steps." },
           ],
         },
         questions: [
@@ -284,9 +285,9 @@ export const MODULE_14: CourseModuleDef = {
         kind: "sort",
         prompt: "An AI agent helps a family. For each action, should it do it alone, ask first, or never do it?",
         bins: [
-          { id: "allow", label: "Do it alone", emoji: "✅" },
+          { id: "allow", label: "Do it alone", emoji: "🤖" },
           { id: "ask", label: "Ask first", emoji: "🙋" },
-          { id: "never", label: "Never", emoji: "⛔" },
+          { id: "never", label: "Never", emoji: "✋" },
         ],
         items: [
           { id: "weather", emoji: "🌦️", text: "Look up tomorrow's weather", bin: "allow", why: "Harmless and easy to double-check." },

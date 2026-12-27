@@ -55,8 +55,8 @@ export const MODULE_17: CourseModuleDef = {
         kind: "sort",
         prompt: "Does each app really need the permission it's asking for?",
         bins: [
-          { id: "needs", label: "Needs it", emoji: "✅" },
-          { id: "not", label: "Doesn't need it", emoji: "🚫" },
+          { id: "needs", label: "Needs it", emoji: "🔑" },
+          { id: "not", label: "Doesn't need it", emoji: "🤷" },
         ],
         items: [
           { id: "map", emoji: "🗺️", text: "A map app asks for your location", bin: "needs", why: "It can't give directions without knowing where you are." },

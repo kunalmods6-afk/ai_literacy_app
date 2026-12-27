@@ -37,9 +37,9 @@ describe("summarizeQuiz", () => {
     AI_BASICS_QUIZ.questions.map((q) => [q.id, q.options.find((o) => o.correct)!.id]),
   );
 
-  it("scores a perfect quiz with nothing to review", () => {
+  it("scores a perfect quiz", () => {
     const s = summarizeQuiz(AI_BASICS_QUIZ, allRight);
-    expect(s).toMatchObject({ correct: 12, total: 12, toReview: [] });
+    expect(s).toMatchObject({ correct: 12, total: 12 });
     expect(s.byLesson.map((r) => r.lessonId)).toEqual(MODULES.map((m) => m.id));
   });
 
@@ -47,16 +47,11 @@ describe("summarizeQuiz", () => {
     expect(summarizeQuiz(AI_BASICS_QUIZ, {}).correct).toBe(0);
   });
 
-  it("suggests reviewing a lesson with fewer than 2 of 3 right", () => {
+  it("counts each lesson's questions on their own", () => {
     const answers = { ...allRight, "music-app": "random", "which-is-ai": "timer" }; // 1 of 3 on Lesson 1
     const s = summarizeQuiz(AI_BASICS_QUIZ, answers);
     expect(s.correct).toBe(10);
-    expect(s.toReview).toEqual(["what-is-ai"]);
-  });
-
-  it("doesn't suggest review for 2 of 3 right", () => {
-    const s = summarizeQuiz(AI_BASICS_QUIZ, { ...allRight, traffic: "homework" });
-    expect(s.toReview).toEqual([]);
+    expect(s.byLesson.map((r) => r.correct)).toEqual([1, 3, 3, 3]);
   });
 });
 

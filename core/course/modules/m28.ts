@@ -18,7 +18,7 @@ export const MODULE_28: CourseModuleDef = {
       title: "Apps That Learn What Hooks You",
       icon: "📱",
       summary: "Watch a made-up feed learn from how long you look at each video.",
-      goals: ["explain how feeds learn what keeps you scrolling"],
+      goals: ["explain how feeds learn what keeps people scrolling"],
       steps: [
         step(
           "watch",
@@ -58,11 +58,12 @@ export const MODULE_28: CourseModuleDef = {
           type: "slider",
           label: "Time scrolling",
           ends: ["Just opened", "1 hour later"],
+          picture: "feed",
           states: [
-            { value: "0 min", emoji: "🆕", title: "A mix", text: "The feed shows all kinds of videos: sports, cooking, animals, music.", bars: [{ label: "Animals", percent: 25 }, { label: "Sports", percent: 25 }, { label: "Cooking", percent: 25 }, { label: "Music", percent: 25 }] },
-            { value: "10 min", emoji: "🐶", title: "It noticed something", text: "You watched every dog video to the end and skipped others fast. The feed shows more dogs.", bars: [{ label: "Animals", percent: 55 }, { label: "Sports", percent: 15 }, { label: "Cooking", percent: 15 }, { label: "Music", percent: 15 }] },
-            { value: "30 min", emoji: "🐕", title: "Mostly dogs", text: "Now almost everything is dog videos, because they kept you watching longest.", bars: [{ label: "Animals", percent: 80 }, { label: "Sports", percent: 7 }, { label: "Cooking", percent: 7 }, { label: "Music", percent: 6 }] },
-            { value: "60 min", emoji: "🌀", title: "Hard to stop", text: "Each video starts right after the last. There's never a natural stopping point.", bars: [{ label: "Animals", percent: 90 }, { label: "Sports", percent: 4 }, { label: "Cooking", percent: 3 }, { label: "Music", percent: 3 }] },
+            { value: "0 min", title: "A mix", text: "The feed shows all kinds of videos: sports, cooking, dogs, music." },
+            { value: "10 min", title: "It noticed something", text: "You watched every dog video to the end and skipped others fast. The feed shows more dogs." },
+            { value: "30 min", title: "Mostly dogs", text: "Now almost everything is dog videos, because they kept you watching longest." },
+            { value: "60 min", title: "Hard to stop", text: "Each video starts right after the last. There's never a natural stopping point." },
           ],
         },
         questions: [
@@ -83,7 +84,7 @@ export const MODULE_28: CourseModuleDef = {
       title: "Filters and Comparing",
       icon: "🪞",
       summary: "Sort which posts are likely edited, and why comparing hurts.",
-      goals: ["explain how AI filters change how people look", "explain why comparing yourself to edited posts can hurt"],
+      goals: ["explain how AI filters change how people look", "explain why comparing themselves to edited posts can hurt"],
       steps: [
         step(
           "filters",
@@ -199,7 +200,7 @@ export const MODULE_28: CourseModuleDef = {
       title: "Leaning on AI Too Much",
       icon: "🦯",
       summary: "Predict what happens when you stop practicing a skill.",
-      goals: ["predict what happens to a skill when you stop practicing it"],
+      goals: ["predict what happens to a skill when people stop practicing it"],
       steps: [
         step(
           "skills",

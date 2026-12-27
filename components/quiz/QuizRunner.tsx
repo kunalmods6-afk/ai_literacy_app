@@ -1,20 +1,22 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { gradeCheck, type CheckFeedback } from "@/core/lesson/grading";
+import type { CourseShape } from "@/core/course/overview";
 import { MODULES } from "@/core/modules/registry";
 import { summarizeQuiz, type Quiz } from "@/core/quiz/quiz";
 import { useQuizResults } from "@/services/progress/localQuizStore";
-import { ActionBar } from "@/components/lesson/ActivityParts";
+import { ActionBar, DoneScreen } from "@/components/lesson/ActivityParts";
 import { CheckOptions, ResultText } from "@/components/lesson/CheckOptions";
+import NetworkGrowth from "@/components/course/NetworkGrowth";
 import IntroCard from "@/components/lesson/IntroCard";
-import ScoreRing from "@/components/lesson/ScoreRing";
+import LessonResults from "@/components/lesson/LessonResults";
+import Listen from "@/components/lesson/Listen";
 
 type Stage = "intro" | "question" | "done";
 
 /** Runs an end-of-module quiz: an intro, one question at a time with feedback, then results. */
-export default function QuizRunner({ quiz }: { quiz: Quiz }) {
+export default function QuizRunner({ quiz, shape }: { quiz: Quiz; shape: CourseShape }) {
   const [stage, setStage] = useState<Stage>("intro");
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -65,7 +67,7 @@ export default function QuizRunner({ quiz }: { quiz: Quiz }) {
     );
   }
 
-  if (stage === "done") return <QuizDone quiz={quiz} answers={answers} onRestart={start} />;
+  if (stage === "done") return <QuizDone quiz={quiz} shape={shape} answers={answers} onRestart={start} />;
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -88,13 +90,16 @@ export default function QuizRunner({ quiz }: { quiz: Quiz }) {
         </div>
       </div>
 
-      <section key={question.id} aria-labelledby={`${question.id}-q`} className="animate-pop rounded-3xl bg-surface p-5 sm:p-8">
-        <p className="font-bold text-primary">
-          Question {index + 1}
-        </p>
-        <h2 id={`${question.id}-q`} className="mt-1 text-2xl">
-          {question.question}
-        </h2>
+      <section key={question.id} aria-labelledby={`${question.id}-q`} data-read-area className="animate-pop rounded-3xl bg-surface p-5 sm:p-8">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="font-bold text-primary">Question {index + 1}</p>
+            <h2 id={`${question.id}-q`} data-read className="mt-1 text-2xl">
+              {question.question}
+            </h2>
+          </div>
+          <Listen to="question" />
+        </div>
         <CheckOptions
           check={question}
           round={attempt}
@@ -119,10 +124,12 @@ export default function QuizRunner({ quiz }: { quiz: Quiz }) {
 function QuizDone({
   quiz,
   answers,
+  shape,
   onRestart,
 }: {
   quiz: Quiz;
   answers: Record<string, string>;
+  shape: CourseShape;
   onRestart: () => void;
 }) {
   const summary = summarizeQuiz(quiz, answers);
@@ -134,51 +141,25 @@ function QuizDone({
         ? "Great job! You've got the big ideas down."
         : pct >= 0.5
           ? "Good start. A quick review will lock it in."
-          : "Keep going. Review the lessons below, then try again.";
+          : "Keep going. Look back at the lessons you missed, then try again.";
 
   return (
-    <div className="mx-auto max-w-xl space-y-7 text-center">
-      <ScoreRing correct={summary.correct} total={summary.total} />
-      <div className="space-y-2">
-        <h1 className="text-4xl">Quiz done</h1>
-        <p className="text-lg text-muted">{message}</p>
-      </div>
-
-      <div className="rounded-3xl bg-surface p-7 text-left">
-        <p className="font-black">How you did on each lesson</p>
-        <ul className="mt-4 space-y-3">
-          {summary.byLesson.map((row) => {
-            const lesson = MODULES.find((m) => m.id === row.lessonId)!;
-            const review = summary.toReview.includes(row.lessonId);
-            return (
-              <li key={row.lessonId} className="flex items-center gap-3">
-                <span className="min-w-0 flex-1">
-                  <strong>
-                    Lesson {lesson.number}: {lesson.title}
-                  </strong>
-                  {review && (
-                    <Link href={`/modules/${lesson.id}`} className="block text-sm font-extrabold text-primary hover:underline">
-                      Review this lesson ›
-                    </Link>
-                  )}
-                </span>
-                <span className={`font-black ${review ? "text-warn" : "text-success"}`}>
-                  {row.correct}/{row.total}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-        <button onClick={onRestart} className="btn-secondary rounded-2xl px-7 py-3.5 font-bold">
-          Try again
-        </button>
-        <Link href="/course/2" className="btn-primary rounded-2xl px-7 py-3.5 font-bold">
-          Next: Module 2
-        </Link>
-      </div>
-    </div>
+    <DoneScreen
+      correct={summary.correct}
+      total={summary.total}
+      title="Quiz done"
+      subtitle={message}
+      next={{ href: "/course/2", label: "Next: Module 2" }}
+      again={{ label: "Try again", onClick: onRestart }}
+      againFirst={pct < 0.5}
+    >
+      <NetworkGrowth shape={shape} id="1.q" />
+      <LessonResults
+        rows={summary.byLesson.map(({ lessonId, correct, total }) => {
+          const lesson = MODULES.find((m) => m.id === lessonId)!;
+          return { id: `1.${lesson.number}`, title: lesson.title, href: `/modules/${lesson.id}`, correct, total };
+        })}
+      />
+    </DoneScreen>
   );
 }

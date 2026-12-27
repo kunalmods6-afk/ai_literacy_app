@@ -32,7 +32,7 @@ export default async function ModulePage({ params }: PageProps<"/course/[module]
   if (!m) notFound();
   return (
     <div className="space-y-10">
-      <CoursePath module={moduleCard(m)} />
+      <CoursePath module={moduleCard(m)} nextModule={getModule(m.number + 1)?.number} />
       <ModuleNav number={m.number} />
     </div>
   );

@@ -1,17 +1,7 @@
 // Module 8: Sorting Machines (Classification). Content only; see core/course/types.ts for the shapes.
 
 import { check, round, scene, step } from "../author";
-import type { CourseModuleDef, LessonVisual } from "../types";
-
-const ANIMAL_TREE: LessonVisual = {
-  kind: "chips",
-  items: [
-    { emoji: "1️⃣", label: "Does it have feathers?", detail: "Yes → go to 2. No → go to 3." },
-    { emoji: "2️⃣", label: "Can it fly?", detail: "Yes → Bird that flies (like a robin). No → Bird that can't fly (like a penguin)." },
-    { emoji: "3️⃣", label: "Does it live in water?", detail: "Yes → Fish. No → go to 4." },
-    { emoji: "4️⃣", label: "Does it have fur?", detail: "Yes → Mammal (like a dog). No → Reptile (like a lizard)." },
-  ],
-};
+import type { CourseModuleDef } from "../types";
 
 export const MODULE_8: CourseModuleDef = {
   number: 8,
@@ -43,7 +33,6 @@ export const MODULE_8: CourseModuleDef = {
             ["By guessing randomly until it's right", "Each step depends on the last answer, not luck."],
             ["By asking all of its questions at once", "It asks them in order, branching each time."],
           ),
-          { visual: ANIMAL_TREE },
         ),
         step(
           "learned",
@@ -66,11 +55,11 @@ export const MODULE_8: CourseModuleDef = {
         kind: "predict",
         prompt: "Use this animal tree. Predict where each animal ends up.",
         rounds: [
-          round("owl", "🦉", "An owl: feathers, can fly.", check("Where does the tree put it?", "Start at question 1.", ["Bird that flies", "Feathers → yes, can fly → yes."], ["Mammal with fur", "Owls have feathers, so question 1 sends it to birds."]), ANIMAL_TREE),
-          round("penguin", "🐧", "A penguin: feathers, can't fly, swims a lot.", check("Where does the tree put it?", "Question 1 comes first, before any question about water.", ["Bird that can't fly", "Feathers → yes, fly → no. The water question never comes up."], ["Fish, since it swims", "The tree asks about feathers first, so penguins never reach the water question."]), ANIMAL_TREE),
-          round("dolphin", "🐬", "A dolphin: no feathers, lives in water, is actually a mammal.", check("Where does the tree put it?", "Follow the questions exactly.", ["Fish", "Right: no feathers → lives in water → Fish. This tree makes a mistake on dolphins."], ["Mammal", "The tree never asks about fur for water animals, so it says fish."]), ANIMAL_TREE),
-          round("snake", "🐍", "A snake: no feathers, lives on land, no fur.", check("Where does the tree put it?", "Follow questions 1, 3, then 4.", ["Reptile", "No feathers → not water → no fur → reptile."], ["Fish", "It doesn't live in water."]), ANIMAL_TREE),
-          round("fix", "🛠️", "The tree called a dolphin a fish.", check("What would fix it?", "Dolphins breathe air.", ["Add a question like \"Does it breathe air?\"", "Yes. Unusual examples show where a tree needs better questions."], ["Take all of the dolphins out of the data", "Ha! Fix the tree instead."]), ANIMAL_TREE),
+          round("owl", "🦉", "An owl: feathers, can fly.", check("Where does the tree put it?", "Start at the top.", ["Bird that flies", "Feathers → yes, can fly → yes."], ["Mammal with fur", "Owls have feathers, so the first question sends it to birds."]), "tree"),
+          round("penguin", "🐧", "A penguin: feathers, can't fly, swims a lot.", check("Where does the tree put it?", "The feathers question comes first, before any question about water.", ["Bird that can't fly", "Feathers → yes, fly → no. The water question never comes up."], ["Fish, since it swims", "The tree asks about feathers first, so penguins never reach the water question."]), "tree"),
+          round("dolphin", "🐬", "A dolphin: no feathers, lives in water, is actually a mammal.", check("Where does the tree put it?", "Follow the questions exactly.", ["Fish", "Right: no feathers → lives in water → Fish. This tree makes a mistake on dolphins."], ["Mammal", "The tree never asks about fur for water animals, so it says fish."]), "tree"),
+          round("snake", "🐍", "A snake: no feathers, lives on land, no fur.", check("Where does the tree put it?", "No feathers, so go right.", ["Reptile", "No feathers → not water → no fur → reptile."], ["Fish", "It doesn't live in water."]), "tree"),
+          round("fix", "🛠️", "The tree called a dolphin a fish.", check("What would fix it?", "Dolphins breathe air.", ["Add a question like \"Does it breathe air?\"", "Yes. Unusual examples show where a tree needs better questions."], ["Take all of the dolphins out of the data", "Ha! Fix the tree instead."]), "tree"),
         ],
       },
       takeaways: [
@@ -312,14 +301,15 @@ export const MODULE_8: CourseModuleDef = {
       activityTitle: "Neighbor vote",
       activity: {
         kind: "sim",
-        prompt: "This map places fruit by size (left to right) and sweetness (bottom to top). Step through how a new fruit, ❓, gets sorted.",
+        prompt: "This map places each fruit by its size and how sweet it is. Step through how a new fruit gets sorted.",
         sim: {
           type: "stepper",
+          picture: "neighbors",
           frames: [
-            { title: "The map", text: "🍋 lemons are small and sour (bottom left). 🍊 oranges are bigger and sweeter (top right).", grid: ["⬜ ⬜ ⬜ 🍊 🍊", "⬜ ⬜ 🍊 🍊 ⬜", "⬜ ⬜ ⬜ ⬜ ⬜", "🍋 🍋 ⬜ ⬜ ⬜", "🍋 🍋 🍋 ⬜ ⬜"] },
-            { title: "A new fruit arrives", text: "The ❓ fruit is medium-small and a bit sour.", grid: ["⬜ ⬜ ⬜ 🍊 🍊", "⬜ ⬜ 🍊 🍊 ⬜", "⬜ ❓ ⬜ ⬜ ⬜", "🍋 🍋 ⬜ ⬜ ⬜", "🍋 🍋 🍋 ⬜ ⬜"] },
-            { title: "Find the 3 nearest", text: "The three closest fruits are marked: 🟡 2 lemons and 🟠 1 orange.", grid: ["⬜ ⬜ ⬜ 🍊 🍊", "⬜ ⬜ 🟠 🍊 ⬜", "⬜ ❓ ⬜ ⬜ ⬜", "🟡 🟡 ⬜ ⬜ ⬜", "🍋 🍋 🍋 ⬜ ⬜"] },
-            { title: "Vote!", text: "2 lemons vs 1 orange. The guess: lemon.", grid: ["⬜ ⬜ ⬜ 🍊 🍊", "⬜ ⬜ 🍊 🍊 ⬜", "⬜ 🍋 ⬜ ⬜ ⬜", "🍋 🍋 ⬜ ⬜ ⬜", "🍋 🍋 🍋 ⬜ ⬜"] },
+            { title: "The map", text: "Lemons are small and sour, so they sit at the bottom left. Oranges are bigger and sweeter, at the top right." },
+            { title: "A new fruit arrives", text: "It's medium-small and a bit sour. The computer doesn't know what it is yet." },
+            { title: "Find the 3 nearest", text: "It measures how far away every fruit is, then picks the 3 closest: 2 lemons and 1 orange." },
+            { title: "Vote!", text: "2 lemons beat 1 orange. The guess: lemon." },
           ],
         },
         questions: [

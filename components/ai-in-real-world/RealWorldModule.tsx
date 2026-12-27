@@ -1,29 +1,34 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import LessonStepView from "@/components/lesson/LessonStepView";
-import { ActivityHeader, DoneScreen, Takeaways } from "@/components/lesson/ActivityParts";
+import { ActivityHeader, DoneScreen, PickedUp, Takeaways } from "@/components/lesson/ActivityParts";
 import ModuleProgress from "@/components/lesson/ModuleProgress";
+import PlayCard from "@/components/lesson/PlayCard";
+import NetworkGrowth from "@/components/course/NetworkGrowth";
+import NewBadges from "@/components/course/NewBadges";
+import type { CourseShape } from "@/core/course/overview";
+import type { PlayCard as Card } from "@/core/course/playNext";
 import { REAL_WORLD_LESSON, REAL_WORLD_TAKEAWAYS } from "@/core/modules/ai-in-real-world/lesson";
-import { useProgress } from "@/services/progress/localProgressStore";
+import { useLessonPlace } from "@/services/progress/localPlaceStore";
+import { useFinish } from "@/services/progress/useFinish";
 import HelperDesigner from "./HelperDesigner";
 import MatchGame from "./MatchGame";
 
-type Step = "learn" | "match" | "helper" | "done";
 const PARTS = ["Learn", "Match", "Design"] as const;
 const LESSON_COUNT = REAL_WORLD_LESSON.length;
 
-export default function RealWorldModule() {
-  const [step, setStep] = useState<Step>("learn");
-  const [lessonIndex, setLessonIndex] = useState(0);
+export default function RealWorldModule({ shape, play }: { shape: CourseShape; play: Card | null }) {
+  const place = useLessonPlace("1.2", LESSON_COUNT);
+  const [activity, setActivity] = useState<"match" | "helper" | "done">("match");
+  const step = place.at < LESSON_COUNT ? "learn" : activity;
   const [score, setScore] = useState({ correct: 0, total: 0 });
   const [stars, setStars] = useState(0);
-  const { complete } = useProgress();
+  const { newBadges, finishLesson } = useFinish(shape);
 
-  function go(next: Step) {
+  function go(next: typeof activity) {
     window.scrollTo({ top: 0 });
-    setStep(next);
+    setActivity(next);
   }
 
   return (
@@ -32,24 +37,21 @@ export default function RealWorldModule() {
         <ModuleProgress
           parts={PARTS}
           current={step === "learn" ? 0 : step === "match" ? 1 : 2}
-          detail={step === "learn" ? `${lessonIndex + 1} of ${LESSON_COUNT}` : undefined}
+          detail={step === "learn" ? `${place.at + 1} of ${LESSON_COUNT}` : undefined}
         />
       )}
+      {step !== "done" && <PickedUp place={place} />}
 
       {step === "match" && <ActivityHeader title="Match the company to its AI" prompt="Tap a company, then tap how it uses AI." review={REAL_WORLD_LESSON} />}
 
       {step === "learn" && (
         <LessonStepView
-          key={REAL_WORLD_LESSON[lessonIndex].id}
-          step={REAL_WORLD_LESSON[lessonIndex]}
-          isLast={lessonIndex === LESSON_COUNT - 1}
+          key={REAL_WORLD_LESSON[place.at].id}
+          step={REAL_WORLD_LESSON[place.at]}
+          isLast={place.at === LESSON_COUNT - 1}
           lastLabel="Start the matching game"
-          onBack={lessonIndex > 0 ? () => setLessonIndex(lessonIndex - 1) : undefined}
-          onNext={() => {
-            window.scrollTo({ top: 0 });
-            if (lessonIndex === LESSON_COUNT - 1) setStep("match");
-            else setLessonIndex(lessonIndex + 1);
-          }}
+          onBack={place.at > 0 ? () => place.go(place.at - 1) : undefined}
+          onNext={() => place.go(place.at + 1)}
         />
       )}
 
@@ -66,7 +68,8 @@ export default function RealWorldModule() {
         <HelperDesigner
           onFinish={(s) => {
             setStars(s);
-            complete("ai-in-real-world", score.correct, score.total);
+            finishLesson("ai-in-real-world", score.correct, score.total);
+            place.finish();
             go("done");
           }}
         />
@@ -78,18 +81,13 @@ export default function RealWorldModule() {
           total={score.total}
           title="Lesson 2 done"
           subtitle={`You matched ${score.correct} of ${score.total} companies on the first try, and your AI helper earned ${stars} of 3 stars.`}
-          actions={
-            <>
-              <Link href="/modules/pros-vs-cons" className="btn-primary px-6 py-3">
-                Next: Pros vs cons
-              </Link>
-              <button onClick={() => go("match")} className="btn-secondary px-6 py-3">
-                Play the matching game again
-              </button>
-            </>
-          }
+          next={{ href: "/modules/pros-vs-cons", label: "Next: Pros vs cons" }}
+          again={{ label: "Play the matching game again", onClick: () => go("match") }}
         >
+          <NewBadges badges={newBadges} />
+          <NetworkGrowth shape={shape} id="1.2" />
           <Takeaways items={REAL_WORLD_TAKEAWAYS} />
+          {play && <PlayCard card={play} />}
         </DoneScreen>
       )}
     </div>

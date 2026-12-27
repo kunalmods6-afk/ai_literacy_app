@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { FIRST_NAME_HELP, cleanFirstName } from "@/core/accounts/accounts";
 import { CONSENT_STATEMENT } from "@/core/accounts/notice";
-import { MODULES, type ModuleId } from "@/core/modules/registry";
 import { courseStats, type CourseOutline } from "@/core/course/overview";
 import {
   emailLinkFailed,
@@ -289,8 +288,7 @@ function ChildCard({ child, outline, onChanged }: { child: ChildSummary; outline
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
-  const basics = new Set<ModuleId>(MODULES.filter((m) => child.saved.progress[m.id]?.completed).map((m) => m.id));
-  const stats = courseStats(outline, basics, child.saved.course);
+  const stats = courseStats(outline, child.saved.progress, child.saved.course);
   const lastActive = new Date(child.lastActiveAt).toLocaleDateString();
 
   async function resetPin(pin: string) {

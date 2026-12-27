@@ -4,9 +4,9 @@
 // Module 1 uses), then ONE hands-on activity built from a reusable engine below. Adding a lesson
 // means writing data, not a new game. See docs/full-course-plan.md for the plan.
 
-import type { LessonStep, QuickCheck, LessonVisual } from "../lesson/types";
+import type { LessonStep, QuickCheck } from "../lesson/types";
 
-export type { LessonStep, QuickCheck, LessonVisual };
+export type { LessonStep, QuickCheck };
 
 // ---------- Activity engines ----------
 
@@ -32,8 +32,8 @@ export interface ChoiceRound {
   /** The situation, shown above the question. */
   setup: string;
   check: QuickCheck;
-  /** Optional picture or chart shown with the setup. */
-  visual?: LessonVisual;
+  /** Optional picture shown with the setup: "tree" in lesson 8.1 means FIGURES["8.1.tree"] in core/figures. */
+  picture?: string;
 }
 
 /** PREDICT: guess what will happen, then see what really happens (the feedback is the reveal). */
@@ -90,10 +90,13 @@ export interface BuildActivity {
 export type SimActivity =
   | {
       kind: "sim";
-      sim: SliderSim | StepperSim | ChainSim | NeuronSim | PixelSim | TicTacToeSim;
+      sim: SliderSim | StepperSim | ChainSim | NeuronSim | PixelSim | TicTacToeSim | WorldSim;
       prompt: string;
       questions: ChoiceRound[];
     };
+
+/** Drawings that change with a slider. Like the ones below, they're worked out in simPictures.ts. */
+export type SliderPicture = "threshold" | "fishing" | "words" | "feed";
 
 /** A slider whose setting shows prepared results, like a "temperature" or a threshold. */
 export interface SliderSim {
@@ -101,21 +104,32 @@ export interface SliderSim {
   label: string;
   /** Words shown at the left and right ends of the slider. */
   ends: [string, string];
-  /** One prepared result per slider position, in order. */
-  states: { value: string; emoji: string; title: string; text: string; bars?: { label: string; percent: number }[] }[];
+  picture: SliderPicture;
+  /** One caption per slider position, in order. */
+  states: { value: string; title: string; text: string }[];
 }
+
+/** Drawings that change with every step. core/course/simPictures.ts works out what they show. */
+export type SimPicture = "learning" | "neighbors" | "clusters" | "robot" | "hill" | "noise" | "search" | "starlight";
 
 /** Step through prepared frames of a process, one press at a time. */
 export interface StepperSim {
   type: "stepper";
+  /** One drawing for the whole activity, with a frame for each of its steps. */
+  picture?: SimPicture;
   frames: {
     title: string;
     text: string;
-    /** Optional grid picture: rows of emoji, one string per row (split into characters by spaces). */
-    grid?: string[];
+    /** Keep the same bars in the same order in every frame, so students can watch them grow and shrink. */
     bars?: { label: string; percent: number }[];
     chips?: { emoji: string; label: string }[];
   }[];
+}
+
+/** Grow little game worlds from seeds. The student picks the seed; the rules never change. */
+export interface WorldSim {
+  type: "world";
+  seeds: number[];
 }
 
 /** Build a sentence (or a path) by picking the next piece from prepared choices with chances. */
@@ -172,7 +186,7 @@ export interface CourseLesson {
   title: string;
   icon: string;
   summary: string;
-  /** Learning goals, written to follow "I can …". */
+  /** Learning goals, written to follow "Students can …": the guide for grown-ups shows them that way. */
   goals: string[];
   steps: LessonStep[];
   /** Name of the activity, shown on the button, e.g. "Fool the AI". */

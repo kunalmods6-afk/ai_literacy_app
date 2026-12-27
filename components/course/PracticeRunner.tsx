@@ -6,23 +6,34 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { Score } from "@/core/course/grading";
-import { pickPractice, type PracticeRound } from "@/core/course/review";
+import { doneLessons } from "@/core/course/overview";
+import { pickPractice, scoreByLesson, type LessonRound } from "@/core/course/review";
 import { seededRandom } from "@/core/lesson/shuffle";
+import { DoneScreen } from "@/components/lesson/ActivityParts";
 import IntroCard from "@/components/lesson/IntroCard";
-import ScoreRing from "@/components/lesson/ScoreRing";
+import LessonResults from "@/components/lesson/LessonResults";
 import { useShuffleSeed } from "@/components/lesson/useShuffleSeed";
 import { useCourseProgress } from "@/services/progress/localCourseStore";
+import { useProgress } from "@/services/progress/localProgressStore";
 import { RoundsGame } from "./games";
 
 const COUNT = 10;
 
-export default function PracticeRunner({ unit, title, rounds }: { unit: number; title: string; rounds: PracticeRound[] }) {
+interface Props {
+  unit: number;
+  title: string;
+  rounds: LessonRound[];
+  /** The unit's lessons, for the "Lesson by lesson" results. */
+  lessons: { id: string; title: string; href: string }[];
+}
+
+export default function PracticeRunner({ unit, title, rounds, lessons }: Props) {
+  const { progress: basics } = useProgress();
   const { progress } = useCourseProgress();
   const seed = useShuffleSeed();
   const [attempt, setAttempt] = useState(0);
-  const [score, setScore] = useState<Score | null>(null);
-  const done = useMemo(() => new Set(Object.keys(progress)), [progress]);
+  const [missed, setMissed] = useState<string[] | null>(null);
+  const done = useMemo(() => doneLessons(basics, progress), [basics, progress]);
   const picked = useMemo(() => pickPractice(rounds, done, COUNT, seededRandom(seed * 31 + attempt)), [rounds, done, seed, attempt]);
 
   const art = (unit - 1) * 5 + 1;
@@ -45,29 +56,25 @@ export default function PracticeRunner({ unit, title, rounds }: { unit: number; 
     );
   }
 
-  if (score) {
+  if (missed) {
     return wrap(
-      <div className="space-y-6 text-center">
-        <h1 className="text-3xl sm:text-4xl">Practice: {title}</h1>
-        <ScoreRing correct={score.correct} total={score.total} />
-        <p className="text-lg text-muted">
-          {score.correct === score.total ? "Perfect! Those ideas really stuck." : "Every question you get wrong now is one you'll remember better later."}
-        </p>
-        <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <button
-            onClick={() => {
-              setScore(null);
-              setAttempt(attempt + 1);
-            }}
-            className="btn-primary rounded-2xl px-7 py-3.5 font-bold"
-          >
-            Practice again (new questions)
-          </button>
-          <Link href="/modules" className="btn-secondary rounded-2xl px-7 py-3.5 font-bold">
-            Back to modules
-          </Link>
-        </div>
-      </div>,
+      <DoneScreen
+        correct={picked.length - missed.length}
+        total={picked.length}
+        title={`Unit ${unit} practice done`}
+        subtitle={missed.length === 0 ? "Perfect! Those ideas really stuck." : "Every question you get wrong now is one you'll remember better later."}
+        next={{ href: "/modules", label: "Back to modules" }}
+        again={{
+          label: "Practice again",
+          onClick: () => {
+            setMissed(null);
+            setAttempt(attempt + 1);
+          },
+        }}
+        againFirst
+      >
+        <LessonResults rows={scoreByLesson(picked, missed).map((r) => ({ ...lessons.find((l) => l.id === r.lessonId)!, ...r }))} />
+      </DoneScreen>,
     );
   }
 
@@ -78,8 +85,8 @@ export default function PracticeRunner({ unit, title, rounds }: { unit: number; 
         key={attempt}
         rounds={picked}
         prompt={`${picked.length} mixed questions from lessons you've finished in this unit. Practice only: nothing is saved.`}
-        onDone={(s) => {
-          setScore(s);
+        onDone={(_, wrong) => {
+          setMissed(wrong);
           window.scrollTo({ top: 0 });
         }}
       />

@@ -20,8 +20,10 @@ export default function SaveCard({
   doneLabel?: string;
 }) {
   return (
-    <section className="animate-pop space-y-4 rounded-3xl border-2 border-[var(--accent-edge)] bg-accent-soft p-6 text-center" role="status">
-      <p className="text-sm font-extrabold tracking-wider text-accent-strong uppercase">Account ready!</p>
+    <section className="print-alone animate-pop space-y-4 rounded-3xl border-2 border-[var(--accent-edge)] bg-accent-soft p-6 text-center" role="status">
+      {/* The site's name is in the header, which isn't printed, so the paper needs its own. */}
+      <p className="hidden text-xl font-semibold print:block">Alzara</p>
+      <p className="no-print text-sm font-extrabold tracking-wider text-accent-strong uppercase">Account ready!</p>
       {firstName && (
         <p className="text-2xl font-black">{forParent ? `We'll greet them as ${firstName}.` : `Welcome, ${firstName}!`}</p>
       )}
@@ -40,7 +42,7 @@ export default function SaveCard({
           ? "Write it down or print this. We can't email it, because we don't have your child's email."
           : "Write it down or print this now. We don't have your email, so if you forget your username or PIN, nobody can reset it and you'd need a new account."}
       </p>
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className="no-print flex flex-wrap justify-center gap-3">
         <button onClick={() => window.print()} className="btn-secondary rounded-2xl px-5 py-2.5 font-extrabold">
           Print
         </button>

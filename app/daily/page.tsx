@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import DailyChallengeView from "@/components/daily/DailyChallengeView";
-import { courseOutline } from "@/core/course/outline";
+import { courseOutline, courseShape } from "@/core/course/outline";
 import { DAILY_LESSON } from "@/core/daily/links";
 
 export const metadata: Metadata = {
@@ -16,5 +16,5 @@ export default function DailyPage() {
       return l ? [[challenge, { href: l.href, label: `Lesson ${l.id}: ${l.title}` }]] : [];
     }),
   );
-  return <DailyChallengeView links={links} />;
+  return <DailyChallengeView links={links} shape={courseShape()} />;
 }

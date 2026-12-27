@@ -57,11 +57,12 @@ export const MODULE_13: CourseModuleDef = {
         prompt: "The prompt is \"a sun over the sea\". Step through how noise becomes a picture.",
         sim: {
           type: "stepper",
+          picture: "noise",
           frames: [
-            { title: "Step 0: pure noise", text: "Random colors everywhere. No picture yet.", grid: ["🟪 🟩 🟥 🟦 🟨", "🟫 🟦 🟨 🟥 🟩", "🟩 🟥 🟪 🟫 🟦", "🟦 🟨 🟩 🟥 🟪"] },
-            { title: "Step 10: hints appear", text: "Guided by \"sun\" and \"sea\", some yellow gathers near the top and blue near the bottom.", grid: ["🟦 🟨 🟥 🟦 🟩", "🟦 🟦 🟨 🟥 🟦", "🟩 🟦 🟦 🟫 🟦", "🟦 🟦 🟩 🟦 🟪"] },
-            { title: "Step 30: shapes form", text: "The sky, the sun, and the sea are taking shape.", grid: ["⬜ ⬜ 🟨 ⬜ ⬜", "⬜ 🟨 🟨 🟨 ⬜", "🟦 🟦 🟦 🟩 🟦", "🟦 🟦 🟦 🟦 🟦"] },
-            { title: "Step 50: done", text: "A sun over the sea. Every cleanup step was guided by the prompt.", grid: ["⬜ ⬜ ☀️ ⬜ ⬜", "⬜ ⬜ ⬜ ⬜ ⬜", "🌊 🌊 🌊 🌊 🌊", "🟦 🟦 🟦 🟦 🟦"] },
+            { title: "Step 0: pure noise", text: "Random colors everywhere. No picture yet." },
+            { title: "Step 10: hints appear", text: "Guided by \"sun\" and \"sea\", light gathers near the top and blue near the bottom." },
+            { title: "Step 30: shapes form", text: "The sky, the sun, and the sea are taking shape." },
+            { title: "Step 50: done", text: "A sun over the sea. Every cleanup step was guided by the prompt." },
           ],
         },
         questions: [

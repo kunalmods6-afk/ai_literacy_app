@@ -4,7 +4,7 @@
 
 import { MODULES } from "../modules/registry";
 import { COURSE, MODULE_1_CARD, UNITS } from "./catalog";
-import type { CourseOutline } from "./overview";
+import type { CourseOutline, CourseShape } from "./overview";
 
 export function courseOutline(): CourseOutline {
   const basics = MODULES.map((m, i) => ({
@@ -27,4 +27,10 @@ export function courseOutline(): CourseOutline {
     ],
     units: UNITS.map((u) => ({ number: u.number, title: u.title, modules: [...u.modules] })),
   };
+}
+
+/** The outline without its lesson titles and links, for pages that only need to work out badges. */
+export function courseShape(): CourseShape {
+  const { modules, units } = courseOutline();
+  return { modules: modules.map(({ number, lessonIds }) => ({ number, lessonIds })), units };
 }

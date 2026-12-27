@@ -49,10 +49,10 @@ export default function ScenarioGame({ onDone }: Props) {
     <div className="space-y-6">
       <RoundHeader index={index} results={SCENARIOS.map((_, i) => results[i]?.decisionCorrect)} />
       <Split>
-        <Stage key={scenario.id} emoji={scenario.emoji} className="animate-pop">
-          <div>
+        <Stage key={scenario.id} emoji={scenario.emoji} listen className="animate-pop">
+          <div data-read>
             <p className="text-muted">Should AI…</p>
-            <h2 className="mt-1 text-2xl sm:text-3xl">{scenario.task}</h2>
+            <h2 className="mt-1 text-2xl sm:text-3xl"> {scenario.task}</h2>
           </div>
         </Stage>
 
@@ -68,7 +68,7 @@ export default function ScenarioGame({ onDone }: Props) {
                     <span className="mb-1 block text-2xl" aria-hidden>
                       {d.emoji}
                     </span>
-                    {d.label}
+                    <span data-read>{d.label}</span>
                   </button>
                 );
               })}
@@ -83,7 +83,7 @@ export default function ScenarioGame({ onDone }: Props) {
                   const state = !result ? "" : r.best ? "option--right" : r.id === reasonId ? "option--wrong" : "option--rest";
                   return (
                     <button key={r.id} onClick={() => pickReason(r.id)} className={`option px-4 py-3.5 text-left leading-snug ${state}`}>
-                      {r.text}
+                      <span data-read>{r.text}</span>
                     </button>
                   );
                 })}
@@ -100,8 +100,8 @@ export default function ScenarioGame({ onDone }: Props) {
           button={isLast ? "See my results" : "Next"}
           onNext={next}
         >
-          <p>{result.explanation}</p>
-          <p className="mt-1.5 text-muted">{result.reasonCorrect ? "And you picked the best reason too." : `Best reason: ${result.bestReason.text}`}</p>
+          <p data-read>{result.explanation}</p>
+          <p data-read className="mt-1.5 text-muted">{result.reasonCorrect ? "And you picked the best reason too." : `Best reason: ${result.bestReason.text}`}</p>
         </ActionBar>
       )}
     </div>

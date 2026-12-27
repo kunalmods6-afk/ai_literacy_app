@@ -78,7 +78,7 @@ export const MODULE_18: CourseModuleDef = {
       title: "AI as a Creative Partner",
       icon: "🤝",
       summary: "Tell using AI to spark ideas from letting it do the work.",
-      goals: ["tell using AI to brainstorm from letting it do the creative work for you"],
+      goals: ["tell the difference between using AI to brainstorm and letting it do the creative work"],
       steps: [
         step(
           "partner",

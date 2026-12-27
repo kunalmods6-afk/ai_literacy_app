@@ -55,7 +55,7 @@ export const MODULE_29: CourseModuleDef = {
         prompt: "These headlines are made up. Is each one hype, realistic, or does it need checking?",
         bins: [
           { id: "hype", label: "Hype", emoji: "🎈" },
-          { id: "real", label: "Realistic", emoji: "✅" },
+          { id: "real", label: "Realistic", emoji: "🛠️" },
           { id: "check", label: "Needs checking", emoji: "🔍" },
         ],
         items: [

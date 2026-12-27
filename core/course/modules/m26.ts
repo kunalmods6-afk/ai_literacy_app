@@ -233,7 +233,7 @@ export const MODULE_26: CourseModuleDef = {
         prompt: "Is AI a good tool for each task, or should you skip it?",
         bins: [
           { id: "ok", label: "AI can help", emoji: "👍" },
-          { id: "skip", label: "Skip the AI", emoji: "🚫" },
+          { id: "skip", label: "Skip the AI", emoji: "🧠" },
         ],
         items: [
           { id: "brainstorm", emoji: "💡", text: "Brainstorming names for your pet goldfish", bin: "ok", why: "Fun, low stakes." },
@@ -256,7 +256,7 @@ export const MODULE_26: CourseModuleDef = {
       title: "You, AI, or Both?",
       icon: "🤝",
       summary: "Decide which tasks go best alone, with AI, or together.",
-      goals: ["decide when a task is best done by you, by AI, or together"],
+      goals: ["decide when a task is best done by a person, by AI, or by both together"],
       steps: [
         step(
           "team",

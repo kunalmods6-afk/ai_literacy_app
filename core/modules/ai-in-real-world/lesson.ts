@@ -11,15 +11,6 @@ export const REAL_WORLD_LESSON: readonly LessonStep[] = [
     body: [
       "Big companies use AI to make their apps feel like they know you. Each one learns from data, just like you saw in Lesson 1.",
     ],
-    visual: {
-      kind: "chips",
-      items: [
-        { emoji: "🍿", label: "Recommendations", detail: "learns from what you watch, then suggests more" },
-        { emoji: "🗺️", label: "Maps", detail: "learns from traffic to predict the fastest route" },
-        { emoji: "📧", label: "Spam filters", detail: "learns from emails people reported as spam" },
-        { emoji: "📸", label: "Photo apps", detail: "learns to recognize faces, pets, and places" },
-      ],
-    },
     check: {
       hint: "Remember Lesson 1: what does an AI need so it can learn?",
       question: "Why does a streaming app keep track of what you watch?",
@@ -146,19 +137,6 @@ export const REAL_WORLD_LESSON: readonly LessonStep[] = [
     emoji: "🎨",
     title: "AI for making things",
     body: ["People your age use AI to make things, not just to look things up:"],
-    visual: {
-      kind: "chips",
-      items: [
-        {
-          emoji: "💻",
-          label: "Vibecoding",
-          detail: "describe an app or game in plain words and AI writes the code",
-        },
-        { emoji: "✉️", label: "Drafting emails", detail: "like a polite note to a teacher or coach" },
-        { emoji: "💡", label: "Brainstorming", detail: "ideas for stories, art, or science projects" },
-        { emoji: "🎵", label: "Creative projects", detail: "music, drawings, and videos" },
-      ],
-    },
     after: [
       "Heads up: many AI tools require you to be at least 13, and some need a parent's permission. Ask an adult before signing up for one.",
     ],

@@ -1,29 +1,39 @@
 "use client";
 
-// One course module: a large-title header with progress, then the lessons as a grouped list
-// (components/course/Constellation.tsx). Finished lessons get a check and their best score.
+// One course module's page: its neuron and next step at the top, then the path of lessons, ending
+// with the module check (pieces in ModulePath.tsx). Finished lessons get a check and best score.
 
-import { LessonRow, ModuleHeader, RowGroup, Score, UpNext, type NodeState } from "./Constellation";
+import { LessonList, LessonRow, ModuleHeader, Score, UpNext, type NodeState } from "./ModulePath";
 import { unitOfModule } from "@/components/art/ModuleArt";
 import type { ModuleCard } from "@/core/course/catalog";
-import { moduleCheckId, passedCheck } from "@/core/course/review";
+import { moduleNeuron } from "@/core/course/network";
+import { moduleCheckId } from "@/core/course/review";
 import { useCourseProgress } from "@/services/progress/localCourseStore";
+import { usePlaces } from "@/services/progress/localPlaceStore";
 
-export default function CoursePath({ module }: { module: ModuleCard }) {
+export default function CoursePath({ module: m, nextModule }: { module: ModuleCard; nextModule?: number }) {
   const { progress } = useCourseProgress();
-  const done = module.lessons.filter((l) => progress[l.id]).length;
-  const nextLesson = module.lessons.find((l) => !progress[l.id]);
-  const check = progress[moduleCheckId(module.number)];
-  const checkPassed = !!check && passedCheck(check[0], check[1]);
-  const checkState: NodeState = checkPassed ? "done" : !nextLesson ? "next" : "open";
-  const total = module.lessons.length;
+  const places = usePlaces();
+  const neuron = moduleNeuron({ modules: [{ number: m.number, lessonIds: m.lessons.map((l) => l.id) }] }, m.number, {}, progress);
+  const left = m.lessons.filter((l) => !progress[l.id]);
+  const nextLesson = left.find((l) => places[l.id]) ?? left[0];
+  const check = progress[moduleCheckId(m.number)];
+  const checkHref = `/course/${m.number}/check`;
+  const checkState: NodeState = neuron.passed ? "done" : !nextLesson ? "next" : "open";
+  const main = nextLesson
+    ? { href: `/course/${m.number}/${nextLesson.number}`, label: `${neuron.done > 0 || places[nextLesson.id] ? "Continue" : "Start"} Lesson ${nextLesson.id}` }
+    : !neuron.passed
+      ? { href: checkHref, label: "Take the module check" }
+      : nextModule
+        ? { href: `/course/${nextModule}`, label: `Go to Module ${nextModule}` }
+        : { href: "/modules", label: "See your network" };
 
   return (
-    <section aria-labelledby="module-title" data-page data-unit={unitOfModule(module.number)} className="space-y-12">
-      <ModuleHeader number={module.number} title={module.title} question={module.question} done={done} total={total} studySheet={`/course/${module.number}/summary`} />
+    <section aria-labelledby="module-title" data-page data-unit={unitOfModule(m.number)} className="space-y-10">
+      <ModuleHeader neuron={neuron} title={m.title} question={m.question} main={main} studySheet={`/course/${m.number}/summary`} />
 
-      <RowGroup label="Lessons">
-        {module.lessons.map((l) => {
+      <LessonList>
+        {m.lessons.map((l) => {
           const best = progress[l.id];
           const state: NodeState = best ? "done" : l.id === nextLesson?.id ? "next" : "open";
           return (
@@ -31,27 +41,25 @@ export default function CoursePath({ module }: { module: ModuleCard }) {
               key={l.id}
               state={state}
               mark={String(l.number)}
-              href={`/course/${module.number}/${l.number}`}
+              href={`/course/${m.number}/${l.number}`}
               meta={`Lesson ${l.id} · ${l.minutes} min`}
+              kind={l.kind}
               title={l.title}
               summary={l.summary}
-              status={best ? <Score>{best[0]}/{best[1]}</Score> : state === "next" ? <UpNext /> : undefined}
+              status={best ? <Score>{best[0]}/{best[1]}</Score> : state === "next" ? <UpNext halfway={!!places[l.id]} /> : undefined}
             />
           );
         })}
-      </RowGroup>
-
-      <RowGroup label="When you're done">
         <LessonRow
           state={checkState}
           mark="★"
-          href={`/course/${module.number}/check`}
-          meta={checkPassed ? "Module check · passed" : "Module check"}
+          href={checkHref}
+          meta={neuron.passed ? "Module check · passed" : "Module check"}
           title="Show what you remember"
-          summary={`Questions from all ${total} lessons, in a new order.`}
+          summary={`Questions from all ${m.lessons.length} lessons, in a new order. Pass it for the gold check.`}
           status={check ? <Score>{check[0]}/{check[1]}</Score> : checkState === "next" ? <UpNext /> : undefined}
         />
-      </RowGroup>
+      </LessonList>
     </section>
   );
 }

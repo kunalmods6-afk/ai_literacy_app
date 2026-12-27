@@ -42,41 +42,44 @@ export default function CertificateView({ outline }: { outline: CourseOutline })
   const date = new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
   return (
     <div className="space-y-10">
-      {/* The certificate itself is printed paper, so it stays white in both themes. */}
-      <div className="print-keep mx-auto aspect-[1.414] w-full max-w-4xl overflow-hidden rounded-2xl border border-[#d9dade] bg-white text-[#17181c]">
+      {/* The certificate itself is printed paper, so it stays white in both themes. It's a landscape
+          page, except on a phone, where it grows as tall as its words need. */}
+      <div className="print-keep print-sideways mx-auto w-full max-w-4xl sm:aspect-[1.414] print:max-w-[61rem] overflow-hidden rounded-2xl border border-[#d9dade] bg-white text-[#17181c]">
         <div className="flex h-full flex-col text-center">
-          <div className="flex h-[2.2%] shrink-0" aria-hidden>
+          <div className="flex h-1.5 shrink-0 sm:h-[2.2%]" aria-hidden>
             {["#3a66f0", "#12a085", "#a94bc4", "#ef6a3a", "#2b9ae8", "#f0ab18"].map((c) => (
               <span key={c} className="flex-1" style={{ background: c, printColorAdjust: "exact" }} />
             ))}
           </div>
-          <div className="flex w-full flex-1 flex-col items-center justify-center gap-[2.2%] px-[8%]">
-            <p className="text-[clamp(0.6rem,1.6vw,0.95rem)] font-bold">Certificate of completion</p>
-            <h1 className="text-[clamp(2rem,7vw,4.6rem)] !leading-none">AI Explorer</h1>
-            <p className="mt-[1.5%] text-[clamp(0.85rem,2vw,1.25rem)] ">This certifies that</p>
-            <div className="w-[60%]">
+          <div className="flex w-full flex-1 flex-col items-center justify-center gap-4 px-[8%] py-8 sm:gap-[2.2%] sm:py-0">
+            <p className="text-[clamp(0.8125rem,1.6vw,0.95rem)] font-bold">Certificate of completion</p>
+            <h1 className="text-[clamp(2.75rem,7vw,4.6rem)] !leading-none">AI Explorer</h1>
+            <p className="mt-[1.5%] text-[clamp(1rem,2vw,1.25rem)]">This certifies that</p>
+            <div className="w-[85%] sm:w-[60%]">
               <div className="h-[clamp(1.5rem,4vw,2.75rem)] border-b border-[#17181c]" aria-hidden />
-              <p className="mt-1 text-[clamp(0.55rem,1.2vw,0.75rem)] text-[#5d616b]">Write your name here</p>
+              <p className="mt-1 text-[0.75rem] text-[#5d616b]">Write your name here</p>
             </div>
-            <p className="mt-[1.5%] max-w-[34rem] text-[clamp(0.8rem,1.9vw,1.2rem)] leading-snug">
+            <p className="mt-[1.5%] max-w-[34rem] text-[clamp(1rem,1.9vw,1.2rem)] leading-snug text-balance">
               completed all {o.stats.lessonsTotal} lessons in {outline.modules.length} modules of the Alzara AI course: how AI learns, how it
               works inside, how it affects people, and how to use it safely and well.
             </p>
-            <div className="mt-[1%] flex w-full items-end justify-between gap-4">
-              <div className="w-[30%] text-left">
-                <p className="text-[clamp(0.75rem,1.8vw,1.1rem)]">{date}</p>
-                <p className="border-t border-[#17181c] pt-1 text-[clamp(0.5rem,1.1vw,0.7rem)] text-[#5d616b]">Date</p>
+            <div className="mt-[1%] flex w-full flex-wrap items-end justify-between gap-4 sm:flex-nowrap">
+              <div className="w-[46%] text-left sm:w-[30%]">
+                <p className="text-[clamp(0.875rem,1.8vw,1.1rem)]">{date}</p>
+                <p className="border-t border-[#17181c] pt-1 text-[0.7rem] text-[#5d616b]">Date</p>
               </div>
-              <div className="w-[22%] min-w-16">
+              <div className="order-first flex w-full justify-center sm:order-none sm:w-[22%]">
                 <Seal size={140} />
               </div>
-              <div className="w-[30%] text-right">
-                <p className="text-[clamp(0.6rem,1.45vw,0.95rem)] leading-tight">
+              <div className="w-[46%] text-right sm:w-[30%]">
+                <p className="text-[clamp(0.8125rem,1.45vw,0.95rem)] leading-tight">
                   {o.stats.perfectLessons} perfect lessons
                   <br />
-                  {o.stats.checksPassed} checks · {o.badges.filter((b) => b.earned).length} badges
+                  {o.stats.checksPassed} checks passed
+                  <br />
+                  {o.badges.filter((b) => b.earned).length} badges
                 </p>
-                <p className="border-t border-[#17181c] pt-1 text-[clamp(0.5rem,1.1vw,0.7rem)] text-[#5d616b]">Achievements</p>
+                <p className="border-t border-[#17181c] pt-1 text-[0.7rem] text-[#5d616b]">Achievements</p>
               </div>
             </div>
           </div>

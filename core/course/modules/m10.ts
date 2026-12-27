@@ -52,18 +52,19 @@ export const MODULE_10: CourseModuleDef = {
       activityTitle: "Maze robot",
       activity: {
         kind: "sim",
-        prompt: "A robot 🤖 must reach the battery 🔋. It gets +10 for the battery and −1 for each step (so shorter is better). 🟥 walls give −5. Step through its training.",
+        prompt: "A robot has to find its charger. It gets +10 for getting there, −1 for every step and −5 for bumping into a wall. Step through its training.",
         sim: {
           type: "stepper",
+          picture: "robot",
           frames: [
-            { title: "Try 1: wandering", text: "It moves randomly, bumps a wall, and takes 40 steps to find the battery. Score: −35.", grid: ["🤖 ⬜ 🟥 ⬜", "⬜ 🟥 ⬜ ⬜", "⬜ ⬜ ⬜ 🟥", "🟥 ⬜ ⬜ 🔋"] },
-            { title: "Try 50: remembering", text: "It remembers which squares led toward the battery. 12 steps, one wall bump. Score: −7.", grid: ["🤖 ⬜ 🟥 ⬜", "👣 🟥 ⬜ ⬜", "👣 👣 👣 🟥", "🟥 ⬜ 👣 🔋"] },
-            { title: "Try 500: the short path", text: "It found the shortest path: 6 steps, no bumps. Score: +4.", grid: ["🤖 ⬜ 🟥 ⬜", "👣 🟥 ⬜ ⬜", "👣 👣 👣 🟥", "🟥 ⬜ 👣 🔋"] },
-            { title: "What it learned", text: "Nobody told it the path. It learned from points: walls hurt, wandering costs, the battery pays.", chips: [{ emoji: "🔋", label: "+10 for the battery" }, { emoji: "👣", label: "−1 per step" }, { emoji: "🟥", label: "−5 for a wall" }] },
+            { title: "Try 1: wandering", text: "It moves at random, bumps into a wall, and needs 40 steps to find the charger. Score: −35." },
+            { title: "Try 50: remembering", text: "It remembers which squares led toward the charger, but still wanders a little. 12 steps and one bump. Score: −7." },
+            { title: "Try 500: the short path", text: "It found the shortest path: 6 steps and no bumps. Score: +4." },
+            { title: "What it learned", text: "Nobody told it the path. It learned from points: walls hurt, wandering costs, and the charger pays. Now it has a good move for every square." },
           ],
         },
         questions: [
-          round("step", "👣", "Each step cost −1 point.", check("What did that teach the robot?", "What gets a better score?", ["That shorter paths are better", "Right. Fewer steps, fewer lost points."], ["To stand still and stay safe", "Standing still never reaches the battery's +10."])),
+          round("step", "👣", "Each step cost −1 point.", check("What did that teach the robot?", "What gets a better score?", ["That shorter paths are better", "Right. Fewer steps, fewer lost points."], ["To stand still and stay safe", "Standing still never reaches the charger's +10."])),
           round("teach", "🧑‍🏫", "Look back at the training.", check("Who showed the robot the path?", "Think about how it learned.", ["Nobody. It learned from the points", "Right. That's reinforcement learning."], ["A programmer, who drew the path first", "No path was given, only points."])),
           round("tries", "🔢", "It took about 500 tries to find the best path.", check("Why so many?", "It starts out acting randomly.", ["It has to try many things to find what works", "Right. Trial and error takes lots of trials."], ["It's a slow robot that needs a faster computer", "Speed isn't the issue; learning needs many tries."])),
         ],
@@ -122,11 +123,12 @@ export const MODULE_10: CourseModuleDef = {
           type: "slider",
           label: "How often you try a different spot",
           ends: ["Never explore", "Always explore"],
+          picture: "fishing",
           states: [
-            { value: "Explore 0% of days", emoji: "🔒", title: "About 60 fish", text: "You never left spot A, so you never found spot B.", bars: [{ label: "Days at A", percent: 100 }, { label: "Days at B", percent: 0 }, { label: "Days at C", percent: 0 }] },
-            { value: "Explore 10% of days", emoji: "🎯", title: "About 135 fish", text: "Early tries found spot B. You fished there most days, still testing others now and then.", bars: [{ label: "Days at A", percent: 7 }, { label: "Days at B", percent: 87 }, { label: "Days at C", percent: 6 }] },
-            { value: "Explore 50% of days", emoji: "🔀", title: "About 100 fish", text: "You found B, but half your days went to trying the worse spots.", bars: [{ label: "Days at A", percent: 25 }, { label: "Days at B", percent: 50 }, { label: "Days at C", percent: 25 }] },
-            { value: "Explore 100% of days", emoji: "🌀", title: "About 80 fish", text: "You spread your days evenly and never made the most of spot B.", bars: [{ label: "Days at A", percent: 33 }, { label: "Days at B", percent: 34 }, { label: "Days at C", percent: 33 }] },
+            { value: "Explore 0% of days", title: "About 60 fish", text: "You never left spot A, so you never found spot B." },
+            { value: "Explore 10% of days", title: "About 140 fish", text: "Early tries found spot B. You fished there most days, still testing another spot now and then." },
+            { value: "Explore 50% of days", title: "About 100 fish", text: "You found B, but half your days went to trying the worse spots." },
+            { value: "Explore 100% of days", title: "About 80 fish", text: "You spread your days evenly and never made the most of spot B." },
           ],
         },
         questions: [
