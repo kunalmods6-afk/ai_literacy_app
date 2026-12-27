@@ -29,9 +29,9 @@ export const MODULE_5: CourseModuleDef = {
           check(
             "Why can lots of small bits of data be a big deal?",
             "What happens when you put the pieces together?",
-            ["Together they can reveal a lot, like your routine and interests", "Right. Your location every morning plus your music plus your searches paints a detailed picture."],
-            ["They can't, small data is harmless", "Small pieces add up to a detailed picture."],
-            ["Data disappears after a minute", "Many apps keep data for a long time."],
+            ["Together they can reveal your routine", "Right. Your location every morning plus your music plus your searches paints a detailed picture."],
+            ["They can't, because small data is harmless", "Small pieces add up to a detailed picture."],
+            ["They aren't, because data disappears after a minute", "Many apps keep data for a long time."],
           ),
         ),
         step(
@@ -46,7 +46,7 @@ export const MODULE_5: CourseModuleDef = {
             "A flashlight app asks for your location and contacts. What should you do?",
             "Does a flashlight need those to work?",
             ["Say no. A flashlight doesn't need them", "Right. Only give apps what they need."],
-            ["Say yes to everything so it works", "A flashlight only needs the light. Extra permissions collect extra data."],
+            ["Say yes to everything so the flashlight works", "A flashlight only needs the light. Extra permissions collect extra data."],
           ),
         ),
       ],
@@ -111,8 +111,8 @@ export const MODULE_5: CourseModuleDef = {
               "Which data could tell a stranger where Alex lives?",
               "Which data is about places?",
               ["Location data from the weather app", "Right. Location every morning shows where Alex wakes up."],
-              ["Songs Alex skipped", "Music taste doesn't show an address."],
-              ["Purchases in the game", "Purchases don't show where Alex lives."],
+              ["The list of songs that Alex skipped", "Music taste doesn't show an address."],
+              ["The things Alex bought in the game", "Purchases don't show where Alex lives."],
             ),
           ),
           round(
@@ -122,9 +122,9 @@ export const MODULE_5: CourseModuleDef = {
             check(
               "What's the best setting?",
               "Can Alex still get the weather without sharing location all the time?",
-              ["Location \"only while using the app\", or type in the city instead", "Yes. Alex still gets the forecast and shares much less."],
-              ["Location \"always\"", "That shares the most data of all."],
-              ["Delete every app", "That's extreme. Smart settings let Alex keep useful apps."],
+              ["\"Only while using the app\", or type in the city", "Yes. Alex still gets the forecast and shares much less."],
+              ["\"Always\", so the forecast is never out of date", "That shares the most data of all."],
+              ["None: delete every app that asks for a location", "That's extreme. Smart settings let Alex keep useful apps."],
             ),
           ),
           round(
@@ -135,7 +135,7 @@ export const MODULE_5: CourseModuleDef = {
               "Why?",
               "What did the apps learn?",
               ["Apps used Alex's watch history to pick ads", "Right. Data trails are often used to choose ads."],
-              ["It's a coincidence", "It's not luck. The data trail was used to pick them."],
+              ["It's a coincidence that the ads match the videos", "It's not luck. The data trail was used to pick them."],
             ),
           ),
         ],
@@ -165,9 +165,9 @@ export const MODULE_5: CourseModuleDef = {
           check(
             "Two applicants are identical except for their first names. The AI accepts one and rejects the other. What does that suggest?",
             "Should a first name change a result?",
-            ["The AI may be unfair, since names shouldn't matter", "Right. That's exactly the kind of red flag an audit looks for."],
-            ["The AI is working perfectly", "Identical applicants should get the same result."],
-            ["One name is better than the other", "Names shouldn't decide anything here."],
+            ["The AI may be unfair: names shouldn't matter", "Right. That's exactly the kind of red flag an audit looks for."],
+            ["The AI is working perfectly, since it made a choice", "Identical applicants should get the same result."],
+            ["One of the names is better for this than the other", "Names shouldn't decide anything here."],
           ),
         ),
         step(
@@ -181,7 +181,7 @@ export const MODULE_5: CourseModuleDef = {
           check(
             "An AI never sees race, but it learned to treat some zip codes worse. Why can that still be unfair?",
             "Can a zip code be connected to other things?",
-            ["Zip codes can be linked to race or income, so it can copy unfair patterns", "Right. A detail that seems neutral can stand in for something else."],
+            ["Zip codes can be linked to race or income", "Right. A detail that seems neutral can stand in for something else."],
             ["It can't be unfair if race isn't in the data", "Other details can act as a stand-in."],
           ),
         ),
@@ -198,8 +198,8 @@ export const MODULE_5: CourseModuleDef = {
             check(
               "Is this change in result fair?",
               "Does a science grade relate to a robotics club?",
-              ["Yes. Science grades are relevant to the club", "Right. A result changing because of something relevant is fine."],
-              ["No. Grades should never matter", "For an advanced science club, science grades are a reasonable thing to consider."],
+              ["Yes. Science grades matter for this club", "Right. A result changing because of something relevant is fine."],
+              ["No. Grades should never matter for any club", "For an advanced science club, science grades are a reasonable thing to consider."],
             ),
           ),
           round(
@@ -209,8 +209,8 @@ export const MODULE_5: CourseModuleDef = {
             check(
               "What did you find?",
               "Should a name matter?",
-              ["A red flag: a name shouldn't change the result", "Right. This needs investigating before anyone uses the AI."],
-              ["Nothing important", "A name changing the result is a serious warning sign."],
+              ["A red flag: a name changed the result", "Right. This needs investigating before anyone uses the AI."],
+              ["Nothing important, just a small difference", "A name changing the result is a serious warning sign."],
             ),
           ),
           round(
@@ -220,8 +220,8 @@ export const MODULE_5: CourseModuleDef = {
             check(
               "Why might the AI do that?",
               "Who was in the training data?",
-              ["It learned from past members, who were mostly boys", "Right. It copied a pattern from the past, which isn't fair to girls."],
-              ["Soccer is important for robotics", "The sport isn't the point. The word \"boys'\" changed the score."],
+              ["It learned from past members, mostly boys", "Right. It copied a pattern from the past, which isn't fair to girls."],
+              ["Playing soccer makes people better at robotics", "The sport isn't the point. The word \"boys'\" changed the score."],
             ),
           ),
           round(
@@ -231,9 +231,9 @@ export const MODULE_5: CourseModuleDef = {
             check(
               "What's the best recommendation?",
               "What would make the decisions fairer?",
-              ["Stop using it until it's fixed, and have people review applications", "Yes. Unfair tools shouldn't decide alone, and people should check."],
-              ["Keep using it, AI is never wrong", "Your audit just showed it can be unfair."],
-              ["Just change everyone's name to Emily", "That hides the problem instead of fixing it."],
+              ["Stop using it, and have people review applications", "Yes. Unfair tools shouldn't decide alone, and people should check."],
+              ["Keep using it, because an AI is never wrong about this", "Your audit just showed it can be unfair."],
+              ["Just change everyone's name to Emily before it runs", "That hides the problem instead of fixing it."],
             ),
           ),
         ],
@@ -263,9 +263,9 @@ export const MODULE_5: CourseModuleDef = {
           check(
             "What's the most accurate way to think about AI and jobs?",
             "Is a job one task, or many?",
-            ["AI changes some tasks in a job, while people do others", "Right. Many jobs change, and people learn to work with AI tools."],
-            ["AI will do every job completely", "Many tasks need human skills."],
-            ["AI won't affect any jobs", "AI is already changing how many jobs are done."],
+            ["AI does some tasks in a job, people do others", "Right. Many jobs change, and people learn to work with AI tools."],
+            ["AI will soon do every part of every job by itself", "Many tasks need human skills."],
+            ["AI won't change any of the jobs people have now", "AI is already changing how many jobs are done."],
           ),
         ),
         step(
@@ -330,8 +330,8 @@ export const MODULE_5: CourseModuleDef = {
             "Which is something AI doesn't actually have?",
             "Think about feelings and values.",
             ["Real care about the people it affects", "Right. AI can sound caring, but caring is a human thing."],
-            ["Speed at processing data", "AI is very fast at that."],
-            ["The ability to find patterns", "Finding patterns is AI's strength."],
+            ["Speed at going through piles of data", "AI is very fast at that."],
+            ["The ability to find hidden patterns", "Finding patterns is AI's strength."],
           ),
         ),
         step(
@@ -405,8 +405,8 @@ export const MODULE_5: CourseModuleDef = {
             "Why is collecting less data a good design habit?",
             "What can happen to data that's stored?",
             ["There's less that can leak or be misused", "Right. Data you never collect can't be lost or misused."],
-            ["AI works best with no data at all", "AI needs some data. The goal is only what's needed."],
-            ["It makes the app look nicer", "It's about safety and privacy, not looks."],
+            ["AI works best when it has no data at all", "AI needs some data. The goal is only what's needed."],
+            ["It makes the app look simpler and nicer", "It's about safety and privacy, not looks."],
           ),
         ),
       ],

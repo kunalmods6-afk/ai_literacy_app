@@ -3,7 +3,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { withoutPraise } from "@/core/lesson/feedback";
+import { asSentence, withoutPraise } from "@/core/lesson/feedback";
 import type { QuickCheck } from "@/core/lesson/types";
 import type { CheckFeedback } from "@/core/lesson/grading";
 import { shuffleFor } from "@/core/lesson/shuffle";
@@ -74,7 +74,7 @@ export function ResultText({ result }: { result: CheckFeedback }) {
     <>
       <p>{result.feedback}</p>
       <p className="mt-1.5 text-muted">
-        <strong className="text-ink">Best answer:</strong> {result.correctOption.text}. {withoutPraise(result.correctOption.feedback)}
+        <strong className="text-ink">Best answer:</strong> {asSentence(result.correctOption.text)} {withoutPraise(result.correctOption.feedback)}
       </p>
     </>
   );

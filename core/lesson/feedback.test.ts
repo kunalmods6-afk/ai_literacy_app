@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withoutPraise } from "./feedback";
+import { asSentence, withoutPraise } from "./feedback";
 
 describe("withoutPraise", () => {
   it("drops a leading praise word", () => {
@@ -12,5 +12,13 @@ describe("withoutPraise", () => {
     expect(withoutPraise("Rightly or not, people trust it.")).toBe("Rightly or not, people trust it.");
     expect(withoutPraise("Good data matters.")).toBe("Good data matters.");
     expect(withoutPraise("Right.")).toBe("Right.");
+  });
+});
+
+describe("asSentence", () => {
+  it("adds a period only when one is missing", () => {
+    expect(asSentence("A tiny square")).toBe("A tiny square.");
+    expect(asSentence("No. Check first.")).toBe("No. Check first.");
+    expect(asSentence('"Quiz me, please."')).toBe('"Quiz me, please."');
   });
 });

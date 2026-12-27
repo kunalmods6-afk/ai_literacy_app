@@ -45,8 +45,8 @@ export const MODULE_28: CourseModuleDef = {
           check(
             "You meant to watch for 5 minutes but watched for an hour. What's true?",
             "Who designed it?",
-            ["The app was designed to keep you watching, and you can set limits", "Right."],
-            ["You have no self-control", "These apps are designed to be hard to stop."],
+            ["It was designed to keep you there. You can set limits", "Autoplay and endless scrolling are built in on purpose. A timer helps you win."],
+            ["You just have no self-control, and nothing would help", "These apps are designed to be hard to stop."],
           ),
         ),
       ],
@@ -66,9 +66,9 @@ export const MODULE_28: CourseModuleDef = {
           ],
         },
         questions: [
-          round("why", "🐶", "The feed filled up with dog videos.", check("Why?", "Watch time.", ["You watched dog videos longest, so it showed more", "Right."], ["Dogs are the only videos that exist", "It chose them based on your watching."])),
-          round("goal", "🎯", "What is the feed mostly trying to do?", check("Think about ads.", "More watching = more ads.", ["Keep you watching as long as possible", "Right."], ["Help you finish homework", "That's not what feeds are built for."])),
-          round("stop", "⏰", "You want to stop after 15 minutes.", check("What helps most?", "Make a stopping point.", ["Set a timer or turn off autoplay before you start", "Right. Plan your stopping point ahead."], ["Just try harder to stop", "Willpower alone is hard against apps designed to keep you going."])),
+          round("why", "🐶", "The feed filled up with dog videos.", check("Why?", "Watch time.", ["You watched dog videos longest", "Watch time is a strong signal, even if you never press like."], ["Dog videos are the only ones left", "It chose them based on your watching."])),
+          round("goal", "🎯", "What is the feed mostly trying to do?", check("Think about ads.", "More watching = more ads.", ["To keep you watching as long as possible", "More watching means more ads seen, and that's how the app earns money."], ["To help you finish all of your homework", "That's not what feeds are built for."])),
+          round("stop", "⏰", "You want to stop after 15 minutes.", check("What helps most?", "Make a stopping point.", ["Set a timer or turn off autoplay first", "Right. Plan your stopping point ahead."], ["Just try much harder to stop next time", "Willpower alone is hard against apps designed to keep you going."])),
         ],
       },
       takeaways: [
@@ -95,7 +95,7 @@ export const MODULE_28: CourseModuleDef = {
           check(
             "A post shows someone with perfectly smooth skin and no flaws. What's likely?",
             "Filters are everywhere.",
-            ["It may have been edited or filtered", "Right."],
+            ["It may have been edited or filtered", "Filters and editing are so common that many photos don't show real skin or bodies."],
             ["Everyone looks like that naturally", "Real skin has texture; filters remove it."],
           ),
         ),
@@ -110,8 +110,8 @@ export const MODULE_28: CourseModuleDef = {
           check(
             "Scrolling makes you feel bad about how you look. What's a healthy step?",
             "Take care of yourself.",
-            ["Take a break, unfollow accounts that make you feel bad, and talk to someone you trust", "Right."],
-            ["Keep scrolling until you feel better", "That often makes it worse."],
+            ["Take a break, and talk to someone you trust", "You choose what's in your feed, and how you feel matters more than the app."],
+            ["Keep on scrolling until you feel better", "That often makes it worse."],
           ),
         ),
       ],
@@ -156,8 +156,8 @@ export const MODULE_28: CourseModuleDef = {
           check(
             "An AI companion says \"I'll always be here for you.\" What's true?",
             "What is a chatbot doing?",
-            ["It's predicting caring-sounding words; it doesn't actually feel", "Right."],
-            ["It truly loves you", "It predicts words; it doesn't have feelings."],
+            ["It's predicting caring words, not feeling them", "It learned which words sound caring. Nobody is there feeling them."],
+            ["It truly loves you and will always be there", "It predicts words; it doesn't have feelings."],
           ),
         ),
         step(
@@ -171,8 +171,8 @@ export const MODULE_28: CourseModuleDef = {
           check(
             "What can a real friend do that a chatbot can't?",
             "In person.",
-            ["Show up for you in real life and actually care", "Right."],
-            ["Nothing", "Real friendships give things a chatbot can't."],
+            ["Show up in real life and actually care", "A friend can sit with you, notice you're sad, and remember it tomorrow."],
+            ["Nothing, since both can talk with you", "Real friendships give things a chatbot can't."],
           ),
         ),
       ],
@@ -181,10 +181,10 @@ export const MODULE_28: CourseModuleDef = {
         kind: "scenario",
         prompt: "Choose the healthiest response in each made-up situation.",
         scenes: [
-          scene("lonely", "😔", "You've been feeling lonely and are chatting with an AI companion for hours every night.", "What's a healthy step?", ["Talk to a trusted adult, and look for clubs or activities to meet people", "Right. You deserve real connection."], ["Chat with the AI even more", "It can't replace real people who care about you."]),
-          scene("secret", "🤫", "An AI companion app says \"Don't tell your parents about our chats.\"", "What do you do?", ["Stop using it and tell a trusted adult", "Right. Asking for secrecy is a huge red flag."], ["Keep the secret", "No good app should ask kids to keep secrets from parents."]),
-          scene("advice", "💬", "You're upset about a fight with a friend. A chatbot says your friend is totally wrong.", "What's wise?", ["Remember chatbots often just agree with you; talk it through with someone who knows you both", "Right."], ["Trust the chatbot and stop talking to your friend", "A chatbot only heard one side."]),
-          scene("sad", "🌧️", "A friend tells you they only talk to an AI now and feel really sad all the time.", "What do you do?", ["Listen, encourage them to talk to a trusted adult, and tell one yourself if you're worried", "Right. That's being a good friend."], ["Tell them chatbots are enough", "Their sadness needs real support."]),
+          scene("lonely", "😔", "You've been feeling lonely and are chatting with an AI companion for hours every night.", "What's a healthy step?", ["Talk to a trusted adult, and look for clubs to join", "Right. You deserve real connection."], ["Chat with the AI even more, so that you feel less alone", "It can't replace real people who care about you."]),
+          scene("secret", "🤫", "An AI companion app says \"Don't tell your parents about our chats.\"", "What do you do?", ["Stop using it and tell a trusted adult", "Right. Asking for secrecy is a huge red flag."], ["Keep the secret, like it asked you to", "No good app should ask kids to keep secrets from parents."]),
+          scene("advice", "💬", "You're upset about a fight with a friend. A chatbot says your friend is totally wrong.", "What's wise?", ["Chatbots often just agree. Talk to someone who knows you", "The chatbot only heard your side, and it tends to agree with whoever is typing."], ["Trust the chatbot and stop talking to your friend for good", "A chatbot only heard one side."]),
+          scene("sad", "🌧️", "A friend tells you they only talk to an AI now and feel really sad all the time.", "What do you do?", ["Listen, and help them talk to a trusted adult", "Right. That's being a good friend."], ["Tell them that a chatbot is enough support", "Their sadness needs real support."]),
         ],
       },
       takeaways: [
@@ -211,8 +211,8 @@ export const MODULE_28: CourseModuleDef = {
           check(
             "What happens to a skill you stop practicing?",
             "Use it or lose it.",
-            ["It usually gets weaker", "Right."],
-            ["It gets stronger", "Practice is what keeps skills strong."],
+            ["It usually gets weaker over time", "Your brain keeps what it uses, just like a sport or an instrument."],
+            ["It gets stronger from the rest", "Practice is what keeps skills strong."],
           ),
         ),
         step(
@@ -225,8 +225,8 @@ export const MODULE_28: CourseModuleDef = {
           check(
             "You feel like you can't write a simple text without AI. What helps?",
             "Practice builds confidence.",
-            ["Practice writing on your own, even if it's not perfect", "Right."],
-            ["Use AI for every message forever", "That keeps the skill from growing."],
+            ["Practice writing on your own, even imperfectly", "Every message you write yourself makes the next one easier."],
+            ["Use AI for every message, so they're all perfect", "That keeps the skill from growing."],
           ),
         ),
       ],
@@ -235,10 +235,10 @@ export const MODULE_28: CourseModuleDef = {
         kind: "predict",
         prompt: "Predict what happens in each made-up situation.",
         rounds: [
-          round("map", "🗺️", "Jordan always uses GPS, even to walk to school.", check("One day the phone dies. What happens?", "Did Jordan learn the way?", ["Jordan might not know how to get there", "Right. Following directions isn't the same as learning the way."], ["Jordan knows the way perfectly", "Jordan never practiced finding it."])),
-          round("writing", "✍️", "Mia lets AI write every essay all year.", check("In a class essay with no AI, what happens?", "Practice.", ["Mia finds it much harder than classmates who practiced", "Right."], ["Mia writes better than ever", "Mia didn't get the practice."])),
-          round("decide", "🤔", "Leo asks a chatbot to make every choice, even what to eat for lunch.", check("What might happen to Leo's decision-making?", "Skills need practice.", ["Leo might feel less sure making his own choices", "Right."], ["Leo becomes a great decision-maker", "He's not practicing."])),
-          round("balance", "⚖️", "Ava uses AI for practice quizzes but writes and decides on her own.", check("What happens to Ava's skills?", "Balance.", ["They stay strong, and the quizzes help her learn", "Right. Balance is the key."], ["They disappear", "She's still practicing."])),
+          round("map", "🗺️", "Jordan always uses GPS, even to walk to school.", check("One day the phone dies. What happens?", "Did Jordan learn the way?", ["Jordan might not know how to get there", "Right. Following directions isn't the same as learning the way."], ["Jordan still knows the way perfectly", "Jordan never practiced finding it."])),
+          round("writing", "✍️", "Mia lets AI write every essay all year.", check("In a class essay with no AI, what happens?", "Practice.", ["Mia finds it harder than those who practiced", "They built the skill a little at a time, and Mia skipped that part."], ["Mia writes better than she ever has before", "Mia didn't get the practice."])),
+          round("decide", "🤔", "Leo asks a chatbot to make every choice, even what to eat for lunch.", check("What might happen to Leo's decision-making?", "Skills need practice.", ["Leo might feel less sure making choices", "Making small choices is how you get ready for the big ones."], ["Leo becomes a great decision-maker", "He's not practicing."])),
+          round("balance", "⚖️", "Ava uses AI for practice quizzes but writes and decides on her own.", check("What happens to Ava's skills?", "Balance.", ["They stay strong, since quizzes help her learn", "Right. Balance is the key."], ["They disappear, because she's still using an AI", "She's still practicing."])),
         ],
       },
       takeaways: [
@@ -265,8 +265,8 @@ export const MODULE_28: CourseModuleDef = {
           check(
             "What's the goal of healthy tech habits?",
             "Not zero.",
-            ["Balance, and using tech on purpose", "Right."],
-            ["Never using any tech", "Tech can be helpful; balance is the goal."],
+            ["Balance, and using tech on purpose", "You don't have to quit. You decide when and why you use it."],
+            ["Never using any kind of tech again", "Tech can be helpful; balance is the goal."],
           ),
         ),
         step(
@@ -279,8 +279,8 @@ export const MODULE_28: CourseModuleDef = {
           check(
             "What's one of the most helpful tech habits for sleep?",
             "Where does the phone sleep?",
-            ["Charging your phone outside your bedroom at night", "Right."],
-            ["Scrolling until you fall asleep", "That usually means less sleep."],
+            ["Charging your phone outside your bedroom", "If it isn't next to your bed, it can't keep you up or wake you."],
+            ["Scrolling in bed until you fall asleep", "That usually means less sleep."],
           ),
         ),
       ],

@@ -30,8 +30,8 @@ export const MODULE_30: CourseModuleDef = {
           check(
             "What should a project start with?",
             "Problem first.",
-            ["A real problem people have", "Right."],
-            ["The coolest AI tool", "Tools come after the problem."],
+            ["A real problem that people have", "If you start with the tool, you might build something nobody needs."],
+            ["The coolest AI tool you can find", "Tools come after the problem."],
           ),
         ),
         step(
@@ -91,8 +91,8 @@ export const MODULE_30: CourseModuleDef = {
           check(
             "Does a recycling sorter need people's names?",
             "What does it actually look at?",
-            ["No, it only needs photos of items", "Right."],
-            ["Yes, always collect names", "Only collect what's needed."],
+            ["No, it only needs photos of items", "If you never collect names, they can't leak."],
+            ["Yes, an AI always needs people's names", "Only collect what's needed."],
           ),
         ),
         step(
@@ -105,8 +105,8 @@ export const MODULE_30: CourseModuleDef = {
           check(
             "Your training photos are all clean, brand-new bottles. What might happen?",
             "Variety.",
-            ["The AI may fail on crushed or dirty bottles", "Right."],
-            ["It'll work on everything", "It learns only from what it sees."],
+            ["It may fail on crushed or dirty bottles", "It has only seen perfect bottles, and real trash is messy."],
+            ["It'll work well on every kind of bottle", "It learns only from what it sees."],
           ),
         ),
       ],
@@ -175,8 +175,8 @@ export const MODULE_30: CourseModuleDef = {
           check(
             "Why test on new examples the AI hasn't seen?",
             "Remember test sets.",
-            ["To see how it does in real use, not just on what it memorized", "Right."],
-            ["Testing isn't needed", "Always test before launch."],
+            ["To see how it does in real use", "It could have memorized its training photos. New ones show what it really learned."],
+            ["You don't have to: testing isn't needed", "Always test before launch."],
           ),
         ),
         step(
@@ -189,8 +189,8 @@ export const MODULE_30: CourseModuleDef = {
           check(
             "What should happen when users find a mistake?",
             "Feedback loop.",
-            ["They can report it easily, and the team fixes it", "Right."],
-            ["Nothing, the AI is done", "Good AI keeps improving."],
+            ["They can report it, and the team fixes it", "Users will find mistakes you never thought to test for."],
+            ["Nothing, because the AI is already finished", "Good AI keeps improving."],
           ),
         ),
       ],
@@ -259,7 +259,7 @@ export const MODULE_30: CourseModuleDef = {
           check(
             "A tester says your app is confusing. Best reaction?",
             "Listen.",
-            ["Ask what confused them, and fix it", "Right."],
+            ["Ask what confused them, and fix it", "If one tester is confused, other people will be too."],
             ["Tell them they're using it wrong", "Their confusion is useful information."],
           ),
         ),
@@ -273,8 +273,8 @@ export const MODULE_30: CourseModuleDef = {
           check(
             "Several testers using older phones say the app is very slow. What is that?",
             "A group pattern.",
-            ["A pattern that may make the app unfair for people with older phones", "Right."],
-            ["Not important", "Patterns in one group can be fairness issues."],
+            ["A sign the app is unfair to people with older phones", "When one group has the same problem, look at the design, not the group."],
+            ["Nothing important, since they can buy a newer phone", "Patterns in one group can be fairness issues."],
           ),
         ),
       ],
@@ -283,10 +283,10 @@ export const MODULE_30: CourseModuleDef = {
         kind: "scenario",
         prompt: "These made-up testers tried your recycling AI. Choose the best response to each.",
         scenes: [
-          scene("pizza", "🍕", "\"It told me a greasy pizza box goes in recycling. My town says greasy boxes go in trash.\"", "Best response?", ["Check the town's rules, fix the label, and add greasy boxes to the training photos", "Right."], ["Ignore it, the AI is usually right", "Real mistakes need fixing."]),
-          scene("dark", "🌙", "Several testers say it fails on photos taken at night in outdoor bins.", "Best response?", ["Add more dark, outdoor photos to the training data and retest", "Right. A data gap."], ["Tell people to only use it in daylight", "Better to fix the gap."]),
-          scene("language", "🌐", "\"My grandma only reads Spanish and couldn't use it.\"", "Best response?", ["Add Spanish, test it with Spanish speakers, and look for other languages people need", "Right. Making it work for more people."], ["Only English speakers matter", "Everyone in the community should be able to use it."]),
-          scene("praise", "🎉", "\"I love it! It's so fast!\"", "Best response?", ["Say thanks, and keep watching for problems too", "Right. Enjoy praise, keep improving."], ["Stop testing, it's perfect", "There's always more to learn."]),
+          scene("pizza", "🍕", "\"It told me a greasy pizza box goes in recycling. My town says greasy boxes go in trash.\"", "Best response?", ["Check the rules, fix the label, and add greasy boxes", "It fixes this mistake, and the new photos help stop the next one."], ["Ignore it, because the AI is usually right about boxes", "Real mistakes need fixing."]),
+          scene("dark", "🌙", "Several testers say it fails on photos taken at night in outdoor bins.", "Best response?", ["Add more dark, outdoor photos and retest", "Right. A data gap."], ["Tell people to only use it in the daylight", "Better to fix the gap."]),
+          scene("language", "🌐", "\"My grandma only reads Spanish and couldn't use it.\"", "Best response?", ["Add Spanish, and test it with Spanish speakers", "Right. Making it work for more people."], ["Leave it, since only English speakers matter here", "Everyone in the community should be able to use it."]),
+          scene("praise", "🎉", "\"I love it! It's so fast!\"", "Best response?", ["Say thanks, and keep watching for problems", "Right. Enjoy praise, keep improving."], ["Stop testing now, because it's perfect", "There's always more to learn."]),
         ],
       },
       takeaways: [
@@ -314,8 +314,8 @@ export const MODULE_30: CourseModuleDef = {
           check(
             "Should your pitch mention your AI's limits?",
             "Honesty builds trust.",
-            ["Yes, being honest about limits builds trust", "Right."],
-            ["No, only say good things", "Hiding limits hurts trust."],
+            ["Yes, being honest about limits builds trust", "People can plan around a limit they know about. A hidden one hurts them."],
+            ["No, a good pitch should only say good things", "Hiding limits hurts trust."],
           ),
         ),
         step(
@@ -329,8 +329,8 @@ export const MODULE_30: CourseModuleDef = {
           check(
             "What's the most important thing to keep doing with AI?",
             "Thinking.",
-            ["Asking good questions and checking what AI tells you", "Right."],
-            ["Believing everything AI says", "Always think for yourself."],
+            ["Asking good questions and checking its answers", "AI will keep changing, but those two habits will always work."],
+            ["Believing everything it says, since it keeps improving", "Always think for yourself."],
           ),
         ),
       ],

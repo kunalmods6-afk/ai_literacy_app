@@ -29,9 +29,9 @@ export const MODULE_2: CourseModuleDef = {
           check(
             "What is a pixel?",
             "Think about what you'd see if you zoomed way into a photo.",
-            ["One tiny square of color in a picture", "Right. A picture is a big grid of these tiny squares."],
+            ["One tiny square of color", "Right. A picture is a big grid of these tiny squares."],
             ["A small camera inside a phone", "A camera takes the picture, but a pixel is one tiny square in the picture itself."],
-            ["A type of AI", "Pixels aren't AI. They're the tiny squares every digital picture is made of."],
+            ["A type of AI that reads pictures", "Pixels aren't AI. They're the tiny squares every digital picture is made of."],
           ),
         ),
         step(
@@ -111,9 +111,9 @@ export const MODULE_2: CourseModuleDef = {
             check(
               "What happens to the picture?",
               "0 means empty, 1 means colored in.",
-              ["Colored and empty squares swap, like a photo negative", "Yes. Changing the numbers changes the picture, because the numbers ARE the picture."],
-              ["Nothing changes", "The numbers are the picture, so changing them always changes what you see."],
-              ["The picture gets bigger", "The grid stays 8 × 8. Only which squares are colored changes."],
+              ["Colored and empty squares swap", "Yes. Changing the numbers changes the picture, because the numbers ARE the picture."],
+              ["Nothing changes, because it's the same grid", "The numbers are the picture, so changing them always changes what you see."],
+              ["The picture gets twice as big", "The grid stays 8 × 8. Only which squares are colored changes."],
             ),
           ),
           round(
@@ -123,7 +123,7 @@ export const MODULE_2: CourseModuleDef = {
             check(
               "What does the picture show?",
               "Find where the 1s are in each row, then stack the rows.",
-              ["A straight line going up and down", "Yes. Two colored squares in the same place in every row make a vertical line."],
+              ["A line going up and down", "Yes. Two colored squares in the same place in every row make a vertical line."],
               ["A line going side to side", "A side-to-side line would be one row of all 1s."],
               ["A smiley face", "A face would need different rows: eyes, then a mouth."],
             ),
@@ -171,9 +171,9 @@ export const MODULE_2: CourseModuleDef = {
           check(
             "An AI says \"dog: 98%\". What does the 98% mean?",
             "Is it a promise, or how sure the AI is?",
-            ["How strongly the picture matches what it learned about dogs", "Yes. It can be 98% sure and still be wrong."],
-            ["It is definitely a dog", "Confidence isn't proof. AI can be very confident and very wrong."],
-            ["98% of the picture is dog", "The score is about the AI's guess, not how much of the picture is covered."],
+            ["How well it matches the dogs it learned from", "Yes. It can be 98% sure and still be wrong."],
+            ["It is definitely a dog, with no doubt", "Confidence isn't proof. AI can be very confident and very wrong."],
+            ["98% of the picture is taken up by dog", "The score is about the AI's guess, not how much of the picture is covered."],
           ),
           {
             visual: {
@@ -198,9 +198,9 @@ export const MODULE_2: CourseModuleDef = {
           check(
             "Why did the AI call a husky in the snow a wolf?",
             "What was in the background of most wolf photos?",
-            ["It learned that snow often meant wolf, from its training photos", "Exactly. It learned a shortcut from the background instead of looking at the animal."],
-            ["Huskies are a kind of wolf", "Huskies are dogs. The AI made a mistake because of a pattern in its training data."],
-            ["The photo was too small", "The problem wasn't size. The AI was looking at the snow, not the animal."],
+            ["It learned that snow often meant wolf", "Exactly. It learned a shortcut from the background instead of looking at the animal."],
+            ["Huskies are really a kind of wolf", "Huskies are dogs. The AI made a mistake because of a pattern in its training data."],
+            ["The photo was too small to see clearly", "The problem wasn't size. The AI was looking at the snow, not the animal."],
           ),
         ),
       ],
@@ -217,7 +217,7 @@ export const MODULE_2: CourseModuleDef = {
               "What happens?",
               "Is this the kind of photo it trained on?",
               ["It's right and very confident", "Yes. A clear, normal photo is exactly what it practiced on."],
-              ["It's confused", "Clear, normal photos are what it's best at."],
+              ["It's confused by such a clear photo", "Clear, normal photos are what it's best at."],
             ),
           ),
           round(
@@ -227,8 +227,8 @@ export const MODULE_2: CourseModuleDef = {
             check(
               "What happens?",
               "Did its training photos look like this?",
-              ["It's less sure, and might guess something else", "Right. Unusual angles don't match its training, so its guesses get shaky."],
-              ["Exactly as confident as before", "To the AI the numbers are very different now, even though you can tell it's still a banana."],
+              ["It's less sure, and might guess wrong", "Right. Unusual angles don't match its training, so its guesses get shaky."],
+              ["It stays exactly as confident as before", "To the AI the numbers are very different now, even though you can tell it's still a banana."],
             ),
           ),
           round(
@@ -238,8 +238,8 @@ export const MODULE_2: CourseModuleDef = {
             check(
               "What might the AI say?",
               "It looks at patterns of shapes and colors, not at what makes sense.",
-              ["It might say \"hot dog\" because the costume is the biggest pattern in the photo", "Yes. The AI goes by what it sees most, and it can't tell that's silly."],
-              ["It will always see the dog underneath", "It might, but the costume could easily fool it. It doesn't understand that dogs wear costumes."],
+              ["It might say \"hot dog\" because of the costume", "Yes. The AI goes by what it sees most, and it can't tell that's silly."],
+              ["It will always see the dog underneath the costume", "It might, but the costume could easily fool it. It doesn't understand that dogs wear costumes."],
             ),
           ),
           round(
@@ -249,8 +249,8 @@ export const MODULE_2: CourseModuleDef = {
             check(
               "What happens?",
               "What happens to the edges the AI looks for?",
-              ["Its confidence drops, because blur hides the edges it uses", "Right. Blurry, dark photos remove the details it learned from."],
-              ["It's sure it's a cat", "Blur and darkness hide the edges and shapes it relies on."],
+              ["Its confidence drops, because edges blur", "Right. Blurry, dark photos remove the details it learned from."],
+              ["It's still sure, because the cat hasn't changed", "Blur and darkness hide the edges and shapes it relies on."],
             ),
           ),
           round(
@@ -260,8 +260,8 @@ export const MODULE_2: CourseModuleDef = {
             check(
               "The AI only trained on photos. What happens?",
               "Drawings and photos have very different pixel patterns.",
-              ["It may struggle, because drawings look very different from photos", "Yes. An AI only knows the kinds of pictures it trained on."],
-              ["It does great, because a cat is a cat", "We know it's a cat, but the AI only learned from photos."],
+              ["It may struggle, because drawings look different", "Yes. An AI only knows the kinds of pictures it trained on."],
+              ["It does great, because a cat is a cat in any style", "We know it's a cat, but the AI only learned from photos."],
             ),
           ),
         ],
@@ -291,9 +291,9 @@ export const MODULE_2: CourseModuleDef = {
           check(
             "What does a speech-to-text AI learn from?",
             "It needs to hear speech AND know what words were said.",
-            ["Recordings of people talking, matched with the words they said", "Right. It learns which sound patterns go with which words."],
-            ["A dictionary", "A dictionary has words but no sounds. It needs recordings matched with text."],
-            ["Rules a programmer wrote for every word", "There are too many voices and accents for hand-written rules. It learns from examples."],
+            ["Recordings matched with the words people said", "Right. It learns which sound patterns go with which words."],
+            ["A dictionary with every word spelled out", "A dictionary has words but no sounds. It needs recordings matched with text."],
+            ["Rules a programmer wrote for every single word", "There are too many voices and accents for hand-written rules. It learns from examples."],
           ),
         ),
         step(
@@ -406,9 +406,9 @@ export const MODULE_2: CourseModuleDef = {
           check(
             "Why does a word counter get \"This movie was not good\" wrong?",
             "What does the word \"not\" do?",
-            ["It sees \"good\" but ignores that \"not\" flips the meaning", "Exactly. Counting single words loses meaning that comes from word order."],
-            ["It doesn't know the word \"movie\"", "\"Movie\" isn't a feeling word, so it doesn't matter here."],
-            ["The sentence is too short", "Short is fine. The trouble is \"not\" flipping \"good\"."],
+            ["It ignores that \"not\" flips the meaning", "Exactly. Counting single words loses meaning that comes from word order."],
+            ["It has never seen the word \"movie\" before", "\"Movie\" isn't a feeling word, so it doesn't matter here."],
+            ["The sentence is too short to count", "Short is fine. The trouble is \"not\" flipping \"good\"."],
           ),
         ),
       ],
@@ -435,8 +435,8 @@ export const MODULE_2: CourseModuleDef = {
             check(
               "What does the counter guess, and is it right?",
               "\"Great\" and \"perfect\" are happy words, but how does the writer feel?",
-              ["Happy, but it's wrong because this is sarcasm", "Yes. The words are happy, but the meaning is annoyed."],
-              ["Sad, and it's right", "The counter only sees \"great\" and \"perfect\", which are happy words."],
+              ["Happy, but it's wrong: this is sarcasm", "Yes. The words are happy, but the meaning is annoyed."],
+              ["Sad, and it's right about the feeling", "The counter only sees \"great\" and \"perfect\", which are happy words."],
             ),
           ),
           round(
@@ -446,8 +446,8 @@ export const MODULE_2: CourseModuleDef = {
             check(
               "What does the counter guess, and is it right?",
               "It sees \"hate\". Does it understand \"don't\"?",
-              ["Sad, but it's wrong because \"don't\" flips it", "Right. The writer is fairly okay with it, but the counter only sees \"hate\"."],
-              ["Happy, and it's right", "The counter sees \"hate\" (−1) and has no happy words to balance it."],
+              ["Sad, but wrong: \"don't\" flips it", "Right. The writer is fairly okay with it, but the counter only sees \"hate\"."],
+              ["Happy, and it's right about the feeling", "The counter sees \"hate\" (−1) and has no happy words to balance it."],
             ),
           ),
           round(
@@ -457,8 +457,8 @@ export const MODULE_2: CourseModuleDef = {
             check(
               "\"Sick\" is on the counter's sad list. What does it guess?",
               "What does \"sick\" mean in this slang?",
-              ["Sad, but wrong, since \"sick\" is slang for awesome here", "Yes. Slang changes meaning, and new slang is hard for any AI."],
-              ["Happy, and it's right", "The counter has \"sick\" on its sad list, so it scores −1."],
+              ["Sad, but wrong: \"sick\" means awesome here", "Yes. Slang changes meaning, and new slang is hard for any AI."],
+              ["Happy, and it's right about the feeling", "The counter has \"sick\" on its sad list, so it scores −1."],
             ),
           ),
         ],
@@ -488,9 +488,9 @@ export const MODULE_2: CourseModuleDef = {
           check(
             "Which mistake is most serious?",
             "Think about who could get hurt.",
-            ["A self-driving car's camera missing a person in a wheelchair", "Right. Someone could get hurt. Safety systems must be tested with everyone."],
-            ["A photo app calling a muffin a dog", "That's funny, not harmful."],
-            ["A music app guessing the wrong song name", "Annoying, but nobody gets hurt."],
+            ["A self-driving car missing a person in a wheelchair", "Right. Someone could get hurt. Safety systems must be tested with everyone."],
+            ["A photo app calling a blueberry muffin a small dog", "That's funny, not harmful."],
+            ["A music app guessing the wrong name for a song", "Annoying, but nobody gets hurt."],
           ),
         ),
         step(
@@ -504,9 +504,9 @@ export const MODULE_2: CourseModuleDef = {
           check(
             "A school wants face recognition to unlock its doors. What's the most responsible first step?",
             "What do you need to know before relying on it?",
-            ["Test it with many different students and keep another way in", "Yes. Test with everyone, and always have a backup so nobody gets locked out."],
-            ["Install it right away, it's AI so it works", "AI can work worse for some people. Test first."],
-            ["Only let the AI's builders test it", "The people who will use it, in all their variety, need to be part of testing."],
+            ["Test it with many students and keep another way in", "Yes. Test with everyone, and always have a backup so nobody gets locked out."],
+            ["Install it right away, because AI already works well", "AI can work worse for some people. Test first."],
+            ["Let only the AI's builders test it, since they know it best", "The people who will use it, in all their variety, need to be part of testing."],
           ),
         ),
       ],

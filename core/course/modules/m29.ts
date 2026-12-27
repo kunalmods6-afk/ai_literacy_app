@@ -44,8 +44,8 @@ export const MODULE_29: CourseModuleDef = {
           check(
             "A company selling an AI app says it's \"100% accurate\". What should you think?",
             "Who's saying it?",
-            ["Be skeptical: they want to sell it, and no AI is perfect", "Right."],
-            ["Trust it, companies always tell the truth", "Sellers have reasons to exaggerate."],
+            ["Be skeptical: they're selling it, and no AI is perfect", "Ask who says so and what they get out of it. Then look for proof."],
+            ["Trust it, because companies have to tell the whole truth", "Sellers have reasons to exaggerate."],
           ),
         ),
       ],
@@ -92,8 +92,8 @@ export const MODULE_29: CourseModuleDef = {
           check(
             "What's an \"AI winter\"?",
             "After the hype.",
-            ["A time when interest and money for AI dropped after big promises weren't met", "Right."],
-            ["A season when computers freeze", "It's about interest and funding, not weather."],
+            ["A time when interest and money for AI dropped", "Big promises weren't met, so people stopped paying for research for years."],
+            ["A cold season when a lot of computers freeze up", "It's about interest and funding, not weather."],
           ),
         ),
         step(
@@ -106,8 +106,8 @@ export const MODULE_29: CourseModuleDef = {
           check(
             "What helped start the deep-learning boom in 2012?",
             "Images.",
-            ["A neural network winning an image-recognition contest by a lot", "Right."],
-            ["The invention of the first computer", "Computers existed long before 2012."],
+            ["A neural network winning an image contest", "It beat the other programs by so much that researchers everywhere switched to the idea."],
+            ["The invention of the very first computer", "Computers existed long before 2012."],
           ),
         ),
       ],
@@ -157,7 +157,7 @@ export const MODULE_29: CourseModuleDef = {
             "Which is harder for a robot today?",
             "Moravec's paradox.",
             ["Folding a messy pile of laundry", "Right. Real-world physical tasks are tough."],
-            ["Multiplying huge numbers", "Computers find that easy."],
+            ["Multiplying two really huge numbers", "Computers find that easy."],
           ),
         ),
         step(
@@ -212,8 +212,8 @@ export const MODULE_29: CourseModuleDef = {
           check(
             "Do you need to be a coder to work with AI?",
             "Many roles.",
-            ["No, many careers use AI or help shape it", "Right."],
-            ["Yes, only coders", "Lots of non-coding careers use and shape AI."],
+            ["No, many careers use AI or help shape it", "Artists, doctors, teachers, and lawyers all help decide how AI is used."],
+            ["Yes, only coders get to work with any AI", "Lots of non-coding careers use and shape AI."],
           ),
         ),
         step(
@@ -226,8 +226,8 @@ export const MODULE_29: CourseModuleDef = {
           check(
             "Which skill from this course helps in many careers?",
             "You've practiced it.",
-            ["Checking whether information is true", "Right."],
-            ["Memorizing chatbot names", "Thinking skills matter more."],
+            ["Checking whether information is true", "People believe all kinds of things online. Someone who checks is valuable anywhere."],
+            ["Memorizing the names of chatbots", "Thinking skills matter more."],
           ),
         ),
       ],
@@ -269,8 +269,8 @@ export const MODULE_29: CourseModuleDef = {
           check(
             "What's a good way to think about big AI questions?",
             "Listen and look.",
-            ["Listen to different views and look at the evidence", "Right."],
-            ["Agree with whoever is loudest", "Loud isn't the same as right."],
+            ["Listen to different views and look at evidence", "You'll understand the question better, even if you don't change your mind."],
+            ["Agree with whoever sounds the loudest about it", "Loud isn't the same as right."],
           ),
         ),
         step(
@@ -283,8 +283,8 @@ export const MODULE_29: CourseModuleDef = {
           check(
             "Why does your understanding of AI matter?",
             "Who will decide?",
-            ["Your generation will help decide how AI is used", "Right."],
-            ["It doesn't, adults decide everything", "Young people's voices shape the future too."],
+            ["You'll help decide how AI gets used", "Today's students will vote on it, build it, and live with it."],
+            ["It doesn't, since adults decide it all", "Young people's voices shape the future too."],
           ),
         ),
       ],
@@ -293,10 +293,10 @@ export const MODULE_29: CourseModuleDef = {
         kind: "scenario",
         prompt: "These made-up students share different views. There's no single right opinion, but there are better and worse ways to think. Choose the most thoughtful response.",
         scenes: [
-          scene("excited", "🤩", "Priya says, \"AI will cure diseases! We should use it everywhere, as fast as possible.\"", "Most thoughtful response?", ["\"It could help a lot. How do we make sure it's tested and safe first?\"", "Right. Sees benefits and asks about safety."], ["\"You're totally wrong. AI is bad.\"", "Dismissing a view without reasons isn't thoughtful."]),
-          scene("worried", "😟", "Marcus says, \"AI is biased and spreads fake news. We should ban it.\"", "Most thoughtful response?", ["\"Those are real problems. Could rules and testing fix some of them, or is a ban needed?\"", "Right. Takes the worry seriously and weighs options."], ["\"Nothing bad ever happens with AI.\"", "Real harms exist; ignoring them isn't thoughtful."]),
-          scene("future", "🔭", "Sam says, \"Someday AI might be smarter than people. Shouldn't we plan for that now?\"", "Most thoughtful response?", ["\"Experts disagree on whether and when. What does the evidence say, and what can we do now?\"", "Right. Curious and evidence-based."], ["\"That's silly, never think about it.\"", "It's a real debate among experts."]),
-          scene("own", "🧑", "Someone asks what YOU think about AI's future.", "Most thoughtful approach?", ["Share your view with reasons, and stay open to changing it with new evidence", "Right. That's thinking like a scientist."], ["Refuse to have any opinion", "Your view matters; share it with reasons."]),
+          scene("excited", "🤩", "Priya says, \"AI will cure diseases! We should use it everywhere, as fast as possible.\"", "Most thoughtful response?", ["\"It could help. How do we test it first?\"", "Right. Sees benefits and asks about safety."], ["\"You're totally wrong. AI is always bad.\"", "Dismissing a view without reasons isn't thoughtful."]),
+          scene("worried", "😟", "Marcus says, \"AI is biased and spreads fake news. We should ban it.\"", "Most thoughtful response?", ["\"Those are real. Could rules and testing help?\"", "Right. Takes the worry seriously and weighs options."], ["\"Nope. Nothing bad ever really happens with AI.\"", "Real harms exist; ignoring them isn't thoughtful."]),
+          scene("future", "🔭", "Sam says, \"Someday AI might be smarter than people. Shouldn't we plan for that now?\"", "Most thoughtful response?", ["\"Experts disagree. What does the evidence say?\"", "Right. Curious and evidence-based."], ["\"That's silly. Nobody should ever think about it.\"", "It's a real debate among experts."]),
+          scene("own", "🧑", "Someone asks what YOU think about AI's future.", "Most thoughtful approach?", ["Share your view, and stay open to new evidence", "Right. That's thinking like a scientist."], ["Refuse to have any opinion about it, just to be safe", "Your view matters; share it with reasons."]),
         ],
       },
       takeaways: [

@@ -10,3 +10,8 @@ export function withoutPraise(feedback: string): string {
   if (trimmed === feedback || trimmed.length === 0) return feedback;
   return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
 }
+
+/** Ends an answer with a period, unless it already ends a sentence (even inside a closing quote). */
+export function asSentence(text: string): string {
+  return /[.!?…]["”)]?$/.test(text) ? text : `${text}.`;
+}

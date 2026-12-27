@@ -45,8 +45,8 @@ export const MODULE_16: CourseModuleDef = {
           check(
             "Why is \"the computer decided, so it's fair\" a mistake?",
             "Where did the computer learn?",
-            ["Computers can learn unfair patterns from past human decisions", "Right."],
-            ["Computers can't be unfair", "They can repeat unfairness in their data."],
+            ["Computers can learn unfair patterns from people", "If past decisions were unfair, the computer learns to repeat them."],
+            ["It isn't one: a computer has no way to be unfair", "They can repeat unfairness in their data."],
           ),
         ),
       ],
@@ -94,7 +94,7 @@ export const MODULE_16: CourseModuleDef = {
           check(
             "Why is \"just make the AI fair\" harder than it sounds?",
             "Is there one definition?",
-            ["There are different kinds of fairness that can conflict", "Right. People must decide which matters most."],
+            ["Different kinds of fairness can conflict", "Right. People must decide which matters most."],
             ["Fairness is easy to measure in one number", "There are several measures, and they can disagree."],
           ),
         ),
@@ -118,9 +118,9 @@ export const MODULE_16: CourseModuleDef = {
         kind: "scenario",
         prompt: "These situations are made up. There's rarely a perfect answer. Choose the most thoughtful one.",
         scenes: [
-          scene("club", "🧪", "A science club has 20 spots. An AI picks by test score only. Students from one school, which has no science lab, rarely get in.", "What's the most thoughtful response?", ["Look at why scores differ, and consider extra ways to show interest and skill", "Right. The test may measure lab access as much as talent."], ["Nothing. Same test, so it's fair", "Same rules can still give unequal chances."], ["Pick randomly", "Random ignores skill and interest completely."]),
-          scene("accuracy", "🎯", "An AI is 95% accurate overall, but only 70% accurate for one group.", "Is it fair?", ["Not yet. The AI should work well for every group", "Right. A good average can hide a big gap."], ["Yes, 95% is great", "The overall number hides unequal mistakes."]),
-          scene("explain", "📢", "A team chose \"equal accuracy for all groups\" as their fairness goal.", "What should they also do?", ["Explain their choice publicly and why", "Right. Fairness choices should be open, so people can question them."], ["Keep the choice secret", "Hidden fairness choices can't be checked."]),
+          scene("club", "🧪", "A science club has 20 spots. An AI picks by test score only. Students from one school, which has no science lab, rarely get in.", "What's the most thoughtful response?", ["Ask why scores differ, and add other ways to show skill", "Right. The test may measure lab access as much as talent."], ["Do nothing. Everyone took the same test, so it's fair", "Same rules can still give unequal chances."], ["Ignore the scores and pick the students randomly", "Random ignores skill and interest completely."]),
+          scene("accuracy", "🎯", "An AI is 95% accurate overall, but only 70% accurate for one group.", "Is it fair?", ["Not yet. It should work well for every group", "Right. A good average can hide a big gap."], ["Yes. 95% overall is a great score for any AI", "The overall number hides unequal mistakes."]),
+          scene("explain", "📢", "A team chose \"equal accuracy for all groups\" as their fairness goal.", "What should they also do?", ["Explain publicly what they chose and why", "Right. Fairness choices should be open, so people can question them."], ["Keep the choice secret so nobody complains", "Hidden fairness choices can't be checked."]),
         ],
       },
       takeaways: [
@@ -148,8 +148,8 @@ export const MODULE_16: CourseModuleDef = {
           check(
             "What often happened after these biases were publicly found?",
             "Did finding them help?",
-            ["Companies changed or stopped using the tools", "Right. Finding bias is the first step to fixing it."],
-            ["Nothing ever changed", "In many cases, tools were fixed or dropped."],
+            ["Companies fixed or stopped using the tools", "Right. Finding bias is the first step to fixing it."],
+            ["Nothing ever changed after people found out", "In many cases, tools were fixed or dropped."],
           ),
         ),
         step(
@@ -162,8 +162,8 @@ export const MODULE_16: CourseModuleDef = {
           check(
             "Why can using past health spending to predict who's sick be unfair?",
             "Does everyone get the same access to care?",
-            ["Groups with less access spent less, even when just as sick", "Right. The proxy hid their real needs."],
-            ["Spending is a perfect measure of sickness", "Spending also depends on access to care."],
+            ["Groups with less care spent less, even when sick", "Right. The proxy hid their real needs."],
+            ["It isn't: spending is a perfect measure of sickness", "Spending also depends on access to care."],
           ),
         ),
       ],
@@ -204,8 +204,8 @@ export const MODULE_16: CourseModuleDef = {
           check(
             "A voice assistant works worse for kids because there were few kids' voices in training. Best fix?",
             "What was missing?",
-            ["Add more kids' voices to the training data (with permission)", "Right. Fill in the missing data."],
-            ["Tell kids to talk like adults", "The tool should adapt to people, not the other way around."],
+            ["Add more kids' voices, with permission", "Right. Fill in the missing data."],
+            ["Tell kids to talk more like adults do", "The tool should adapt to people, not the other way around."],
           ),
         ),
         step(
@@ -218,8 +218,8 @@ export const MODULE_16: CourseModuleDef = {
           check(
             "A company wants AI to guess people's personality from photos of their faces. What's the best response?",
             "Does a face show personality?",
-            ["Don't build it. There's no good evidence it works, and it could cause harm", "Right."],
-            ["Build it, then fix the bias later", "Some ideas are flawed from the start."],
+            ["Don't build it. It could harm people", "There's no good evidence that a face shows personality, so people would be judged on a guess."],
+            ["Build it now, then fix the bias later", "Some ideas are flawed from the start."],
           ),
         ),
       ],
@@ -228,10 +228,10 @@ export const MODULE_16: CourseModuleDef = {
         kind: "scenario",
         prompt: "Each made-up AI has a bias problem. Choose the best fix.",
         scenes: [
-          scene("skin", "🩹", "A skin-condition app was trained mostly on photos of light skin and misses problems on darker skin.", "Best fix?", ["Add many more examples of darker skin, checked by dermatologists", "Right. Fix the missing data, with experts."], ["Add a note: \"works best on light skin\"", "That warns people but doesn't fix it."]),
-          scene("zip", "📮", "A loan AI uses zip code, which stands in for race.", "Best fix?", ["Remove zip code and test whether other features act as stand-ins", "Right. Remove the proxy and keep auditing."], ["Keep it; it improves accuracy", "Accuracy built on unfairness isn't acceptable."]),
-          scene("discipline", "🏫", "A school AI flags students for discipline, and flags some groups much more for the same behavior.", "Best fix?", ["Stop using it for discipline; humans handle it, with clear, fair rules", "Right. The stakes are too high for a biased tool."], ["Use it more so it learns faster", "More use spreads the harm."]),
-          scene("after", "📈", "A fixed AI passed a fairness test at launch.", "What now?", ["Keep testing it regularly, because things change", "Right. Fairness needs ongoing checks."], ["Never test again", "New data and new users can bring new problems."]),
+          scene("skin", "🩹", "A skin-condition app was trained mostly on photos of light skin and misses problems on darker skin.", "Best fix?", ["Add many more examples of darker skin", "Right. Fix the missing data, with experts."], ["Add a note: \"works best on light skin\"", "That warns people but doesn't fix it."]),
+          scene("zip", "📮", "A loan AI uses zip code, which stands in for race.", "Best fix?", ["Remove it, and test for other stand-ins", "Right. Remove the proxy and keep auditing."], ["Keep it, since it improves the accuracy", "Accuracy built on unfairness isn't acceptable."]),
+          scene("discipline", "🏫", "A school AI flags students for discipline, and flags some groups much more for the same behavior.", "Best fix?", ["Let humans handle it, with clear, fair rules", "Right. The stakes are too high for a biased tool."], ["Use it more often so that it learns faster", "More use spreads the harm."]),
+          scene("after", "📈", "A fixed AI passed a fairness test at launch.", "What now?", ["Keep testing it, because things change", "Right. Fairness needs ongoing checks."], ["Never test it again, because it passed", "New data and new users can bring new problems."]),
         ],
       },
       takeaways: [
@@ -258,8 +258,8 @@ export const MODULE_16: CourseModuleDef = {
           check(
             "A new app can ONLY be controlled by voice. Who is left out?",
             "Who can't use voice easily?",
-            ["People who can't speak or have speech differences", "Right. Always offer more than one way."],
-            ["Nobody", "Voice-only design leaves some people out."],
+            ["People who can't speak", "Right. Always offer more than one way."],
+            ["Nobody, since it's simple", "Voice-only design leaves some people out."],
           ),
         ),
         step(
@@ -272,8 +272,8 @@ export const MODULE_16: CourseModuleDef = {
           check(
             "An educational AI app needs the newest phone and very fast internet. What's the problem?",
             "Who can't use it?",
-            ["Students with older phones or slow internet are left out", "Right. Design for the devices people really have."],
-            ["No problem, everyone has the newest phone", "Many people don't."],
+            ["Students with older phones are left out", "Right. Design for the devices people really have."],
+            ["There isn't one: everyone has a new phone", "Many people don't."],
           ),
         ),
       ],

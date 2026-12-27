@@ -31,8 +31,8 @@ export const MODULE_27: CourseModuleDef = {
           check(
             "Why is \"look for spelling mistakes\" no longer enough to spot scams?",
             "What changed?",
-            ["AI can write scam messages with perfect spelling", "Right."],
-            ["Scammers stopped sending messages", "They send more than ever."],
+            ["AI can write scams with perfect spelling", "Messy spelling used to give scams away. Now look at what they ask for."],
+            ["Scammers have stopped sending messages", "They send more than ever."],
           ),
         ),
         step(
@@ -45,7 +45,7 @@ export const MODULE_27: CourseModuleDef = {
           check(
             "A message from \"Game Support\" asks for the code just texted to you. What is it?",
             "Real companies never ask for that.",
-            ["A scam: never share codes", "Right."],
+            ["A scam: never share codes", "That code is the key to your account, and real support never needs it."],
             ["Real support, they need it to help", "Real support never asks for your codes."],
           ),
         ),
@@ -103,8 +103,8 @@ export const MODULE_27: CourseModuleDef = {
           check(
             "A message says it will \"disappear\" after viewing. Is it safe from being saved?",
             "Screenshots.",
-            ["No, people can still screenshot or record it", "Right."],
-            ["Yes, it's gone forever", "Screenshots can save anything."],
+            ["No, people can still screenshot or record it", "Once something is on someone else's screen, you can't control it."],
+            ["Yes, it's gone forever once the timer runs out", "Screenshots can save anything."],
           ),
         ),
         step(
@@ -119,7 +119,7 @@ export const MODULE_27: CourseModuleDef = {
             "Someone shares an edited photo of a classmate to make fun of them. What should you do?",
             "Help, don't spread.",
             ["Don't share it, report it, and tell a trusted adult", "Right. Not spreading it helps your classmate."],
-            ["Share it, it's just a joke", "It hurts a real person. Don't spread it."],
+            ["Share it with a few friends, since it's just a joke", "It hurts a real person. Don't spread it."],
           ),
         ),
       ],
@@ -128,10 +128,10 @@ export const MODULE_27: CourseModuleDef = {
         kind: "scenario",
         prompt: "These situations are made up. Choose the safest, kindest response.",
         scenes: [
-          scene("public", "🌍", "You want to post a photo in your school shirt on a public account.", "What's a safer choice?", ["Post on a private account for friends, or choose a photo without your school's name", "Right. Public posts plus school info tell strangers where to find you."], ["Post it publicly, nobody looks", "Public posts can be seen and saved by anyone."]),
-          scene("edited", "😟", "Someone made an edited picture of you and is threatening to share it unless you send money.", "What do you do?", ["Don't pay or reply; save the messages, and tell a trusted adult right away", "Right. It's not your fault, and adults can help report it."], ["Pay them so it goes away", "Paying usually leads to more demands. Get help."], ["Keep it secret", "You don't have to handle this alone. Tell a trusted adult."]),
-          scene("groupchat", "💬", "An edited, embarrassing picture of a classmate shows up in a group chat.", "What do you do?", ["Don't share or react, and tell a trusted adult", "Right. Standing up helps your classmate."], ["Forward it to more friends", "That spreads the harm."]),
-          scene("friendphoto", "👫", "You took a funny photo of your friend.", "What's the respectful thing to do?", ["Ask your friend before posting it", "Right. Ask before sharing others' pictures."], ["Post it, it's your photo", "It's your friend's face. Ask first."]),
+          scene("public", "🌍", "You want to post a photo in your school shirt on a public account.", "What's a safer choice?", ["Post it privately, or pick one without your school's name", "Right. Public posts plus school info tell strangers where to find you."], ["Post it publicly, since nobody looks that closely anyway", "Public posts can be seen and saved by anyone."]),
+          scene("edited", "😟", "Someone made an edited picture of you and is threatening to share it unless you send money.", "What do you do?", ["Don't pay or reply. Tell a trusted adult right away", "Right. It's not your fault, and adults can help report it."], ["Pay them what they're asking for so that it all goes away", "Paying usually leads to more demands. Get help."], ["Keep it secret, because telling someone could make it worse", "You don't have to handle this alone. Tell a trusted adult."]),
+          scene("groupchat", "💬", "An edited, embarrassing picture of a classmate shows up in a group chat.", "What do you do?", ["Don't share it, and tell a trusted adult", "Right. Standing up helps your classmate."], ["Forward it to a few more friends to see it", "That spreads the harm."]),
+          scene("friendphoto", "👫", "You took a funny photo of your friend.", "What's the respectful thing to do?", ["Ask your friend before posting it", "Right. Ask before sharing others' pictures."], ["Post it, because you took the photo", "It's your friend's face. Ask first."]),
         ],
       },
       takeaways: [
@@ -159,8 +159,8 @@ export const MODULE_27: CourseModuleDef = {
           check(
             "What's the best clue that a login page is fake?",
             "Look at the address bar.",
-            ["The web address isn't the real company's address", "Right."],
-            ["The logo looks a bit blurry", "Fakes can look perfect. Check the address."],
+            ["The web address isn't the real company's", "Scammers can copy a logo perfectly, but not the real address."],
+            ["The logo at the top looks a little blurry", "Fakes can look perfect. Check the address."],
           ),
         ),
         step(
@@ -173,8 +173,8 @@ export const MODULE_27: CourseModuleDef = {
           check(
             "A message has a link to \"log in and claim your reward\". Safest move?",
             "Don't click.",
-            ["Don't click; open the real app yourself to check", "Right."],
-            ["Click and log in quickly", "That's exactly what phishers want."],
+            ["Don't click; open the real app to check", "If the reward is real, you'll see it when you open the app yourself."],
+            ["Click it and log in quickly, before it ends", "That's exactly what phishers want."],
           ),
         ),
       ],
@@ -230,8 +230,8 @@ export const MODULE_27: CourseModuleDef = {
           check(
             "What's the first step when something online feels wrong?",
             "Before anything else…",
-            ["Stop: don't click, pay, or reply", "Right."],
-            ["Reply angrily", "Replying can make it worse."],
+            ["Stop: don't click, pay, or reply", "Stopping keeps things from getting worse while you get help."],
+            ["Reply right away, and be angry", "Replying can make it worse."],
           ),
         ),
         step(
@@ -244,8 +244,8 @@ export const MODULE_27: CourseModuleDef = {
           check(
             "Why do scammers and bullies want you to keep things secret?",
             "Who could help you?",
-            ["So no adult can help stop them", "Right."],
-            ["Because secrets are fun", "Secrecy protects them, not you."],
+            ["So no adult can help stop them", "Telling someone is what ends it, which is why they don't want you to."],
+            ["Because they think secrets are fun", "Secrecy protects them, not you."],
           ),
         ),
       ],
@@ -254,10 +254,10 @@ export const MODULE_27: CourseModuleDef = {
         kind: "scenario",
         prompt: "Pick the best next step in each made-up situation.",
         scenes: [
-          scene("clicked", "😬", "You clicked a link and typed your game password, then realized it was fake.", "Best next step?", ["Tell a parent right away and change your password together", "Right. Acting fast protects your account."], ["Hide it and hope nothing happens", "Changing the password quickly can stop someone from getting in."]),
-          scene("mean", "😠", "Someone keeps sending you mean messages.", "Best next step?", ["Don't reply, save screenshots, block, and tell a trusted adult", "Right."], ["Send mean messages back", "That usually makes it worse."]),
-          scene("stranger", "👤", "Someone you met in a game asks you to move to a private chat app and keep it secret.", "Best next step?", ["Say no and tell a trusted adult", "Right. Requests for secrecy are a warning sign."], ["Go along with it", "Secrecy with strangers is a big red flag."]),
-          scene("friend", "🧒", "A friend tells you they're being threatened online but begs you not to tell anyone.", "Best next step?", ["Encourage them to tell an adult, and tell one yourself if they're in danger", "Right. Getting help is being a good friend."], ["Keep the secret no matter what", "Their safety matters more than the secret."]),
+          scene("clicked", "😬", "You clicked a link and typed your game password, then realized it was fake.", "Best next step?", ["Tell a parent now and change the password together", "Right. Acting fast protects your account."], ["Hide what happened and hope that nothing comes of it", "Changing the password quickly can stop someone from getting in."]),
+          scene("mean", "😠", "Someone keeps sending you mean messages.", "Best next step?", ["Don't reply, save proof, block, and tell a trusted adult", "Replying gives them attention. Proof and an adult can make it stop."], ["Send mean messages back, so that they know how it feels", "That usually makes it worse."]),
+          scene("stranger", "👤", "Someone you met in a game asks you to move to a private chat app and keep it secret.", "Best next step?", ["Say no and tell a trusted adult", "Right. Requests for secrecy are a warning sign."], ["Go along with it so they'll stop asking", "Secrecy with strangers is a big red flag."]),
+          scene("friend", "🧒", "A friend tells you they're being threatened online but begs you not to tell anyone.", "Best next step?", ["Help them tell an adult, and tell one yourself if they're in danger", "Right. Getting help is being a good friend."], ["Keep the secret no matter what, because you promised them", "Their safety matters more than the secret."]),
         ],
       },
       takeaways: [
@@ -284,8 +284,8 @@ export const MODULE_27: CourseModuleDef = {
           check(
             "Why make a safety plan before anything goes wrong?",
             "Calm decisions.",
-            ["So you already know what to do and can stay calm", "Right."],
-            ["Plans aren't useful", "Planning ahead helps a lot."],
+            ["So you know what to do and can stay calm", "It's hard to think when you're upset, so decide the steps ahead of time."],
+            ["You shouldn't: plans aren't useful in real life", "Planning ahead helps a lot."],
           ),
         ),
         step(
@@ -298,8 +298,8 @@ export const MODULE_27: CourseModuleDef = {
           check(
             "Why pick more than one trusted adult?",
             "Backup.",
-            ["If one isn't available, you have another", "Right."],
-            ["One is always enough", "Having a backup is smart."],
+            ["If one isn't available, you have another", "You might need help when one person is busy or far away."],
+            ["You shouldn't: one adult is always enough", "Having a backup is smart."],
           ),
         ),
       ],

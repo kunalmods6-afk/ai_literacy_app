@@ -29,7 +29,7 @@ export const MODULE_15: CourseModuleDef = {
           check(
             "A robot vacuum's bump sensor touches a chair leg. Which part of the loop is that?",
             "Noticing the world.",
-            ["Sense", "Right."],
+            ["Sense", "Sensing is noticing the world. Next, the robot decides what to do about it."],
             ["Act", "Acting is moving. Noticing is sensing."],
             ["Think", "Thinking comes after sensing."],
           ),
@@ -44,8 +44,8 @@ export const MODULE_15: CourseModuleDef = {
           check(
             "Why is folding laundry hard for a robot?",
             "Every shirt is different.",
-            ["Clothes are floppy and every pile is different", "Right. Messy, changing objects are tough for robots."],
-            ["Robots don't like laundry", "Robots don't have likes. The task is physically tricky."],
+            ["Clothes are floppy, and every pile is different", "Right. Messy, changing objects are tough for robots."],
+            ["Robots don't like doing laundry any more than you", "Robots don't have likes. The task is physically tricky."],
           ),
         ),
       ],
@@ -102,8 +102,8 @@ export const MODULE_15: CourseModuleDef = {
           check(
             "Why use more than one kind of sensor?",
             "Each has weak spots.",
-            ["Each sensor's weaknesses get covered by the others", "Right."],
-            ["To make the car look cool", "It's about safety, not looks."],
+            ["Each one covers the others' weaknesses", "Cameras struggle in fog and radar can't read signs. Together they cover more."],
+            ["More sensors make the car look cooler", "It's about safety, not looks."],
           ),
         ),
       ],
@@ -112,10 +112,10 @@ export const MODULE_15: CourseModuleDef = {
         kind: "predict",
         prompt: "For each situation, predict which sensor helps most.",
         rounds: [
-          round("sign", "🛑", "Reading the words on a road sign.", check("Which sensor?", "Reading needs to see letters.", ["Camera", "Right."], ["Radar", "Radar can't read words."])),
+          round("sign", "🛑", "Reading the words on a road sign.", check("Which sensor?", "Reading needs to see letters.", ["Camera", "Only a camera can see color, and a stop light is all about color."], ["Radar", "Radar can't read words."])),
           round("fog", "🌫️", "Thick fog. Is there a car ahead, and how fast is it going?", check("Which sensor?", "Which one works in fog?", ["Radar", "Right. Radio waves pass through fog well."], ["Camera", "Cameras struggle to see through fog."])),
-          round("shape", "🚶", "Building a detailed 3D shape of a person on the sidewalk.", check("Which sensor?", "Laser 3D map.", ["Lidar", "Right."], ["Radar", "Radar gives less detail about shapes."])),
-          round("night", "🌙", "A dark road at night with no streetlights, and an object ahead.", check("Which sensors help most?", "Which don't need light?", ["Radar and lidar, since they send their own signals", "Right. They don't need daylight."], ["Only the camera", "Cameras need light."])),
+          round("shape", "🚶", "Building a detailed 3D shape of a person on the sidewalk.", check("Which sensor?", "Laser 3D map.", ["Lidar", "Lidar measures distance with laser light, so it can build a detailed 3D shape."], ["Radar", "Radar gives less detail about shapes."])),
+          round("night", "🌙", "A dark road at night with no streetlights, and an object ahead.", check("Which sensors help most?", "Which don't need light?", ["Radar and lidar, which send their own signals", "Right. They don't need daylight."], ["Only the camera, because it sees like people do", "Cameras need light."])),
         ],
       },
       takeaways: [
@@ -143,8 +143,8 @@ export const MODULE_15: CourseModuleDef = {
           check(
             "Why are rare situations dangerous for self-driving AI?",
             "How does AI learn?",
-            ["It has seen few or no examples of them", "Right."],
-            ["Rare things are always harmless", "Rare things can be very dangerous on the road."],
+            ["It has seen few or no examples of them", "AI learns from examples, so it's weakest where it has the fewest."],
+            ["They aren't: rare things are always harmless", "Rare things can be very dangerous on the road."],
           ),
         ),
         step(
@@ -157,8 +157,8 @@ export const MODULE_15: CourseModuleDef = {
           check(
             "Why test self-driving cars in simulators?",
             "Safe and fast.",
-            ["To practice dangerous, rare situations safely", "Right."],
-            ["Simulators are the same as real roads", "They're helpful but not identical to real roads."],
+            ["To practice dangerous situations safely", "Nobody gets hurt when a simulated car crashes, so it can practice the scary cases."],
+            ["Because simulators are the same as real roads", "They're helpful but not identical to real roads."],
           ),
         ),
       ],
@@ -167,11 +167,11 @@ export const MODULE_15: CourseModuleDef = {
         kind: "predict",
         prompt: "A self-driving car trained mostly on normal city streets in sunny weather. Predict how it handles each situation.",
         rounds: [
-          round("normal", "🚦", "A normal intersection on a sunny day.", check("How does it do?", "Is this like its training?", ["Well, since this is what it trained on", "Right."], ["It's very confused", "This is a common situation for it."])),
-          round("snow", "❄️", "Snow covers all the lane lines.", check("How does it do?", "Can it see lanes?", ["It may struggle without lane lines to follow", "Right. Snow is a classic challenge."], ["Perfectly, snow doesn't matter", "Snow hides important clues."])),
-          round("costume", "🦖", "A person in a dinosaur costume crosses the street on Halloween.", check("What's the risk?", "Does it look like a typical person?", ["It may not recognize them as a person right away", "Right. Unusual shapes are edge cases."], ["No risk, it knows all costumes", "It can't have seen every costume."])),
-          round("officer", "👮", "A police officer waves cars through a red light.", check("What's tricky?", "Rules vs. a person's signals.", ["It must understand a person's hand signals that override the light", "Right. Reading human gestures is hard."], ["Nothing, it just follows the light", "Following the light here would be wrong."])),
-          round("shirt", "👕", "Someone walks by wearing a T-shirt with a big stop sign on it.", check("What might happen?", "A stop sign in a strange place.", ["The car might wrongly think it should stop", "Right. Researchers have shown signs in odd places can confuse vision AI."], ["Nothing, it ignores all signs", "It's trained to notice stop signs."])),
+          round("normal", "🚦", "A normal intersection on a sunny day.", check("How does it do?", "Is this like its training?", ["Well, since it trained on this", "Clear roads like this fill its training data, so it has seen this many times."], ["It's very confused by the road", "This is a common situation for it."])),
+          round("snow", "❄️", "Snow covers all the lane lines.", check("How does it do?", "Can it see lanes?", ["It may struggle without lane lines", "Right. Snow is a classic challenge."], ["Perfectly, since snow doesn't matter", "Snow hides important clues."])),
+          round("costume", "🦖", "A person in a dinosaur costume crosses the street on Halloween.", check("What's the risk?", "Does it look like a typical person?", ["It may not see them as a person right away", "Right. Unusual shapes are edge cases."], ["There's no risk, since it knows every costume", "It can't have seen every costume."])),
+          round("officer", "👮", "A police officer waves cars through a red light.", check("What's tricky?", "Rules vs. a person's signals.", ["Hand signals that override the light", "Right. Reading human gestures is hard."], ["Nothing, it can just follow the light", "Following the light here would be wrong."])),
+          round("shirt", "👕", "Someone walks by wearing a T-shirt with a big stop sign on it.", check("What might happen?", "A stop sign in a strange place.", ["The car might think it should stop", "Right. Researchers have shown signs in odd places can confuse vision AI."], ["Nothing, since cars ignore all signs", "It's trained to notice stop signs."])),
         ],
       },
       takeaways: [
@@ -214,7 +214,7 @@ export const MODULE_15: CourseModuleDef = {
             "Which robot needs the most human involvement?",
             "Which mistake would be worst?",
             ["A robot that helps with surgery", "Right. Mistakes could seriously hurt a patient."],
-            ["A robot vacuum", "Its mistakes are minor, like missing a crumb."],
+            ["A robot that vacuums the floor", "Its mistakes are minor, like missing a crumb."],
           ),
         ),
       ],
@@ -261,8 +261,8 @@ export const MODULE_15: CourseModuleDef = {
           check(
             "A delivery robot knocks over a mailbox. Who could share responsibility?",
             "Who built and used it?",
-            ["The company that built it and the business that sent it out", "Right. People and companies are responsible."],
-            ["Only the robot", "Robots can't take responsibility. People do."],
+            ["The company that built it and the one using it", "Right. People and companies are responsible."],
+            ["Only the robot, because it hit the mailbox", "Robots can't take responsibility. People do."],
           ),
         ),
         step(
@@ -275,8 +275,8 @@ export const MODULE_15: CourseModuleDef = {
           check(
             "Why record what a self-driving car saw before a crash?",
             "What can investigators do with it?",
-            ["To find the cause and fix it for all cars", "Right."],
-            ["To post it online for fun", "It's for safety investigations."],
+            ["To find the cause and fix it for all cars", "One car's mistake can become a lesson for every car that uses the same system."],
+            ["To post the video online for people to watch", "It's for safety investigations."],
           ),
         ),
       ],
@@ -285,10 +285,10 @@ export const MODULE_15: CourseModuleDef = {
         kind: "scenario",
         prompt: "These cases are made up. Choose the fairest answer.",
         scenes: [
-          scene("sensor", "📡", "A company knew its car's sensor failed in heavy rain, but sold the cars anyway without warning anyone. A car crashes in heavy rain.", "Who is most responsible?", ["The company that knew about the problem", "Right. They knew and didn't fix it or warn people."], ["The rain", "Rain isn't responsible. The company knew the risk."], ["The car", "The car can't be responsible."]),
-          scene("ignore", "📱", "A driver in a car with lane-keeping assist watches videos on a phone, even though the car tells drivers to keep their eyes on the road. The car drifts and hits a pole.", "Who shares a big part of the responsibility?", ["The driver, who ignored the instructions", "Right. The driver was supposed to watch the road."], ["Only the car company", "The company did warn drivers. The driver ignored it."]),
-          scene("robot", "🏭", "A factory robot arm injures a worker because the safety fence was removed to speed things up.", "Who is responsible?", ["The managers who removed the safety fence", "Right. Removing safety protections was a human choice."], ["The robot arm", "The robot did what it was built to do. People removed the protection."]),
-          scene("fix", "🔧", "After a robotaxi gets stuck in a construction zone, what's the best response?", "Choose one.", ["Investigate, then update all robotaxis so it doesn't happen again", "Right. Learn from it and fix it for everyone."], ["Blame the construction workers", "The goal is to fix the problem, not blame bystanders."]),
+          scene("sensor", "📡", "A company knew its car's sensor failed in heavy rain, but sold the cars anyway without warning anyone. A car crashes in heavy rain.", "Who is most responsible?", ["The company that knew about the problem", "Right. They knew and didn't fix it or warn people."], ["The rain, because it made the road slippery", "Rain isn't responsible. The company knew the risk."], ["The car, because it was the one driving", "The car can't be responsible."]),
+          scene("ignore", "📱", "A driver in a car with lane-keeping assist watches videos on a phone, even though the car tells drivers to keep their eyes on the road. The car drifts and hits a pole.", "Who shares a big part of the responsibility?", ["The driver, who ignored the instructions", "Right. The driver was supposed to watch the road."], ["Only the company that made the car", "The company did warn drivers. The driver ignored it."]),
+          scene("robot", "🏭", "A factory robot arm injures a worker because the safety fence was removed to speed things up.", "Who is responsible?", ["The managers who removed the safety fence", "Right. Removing safety protections was a human choice."], ["The robot arm, because it did the moving", "The robot did what it was built to do. People removed the protection."]),
+          scene("fix", "🔧", "After a robotaxi gets stuck in a construction zone, what's the best response?", "Choose one.", ["Investigate, then update all of the robotaxis", "Right. Learn from it and fix it for everyone."], ["Blame the construction workers for being there", "The goal is to fix the problem, not blame bystanders."]),
         ],
       },
       takeaways: [

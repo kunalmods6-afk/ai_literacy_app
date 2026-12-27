@@ -65,7 +65,7 @@ export const CODING_VS_AI_LESSON: readonly LessonStep[] = [
       options: [
         {
           id: "neat",
-          text: "Problems with clear, exact steps, like converting inches to centimeters",
+          text: "Problems with exact steps, like changing inches to cm",
           correct: true,
           feedback: "Right. When the steps never change, normal code is simple, fast, and always right.",
         },
@@ -106,7 +106,7 @@ export const CODING_VS_AI_LESSON: readonly LessonStep[] = [
       options: [
         {
           id: "really-learned",
-          text: "To check that it learned the pattern, not just memorized the examples",
+          text: "To check that it learned, not just memorized",
           correct: true,
           feedback:
             "Exactly. Memorizing answers isn't learning, for AI or for you. New examples show whether it can handle the real world.",
@@ -132,7 +132,7 @@ export const CODING_VS_AI_LESSON: readonly LessonStep[] = [
       options: [
         {
           id: "memorized",
-          text: "It memorized the training photos instead of learning the pattern",
+          text: "It memorized instead of learning the pattern",
           correct: true,
           feedback:
             "Yes. Acing the examples it already saw doesn't mean it learned. The new photos showed it can't handle the real world yet.",
@@ -145,7 +145,7 @@ export const CODING_VS_AI_LESSON: readonly LessonStep[] = [
         },
         {
           id: "great",
-          text: "It's a great model, since it got 100%",
+          text: "It's a great model, since it got 100% in training",
           correct: false,
           feedback: "100% on photos it already saw doesn't count. What matters is how it does on photos it has never seen.",
         },
@@ -172,7 +172,7 @@ export const CODING_VS_AI_LESSON: readonly LessonStep[] = [
         },
         {
           id: "rule",
-          text: "Add a rule: \"small animals are cats\"",
+          text: "Add a rule that says \"small animals are cats\"",
           correct: false,
           feedback: "That rule would make the small-dog problem even worse. Better examples are the fix.",
         },

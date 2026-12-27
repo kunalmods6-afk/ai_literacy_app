@@ -29,8 +29,8 @@ export const MODULE_21: CourseModuleDef = {
           check(
             "What decides whether an AI use helps you learn?",
             "Who's doing the thinking?",
-            ["Whether you're still doing the thinking", "Right."],
-            ["Whether the answer is correct", "Even a correct answer doesn't help if you didn't think."],
+            ["Whether you're still doing the thinking", "Your brain learns by working things out, not by watching a tool do it."],
+            ["Whether the final answer comes out correct", "Even a correct answer doesn't help if you didn't think."],
           ),
         ),
         step(
@@ -43,8 +43,8 @@ export const MODULE_21: CourseModuleDef = {
           check(
             "You've been stuck on a problem for 2 minutes. What's a good move?",
             "Try a bit more first.",
-            ["Keep trying a bit, then ask for a hint if still stuck", "Right."],
-            ["Immediately ask AI for the full answer", "That skips the learning."],
+            ["Keep trying a bit, then ask for a hint", "Being stuck for a little while is part of learning. A hint keeps you moving."],
+            ["Ask AI for the full answer right away", "That skips the learning."],
           ),
         ),
       ],
@@ -89,8 +89,8 @@ export const MODULE_21: CourseModuleDef = {
           check(
             "Which request keeps you doing the thinking?",
             "Hint vs answer.",
-            ["\"Give me a hint for the first step, not the answer.\"", "Right."],
-            ["\"Solve this for me.\"", "That gives the answer away."],
+            ["\"Give me a hint for the first step.\"", "A hint gets you started, and you still solve the problem yourself."],
+            ["\"Solve this one for me, step by step.\"", "That gives the answer away."],
           ),
         ),
         step(
@@ -103,8 +103,8 @@ export const MODULE_21: CourseModuleDef = {
           check(
             "What's the best order?",
             "You first.",
-            ["Solve it yourself, then ask AI to check your steps", "Right."],
-            ["Ask AI first, then copy", "That skips the practice."],
+            ["Solve it yourself, then have AI check your steps", "You get the practice first, then find out exactly where you slipped."],
+            ["Ask AI for the answer first, then copy its steps", "That skips the practice."],
           ),
         ),
       ],
@@ -113,10 +113,10 @@ export const MODULE_21: CourseModuleDef = {
         kind: "scenario",
         prompt: "Pick the best request to send to an AI tutor in each made-up situation.",
         scenes: [
-          scene("algebra", "➗", "You're stuck on solving 3x + 5 = 20.", "Best request?", ["\"What should I do first to get x by itself? Just a hint.\"", "Right. A hint keeps you solving."], ["\"What's x?\"", "That just gives the answer."]),
-          scene("essay", "✍️", "You wrote an essay intro but it feels boring.", "Best request?", ["\"What makes an intro hook the reader? Give me tips, not a rewrite.\"", "Right. Tips help you write a better one yourself."], ["\"Rewrite my intro.\"", "Then it's not your writing."]),
-          scene("test", "📅", "You have a science test on Friday.", "Best request?", ["\"Quiz me on the water cycle, one question at a time.\"", "Right. Practice testing is one of the best ways to study."], ["\"Tell me everything about the water cycle.\"", "Reading a wall of text is less effective than practicing."]),
-          scene("solved", "✔️", "You solved a word problem and want to know if you're right.", "Best request?", ["\"Here are my steps. Is there a mistake, and where?\"", "Right. You'll learn from your own mistakes."], ["\"Just tell me the answer so I can compare.\"", "Checking your steps teaches more than comparing answers."]),
+          scene("algebra", "➗", "You're stuck on solving 3x + 5 = 20.", "Best request?", ["\"What should I do first? Just a hint.\"", "Right. A hint keeps you solving."], ["\"What's x? I just need the number.\"", "That just gives the answer."]),
+          scene("essay", "✍️", "You wrote an essay intro but it feels boring.", "Best request?", ["\"What makes a good hook? Tips only, no rewrite.\"", "Right. Tips help you write a better one yourself."], ["\"Rewrite my intro so that it hooks the reader better.\"", "Then it's not your writing."]),
+          scene("test", "📅", "You have a science test on Friday.", "Best request?", ["\"Quiz me, one question at a time.\"", "Right. Practice testing is one of the best ways to study."], ["\"Tell me everything about the water cycle.\"", "Reading a wall of text is less effective than practicing."]),
+          scene("solved", "✔️", "You solved a word problem and want to know if you're right.", "Best request?", ["\"Is there a mistake in my steps, and where?\"", "Right. You'll learn from your own mistakes."], ["\"Just tell me the answer so that I can compare.\"", "Checking your steps teaches more than comparing answers."]),
         ],
       },
       takeaways: [
@@ -143,8 +143,8 @@ export const MODULE_21: CourseModuleDef = {
           check(
             "An AI explanation sounds very clear. What should you do?",
             "Clear isn't always correct.",
-            ["Still check it against your textbook or notes", "Right."],
-            ["Trust it, clear means correct", "Clear explanations can be wrong."],
+            ["Still check it against your textbook or notes", "Explaining clearly and being correct are two different skills."],
+            ["Trust it, because a clear answer is a correct one", "Clear explanations can be wrong."],
           ),
         ),
         step(
@@ -157,7 +157,7 @@ export const MODULE_21: CourseModuleDef = {
           check(
             "Which is a good way to check an AI's math explanation?",
             "Do it yourself.",
-            ["Redo each step yourself", "Right."],
+            ["Redo each step yourself", "If you can redo it on your own, you'll find mistakes and really learn it."],
             ["Ask the same AI if it's sure", "It may just say yes."],
           ),
         ),
@@ -222,8 +222,8 @@ export const MODULE_21: CourseModuleDef = {
           check(
             "What's an honest way to show you used AI?",
             "Say what you did.",
-            ["Add a short note saying how you used it", "Right."],
-            ["Hide it if no one will notice", "Honesty doesn't depend on getting caught."],
+            ["Add a short note saying how you used it", "Your teacher can see what's yours, and you never have to worry about hiding it."],
+            ["Leave it out if no one is going to notice", "Honesty doesn't depend on getting caught."],
           ),
         ),
         step(
@@ -236,8 +236,8 @@ export const MODULE_21: CourseModuleDef = {
           check(
             "Your own essay gets wrongly flagged as AI-written. What helps?",
             "Proof of your process.",
-            ["Showing your drafts and notes, and talking with your teacher", "Right."],
-            ["Nothing, detectors are always right", "Detectors make mistakes."],
+            ["Showing your drafts and talking with your teacher", "Drafts show how your ideas grew, which a detector can't see."],
+            ["Nothing will: AI detectors are right every time", "Detectors make mistakes."],
           ),
         ),
       ],
@@ -246,10 +246,10 @@ export const MODULE_21: CourseModuleDef = {
         kind: "scenario",
         prompt: "Choose the honest choice in each made-up situation.",
         scenes: [
-          scene("grammar", "✏️", "You used AI to fix grammar in an essay. Your teacher allows it if you say so.", "What do you do?", ["Add a note: \"AI helped check grammar.\"", "Right. Honest and follows the rule."], ["Say nothing", "The rule says to mention it."]),
-          scene("friend", "👫", "A friend says, \"Just use AI for the whole project. Everyone does.\"", "What do you do?", ["Do the project yourself, using AI only in allowed ways", "Right. \"Everyone does it\" doesn't make it okay."], ["Go along with it", "It's still cheating, and you'd miss the learning."]),
-          scene("flag", "🚩", "Your teacher's AI detector flags your essay, but you wrote it yourself.", "What do you do?", ["Calmly show your drafts and explain your process", "Right. Drafts show your work."], ["Get angry and refuse to talk", "Calmly explaining with evidence works best."]),
-          scene("mistake", "😬", "You turned in work with too much AI help and feel bad.", "What's the best step?", ["Talk to your teacher and be honest", "Right. Owning mistakes builds trust."], ["Hope nobody finds out", "Honesty is the better path."]),
+          scene("grammar", "✏️", "You used AI to fix grammar in an essay. Your teacher allows it if you say so.", "What do you do?", ["Add a note: \"AI helped check grammar.\"", "Right. Honest and follows the rule."], ["Say nothing, because it was only grammar", "The rule says to mention it."]),
+          scene("friend", "👫", "A friend says, \"Just use AI for the whole project. Everyone does.\"", "What do you do?", ["Do it yourself, using AI only where it's allowed", "Right. \"Everyone does it\" doesn't make it okay."], ["Go along with it, since your friend offered to do it", "It's still cheating, and you'd miss the learning."]),
+          scene("flag", "🚩", "Your teacher's AI detector flags your essay, but you wrote it yourself.", "What do you do?", ["Calmly show your drafts and explain", "Right. Drafts show your work."], ["Get angry and refuse to talk about it", "Calmly explaining with evidence works best."]),
+          scene("mistake", "😬", "You turned in work with too much AI help and feel bad.", "What's the best step?", ["Talk to your teacher and be honest", "Right. Owning mistakes builds trust."], ["Hope that nobody ever finds out", "Honesty is the better path."]),
         ],
       },
       takeaways: [
@@ -277,8 +277,8 @@ export const MODULE_21: CourseModuleDef = {
           check(
             "Why does practice matter even when AI can answer questions?",
             "What happens in your brain?",
-            ["Practice builds knowledge and skills in your own brain", "Right."],
-            ["It doesn't matter anymore", "You need knowledge in your head to think, create, and check AI."],
+            ["It builds skills in your own brain", "You can't think with facts and skills you never learned."],
+            ["It doesn't matter anymore, thanks to AI", "You need knowledge in your head to think, create, and check AI."],
           ),
         ),
         step(
@@ -291,7 +291,7 @@ export const MODULE_21: CourseModuleDef = {
           check(
             "Who's better at spotting an AI's math mistake?",
             "Who knows the math?",
-            ["Someone who practiced math themselves", "Right."],
+            ["Someone who practiced math themselves", "Practice teaches you what a sensible answer looks like, so a wrong one stands out."],
             ["Someone who always used AI for math", "They may not notice the mistake."],
           ),
         ),

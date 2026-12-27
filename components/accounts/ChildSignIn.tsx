@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { USERNAME_MAX, isUsernameFormat } from "@/core/accounts/accounts";
 import { deleteOwnAccount, signInChild, signOut, useAccount } from "@/services/accounts/browser";
+import SignOutButton from "./SignOutButton";
 
 const field =
   "w-full rounded-xl border-2 border-line bg-surface px-3 py-2.5 text-lg font-bold focus:border-primary focus:outline-none";
@@ -21,7 +22,7 @@ export default function ChildSignIn() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  if (account.status === "loading") return <div className="h-96" aria-hidden />;
+  if (account.status === "loading") return <p className="h-96 pt-10 text-center text-muted">Loading…</p>;
 
   if (account.status === "off") {
     return (
@@ -43,9 +44,7 @@ export default function ChildSignIn() {
           <Link href="/modules" className="btn-primary rounded-2xl px-6 py-3 font-black">
             Keep learning
           </Link>
-          <button onClick={() => void signOut()} className="btn-secondary rounded-2xl px-6 py-3 font-extrabold">
-            Sign out
-          </button>
+          <SignOutButton className="btn-secondary rounded-2xl px-6 py-3 font-extrabold" />
         </div>
         {!account.hasParent && <DeleteOwnAccount nickname={account.nickname} />}
       </Card>
@@ -92,9 +91,7 @@ export default function ChildSignIn() {
         <p className="mt-3 text-lg text-muted">Save your progress and streak on any computer.</p>
       </div>
 
-
-      <fieldset className="space-y-3 rounded-3xl border-2 border-line bg-surface p-5 sm:p-6">
-        <legend className="text-lg font-black">Sign in with your username</legend>
+      <div className="space-y-3 rounded-3xl border-2 border-line bg-surface p-5 sm:p-6">
         <label className="block space-y-1">
           <span className="text-lg font-black">Username</span>
           <input
@@ -119,11 +116,14 @@ export default function ChildSignIn() {
             maxLength={4}
             value={pin}
             onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
-            placeholder="••••"
             className={`${field} max-w-40 tracking-[0.5em]`}
           />
+          <span className="block text-sm font-semibold text-muted">
+            Forgot it? If a parent made your account, they can set a new one on the{" "}
+            <Link href="/parents" className="text-primary underline-offset-4 hover:underline">parent page</Link>.
+          </span>
         </label>
-      </fieldset>
+      </div>
 
       {error && (
         <p role="alert" className="rounded-2xl bg-warn-soft px-4 py-3 font-bold text-warn">

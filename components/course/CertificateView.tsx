@@ -58,7 +58,7 @@ export default function CertificateView({ outline }: { outline: CourseOutline })
               <div className="h-[clamp(1.5rem,4vw,2.75rem)] border-b border-[#17181c]" aria-hidden />
               <p className="mt-1 text-[clamp(0.55rem,1.2vw,0.75rem)] text-[#5d616b]">Write your name here</p>
             </div>
-            <p className="max-w-[34rem] text-[clamp(0.8rem,1.9vw,1.2rem)] leading-snug ">
+            <p className="mt-[1.5%] max-w-[34rem] text-[clamp(0.8rem,1.9vw,1.2rem)] leading-snug">
               completed all {o.stats.lessonsTotal} lessons in {outline.modules.length} modules of the Alzara AI course: how AI learns, how it
               works inside, how it affects people, and how to use it safely and well.
             </p>

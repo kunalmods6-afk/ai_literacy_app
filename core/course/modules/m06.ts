@@ -41,9 +41,9 @@ export const MODULE_6: CourseModuleDef = {
           check(
             "Which of these is data?",
             "Data is any recorded information.",
-            ["All of them: a photo, a voice message, and a list of high scores", "Right. Pictures, sounds, and numbers are all data."],
-            ["Only the list of high scores", "Numbers are data, but so are photos and recordings."],
-            ["None of them", "Anything recorded for a computer to use is data."],
+            ["All of them: a photo, a voice message, and high scores", "Right. Pictures, sounds, and numbers are all data."],
+            ["Only the high scores, because data has to be numbers", "Numbers are data, but so are photos and recordings."],
+            ["None of them, because data only comes from scientists", "Anything recorded for a computer to use is data."],
           ),
         ),
         step(
@@ -56,8 +56,8 @@ export const MODULE_6: CourseModuleDef = {
           check(
             "You watch a video twice. Why might an app record that?",
             "What does watching twice say about you?",
-            ["It shows you really liked it, so it can recommend similar videos", "Right. Actions are data about your interests."],
-            ["It doesn't record anything you do", "Apps record lots of what you do."],
+            ["It shows you liked it, so it can suggest similar ones", "Right. Actions are data about your interests."],
+            ["It doesn't: apps never record anything you do in them", "Apps record lots of what you do."],
           ),
         ),
       ],
@@ -105,9 +105,9 @@ export const MODULE_6: CourseModuleDef = {
           check(
             "What is a label?",
             "Think: the example plus…",
-            ["The right answer attached to a training example", "Right. Labels are how the AI knows what each example is."],
-            ["A sticker on a computer", "In AI, a label is the answer attached to an example."],
-            ["The name of the AI", "Labels describe the training examples."],
+            ["The right answer attached to an example", "Right. Labels are how the AI knows what each example is."],
+            ["A sticker on the side of a computer", "In AI, a label is the answer attached to an example."],
+            ["The name that people give to the AI", "Labels describe the training examples."],
           ),
         ),
         step(
@@ -139,8 +139,8 @@ export const MODULE_6: CourseModuleDef = {
             check(
               "How will it do on new apples and oranges?",
               "Good labels, lots of examples.",
-              ["Very well", "Right. Lots of correct examples is the recipe for a good model."],
-              ["Badly", "With good labels and plenty of examples, it should do well."],
+              ["Very well, like it was trained", "Right. Lots of correct examples is the recipe for a good model."],
+              ["Badly, because they're new", "With good labels and plenty of examples, it should do well."],
             ),
           ),
           round(
@@ -150,8 +150,8 @@ export const MODULE_6: CourseModuleDef = {
             check(
               "What happens?",
               "The model trusts every label.",
-              ["It gets confused and calls some apples oranges", "Right. Bad labels teach bad lessons."],
-              ["It figures out the labels were wrong", "It has no way to know. It trusts the labels."],
+              ["It gets confused and mixes some up", "Right. Bad labels teach bad lessons."],
+              ["It figures out which labels were wrong", "It has no way to know. It trusts the labels."],
             ),
           ),
           round(
@@ -161,9 +161,9 @@ export const MODULE_6: CourseModuleDef = {
             check(
               "What does it say?",
               "It only knows two answers.",
-              ["\"Apple\" or \"orange\", because those are the only answers it knows", "Right. A model can only choose from what it was taught."],
-              ["\"Pear\"", "It never learned the word pear."],
-              ["\"I don't know\"", "Many simple models always pick one of their answers, even when none fit."],
+              ["\"Apple\" or \"orange\", its only two answers", "Right. A model can only choose from what it was taught."],
+              ["\"Pear\", because that's what is in the photo", "It never learned the word pear."],
+              ["\"I don't know\", because it never saw a pear", "Many simple models always pick one of their answers, even when none fit."],
             ),
           ),
           round(
@@ -174,7 +174,7 @@ export const MODULE_6: CourseModuleDef = {
               "What's the best fix?",
               "Where did the problem start?",
               ["Correct the labels and train it again", "Yes. Fixing the data fixes the lesson."],
-              ["Tell the AI to try harder", "The AI isn't lazy; it learned from bad data."],
+              ["Tell the AI to try harder next time", "The AI isn't lazy; it learned from bad data."],
             ),
           ),
         ],
@@ -220,8 +220,8 @@ export const MODULE_6: CourseModuleDef = {
           check(
             "An AI picks students for a math contest. Which feature would be unfair?",
             "Which one has nothing to do with math skill?",
-            ["Which neighborhood the student lives in", "Right. Where you live has nothing to do with math skill."],
-            ["Scores on math practice problems", "That's directly related to the contest."],
+            ["The neighborhood the student lives in", "Right. Where you live has nothing to do with math skill."],
+            ["Scores on last month's math practice", "That's directly related to the contest."],
           ),
         ),
       ],
@@ -265,8 +265,8 @@ export const MODULE_6: CourseModuleDef = {
             "A table says a student is 250 years old. What kind of problem is that?",
             "Is that possible?",
             ["An impossible value, probably a typo", "Right. Values that can't be real should be checked and fixed."],
-            ["A very old student", "Nobody is 250 years old. It's a data error."],
-            ["Nothing wrong", "Impossible values will confuse a model."],
+            ["A very old student who came back to school", "Nobody is 250 years old. It's a data error."],
+            ["Nothing is wrong, since it's a number", "Impossible values will confuse a model."],
           ),
         ),
         step(
@@ -280,7 +280,7 @@ export const MODULE_6: CourseModuleDef = {
             "One cat photo was accidentally copied 500 times in the training data. What might happen?",
             "How often does the AI \"see\" that cat?",
             ["The AI focuses too much on that one cat", "Right. Duplicates make one example count way too much."],
-            ["Nothing, copies don't matter", "Copies make one example seem more important than it is."],
+            ["Nothing, because extra copies never matter", "Copies make one example seem more important than it is."],
           ),
         ),
       ],
@@ -345,8 +345,8 @@ export const MODULE_6: CourseModuleDef = {
             "A face-unlock AI works badly in dim light. What data would help most?",
             "What's missing from its training?",
             ["More training photos taken in dim light", "Right. Add examples of the situation it's failing on."],
-            ["More photos in bright light", "It already has plenty of those."],
-            ["Fewer photos overall", "It needs more of the right kind, not fewer."],
+            ["More training photos taken in bright light", "It already has plenty of those."],
+            ["Fewer training photos of any kind overall", "It needs more of the right kind, not fewer."],
           ),
         ),
         step(
@@ -359,8 +359,8 @@ export const MODULE_6: CourseModuleDef = {
           check(
             "A speech AI was trained only on adults from one city. Who will it work worst for?",
             "Who's missing from the data?",
-            ["Kids, and people with accents from other places", "Right. Missing groups get more mistakes."],
-            ["Adults from that city", "It should work best for them."],
+            ["Kids, and people with other accents", "Right. Missing groups get more mistakes."],
+            ["Adults who live in that same city", "It should work best for them."],
           ),
         ),
       ],

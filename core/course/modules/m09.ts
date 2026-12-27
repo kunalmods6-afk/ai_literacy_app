@@ -44,7 +44,7 @@ export const MODULE_9: CourseModuleDef = {
             "An AI finds 3 groups in a pile of photos. Who decides what the groups mean?",
             "Does the AI know what its groups are?",
             ["People, by looking at what's in each group", "Right. The AI finds groups; people interpret them."],
-            ["The AI names them perfectly", "It only knows the photos are similar, not what they are."],
+            ["The AI, which names each group perfectly", "It only knows the photos are similar, not what they are."],
           ),
         ),
       ],
@@ -90,8 +90,8 @@ export const MODULE_9: CourseModuleDef = {
           check(
             "What's a cluster?",
             "Think about dots on a map.",
-            ["A group of examples that are similar to each other", "Right. Close on the map means similar."],
-            ["A label someone typed", "Clusters are found by the AI, not typed by people."],
+            ["A group of examples that are similar", "Right. Close on the map means similar."],
+            ["A label that someone typed for a photo", "Clusters are found by the AI, not typed by people."],
           ),
         ),
         step(
@@ -104,8 +104,8 @@ export const MODULE_9: CourseModuleDef = {
           check(
             "You ask for 2 clusters, but the data really has 3 groups. What happens?",
             "Something has to be squeezed together.",
-            ["Two different groups get lumped into one", "Right. The number of clusters is an important choice."],
-            ["The AI adds a third one by itself", "With this method, it uses the number you chose."],
+            ["Two different groups get lumped together", "Right. The number of clusters is an important choice."],
+            ["The AI adds a third cluster all by itself", "With this method, it uses the number you chose."],
           ),
         ),
       ],
@@ -124,9 +124,9 @@ export const MODULE_9: CourseModuleDef = {
           ],
         },
         questions: [
-          round("join", "🧲", "In step 2, each dot picked a group.", check("How did each dot choose?", "Remember the rule.", ["It joined the nearest center", "Right."], ["It picked randomly", "It joined whichever center was closest."])),
-          round("meaning", "🏷️", "At the end, someone called the groups \"morning\" and \"evening\".", check("Who gave those names?", "Does the AI know what the groups mean?", ["A person, by looking at the groups", "Right. The AI only knows the dots are close together."], ["The AI", "The AI doesn't know what its groups mean."])),
-          round("three", "3️⃣", "If you asked for 3 clusters instead of 2 here.", check("What might happen?", "There are only 2 clear groups.", ["One real group might get split in two", "Right. Asking for the wrong number can make strange groups."], ["Nothing would change", "The number of clusters changes the result."])),
+          round("join", "🧲", "In step 2, each dot picked a group.", check("How did each dot choose?", "Remember the rule.", ["It joined the nearest center", "Each dot measures its distance to every center and picks the closest."], ["It picked one of the centers randomly", "It joined whichever center was closest."])),
+          round("meaning", "🏷️", "At the end, someone called the groups \"morning\" and \"evening\".", check("Who gave those names?", "Does the AI know what the groups mean?", ["A person, after looking at the groups", "Right. The AI only knows the dots are close together."], ["The AI, after it finished the grouping", "The AI doesn't know what its groups mean."])),
+          round("three", "3️⃣", "If you asked for 3 clusters instead of 2 here.", check("What might happen?", "There are only 2 clear groups.", ["One real group might get split in two", "Right. Asking for the wrong number can make strange groups."], ["Nothing would change about the groups", "The number of clusters changes the result."])),
         ],
       },
       takeaways: [
@@ -155,7 +155,7 @@ export const MODULE_9: CourseModuleDef = {
             "How does anomaly detection decide something is suspicious?",
             "What does it learn first?",
             ["It's very different from the normal pattern", "Right. It learns normal, then flags the unusual."],
-            ["It's the most common thing", "Common things are normal, not suspicious."],
+            ["It's the most common thing in all of the data", "Common things are normal, not suspicious."],
           ),
         ),
         step(
@@ -168,8 +168,8 @@ export const MODULE_9: CourseModuleDef = {
           check(
             "A bank AI flags your parent's card when they buy something on vacation. What's the best system design?",
             "Should a flag mean \"blocked forever\"?",
-            ["Send a quick check (\"Was this you?\") before blocking", "Right. A flag starts a check; it isn't proof of fraud."],
-            ["Close the account immediately", "Unusual isn't the same as fraud. Check first."],
+            ["Ask \"Was this you?\" before blocking it", "Right. A flag starts a check; it isn't proof of fraud."],
+            ["Close the whole account immediately, to be safe", "Unusual isn't the same as fraud. Check first."],
           ),
         ),
       ],
@@ -178,9 +178,9 @@ export const MODULE_9: CourseModuleDef = {
         kind: "predict",
         prompt: "A bank AI learned what normal looks like for one made-up customer: small purchases in their hometown, mostly on weekends. Predict what it does.",
         rounds: [
-          round("coffee", "☕", "A $4 coffee in their hometown on Saturday.", check("Flag it?", "Is this normal for them?", ["No, it fits the normal pattern", "Right. Small, local, weekend. Totally normal."], ["Yes, coffee is suspicious", "It fits their usual pattern perfectly."])),
-          round("tv", "📺", "Five $900 TVs bought in 10 minutes, in a city across the world.", check("Flag it?", "Big, fast, far away.", ["Yes, very different from normal", "Right. That's what stolen-card activity often looks like."], ["No, it's fine", "Way outside their normal pattern."])),
-          round("trip", "🧳", "A hotel booking in another state, the week of a holiday.", check("What happens?", "Unusual, but is it bad?", ["It might get flagged, then the customer confirms it was them", "Right. Unusual, but fine once checked."], ["The account is shut down forever", "A good system checks before punishing."])),
+          round("coffee", "☕", "A $4 coffee in their hometown on Saturday.", check("Flag it?", "Is this normal for them?", ["No, it fits the normal pattern", "Right. Small, local, weekend. Totally normal."], ["Yes, buying coffee is suspicious", "It fits their usual pattern perfectly."])),
+          round("tv", "📺", "Five $900 TVs bought in 10 minutes, in a city across the world.", check("Flag it?", "Big, fast, far away.", ["Yes, it's very different from normal", "Right. That's what stolen-card activity often looks like."], ["No, people can buy whatever they like", "Way outside their normal pattern."])),
+          round("trip", "🧳", "A hotel booking in another state, the week of a holiday.", check("What happens?", "Unusual, but is it bad?", ["It's flagged, then the customer confirms it", "Right. Unusual, but fine once checked."], ["The account is shut down forever right away", "A good system checks before punishing."])),
           round("change", "📈", "The customer starts a new job and now buys lunch every weekday.", check("What should the AI do over time?", "Normal can change.", ["Learn the new normal", "Right. Good systems update as people's lives change."], ["Flag every lunch forever", "That would be lots of false alarms. Normal changes."])),
         ],
       },
@@ -225,8 +225,8 @@ export const MODULE_9: CourseModuleDef = {
           check(
             "An AI finds that people with more books at home score higher on reading tests. Does buying books guarantee higher scores?",
             "Could something else explain it?",
-            ["Not necessarily. Other things, like reading time at home, may explain it", "Right. Patterns are clues, not proof."],
-            ["Yes, books cause high scores", "The pattern alone doesn't prove that."],
+            ["No. Something else, like reading time, may explain it", "Right. Patterns are clues, not proof."],
+            ["Yes, the pattern proves that owning books raises scores", "The pattern alone doesn't prove that."],
           ),
         ),
       ],
@@ -272,8 +272,8 @@ export const MODULE_9: CourseModuleDef = {
           check(
             "Which use of grouping people is most concerning?",
             "Which one could be unfair or invade privacy?",
-            ["Charging some groups higher prices for the same thing", "Right. Treating groups unfairly is a real risk."],
-            ["Showing gamers ads for games", "That's mostly harmless."],
+            ["Charging some groups more for the same thing", "Right. Treating groups unfairly is a real risk."],
+            ["Showing people who play games more ads for games", "That's mostly harmless."],
           ),
         ),
         step(
@@ -287,7 +287,7 @@ export const MODULE_9: CourseModuleDef = {
             "Why is it a problem when AI guesses private things from patterns?",
             "Did the person agree to share it?",
             ["People never chose to share that information", "Right. Guessing private things can invade privacy even without asking."],
-            ["It's fine because it's just math", "Math can still reveal private information."],
+            ["It isn't one: guessing from patterns is just math", "Math can still reveal private information."],
           ),
         ),
       ],
@@ -296,10 +296,10 @@ export const MODULE_9: CourseModuleDef = {
         kind: "scenario",
         prompt: "Each made-up app groups people. Choose the best judgment.",
         scenes: [
-          scene("music", "🎵", "A music app groups listeners who like similar songs and suggests playlists.", "Okay or too far?", ["Okay. It's low-stakes and you can ignore the suggestions", "Right. Helpful suggestions you control are reasonable."], ["Too far. Grouping is always wrong", "Not always. It depends on the stakes and fairness."]),
-          scene("price", "💸", "A store app shows higher prices to people in some neighborhoods for the same shoes.", "Okay or too far?", ["Too far. That's unfair treatment based on where people live", "Right. Same product, different prices by neighborhood can be unfair."], ["Okay. Stores can do anything", "This can hurt some communities unfairly."]),
-          scene("health", "🩺", "A shopping app guesses a customer has a health condition from what they buy, and shows ads about it.", "Okay or too far?", ["Too far. It guesses private health information without permission", "Right. Health information is very private."], ["Okay. It's just ads", "Guessing private health info crosses a line."]),
-          scene("games", "🎮", "A game groups players by skill level so matches are fair.", "Okay or too far?", ["Okay. It helps make games fair and fun", "Right. That grouping helps players."], ["Too far. Skill is private", "Skill in a game is fine to use for fair matches."]),
+          scene("music", "🎵", "A music app groups listeners who like similar songs and suggests playlists.", "Okay or too far?", ["Okay. It's low-stakes, and you can ignore it", "Right. Helpful suggestions you control are reasonable."], ["Too far. Grouping people is wrong every time", "Not always. It depends on the stakes and fairness."]),
+          scene("price", "💸", "A store app shows higher prices to people in some neighborhoods for the same shoes.", "Okay or too far?", ["Too far. It's unfair based on where people live", "Right. Same product, different prices by neighborhood can be unfair."], ["Okay. Stores are allowed to set any price they want", "This can hurt some communities unfairly."]),
+          scene("health", "🩺", "A shopping app guesses a customer has a health condition from what they buy, and shows ads about it.", "Okay or too far?", ["Too far. It guesses private health information", "Right. Health information is very private."], ["Okay. It's only ads, and ads can't hurt anybody", "Guessing private health info crosses a line."]),
+          scene("games", "🎮", "A game groups players by skill level so matches are fair.", "Okay or too far?", ["Okay. It helps make games fair and fun", "Right. That grouping helps players."], ["Too far. How good you are at a game is private", "Skill in a game is fine to use for fair matches."]),
         ],
       },
       takeaways: [

@@ -26,6 +26,7 @@ const FOOTER_LINKS = [
     title: "Learn",
     links: [
       { href: "/modules", label: "All modules" },
+      { href: "/games", label: "Games" },
       { href: "/daily", label: "Daily challenge" },
       { href: "/glossary", label: "Glossary" },
     ],

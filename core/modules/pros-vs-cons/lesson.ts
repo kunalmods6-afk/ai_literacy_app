@@ -24,7 +24,7 @@ export const PROS_CONS_LESSON: readonly LessonStep[] = [
       options: [
         {
           id: "fraud",
-          text: "Checking millions of credit card purchases for anything suspicious",
+          text: "Checking millions of purchases for fraud",
           correct: true,
           feedback: "Yes. Huge amounts of data and a pattern to look for: that's exactly where AI shines.",
         },
@@ -100,7 +100,7 @@ export const PROS_CONS_LESSON: readonly LessonStep[] = [
         },
         {
           id: "mean",
-          text: "It decided to be mean",
+          text: "It decided to be mean to a certain group of people",
           correct: false,
           feedback: "AI doesn't have feelings or intentions. Unfair results come from unfair or incomplete data.",
         },
@@ -119,7 +119,7 @@ export const PROS_CONS_LESSON: readonly LessonStep[] = [
       options: [
         {
           id: "kids",
-          text: "Kids, because their voices sound different and were missing from the data",
+          text: "Kids, because their voices were missing from the data",
           correct: true,
           feedback: "Right. Kids' voices are higher and they say things differently. Missing data means more mistakes for that group.",
         },
@@ -185,14 +185,14 @@ export const PROS_CONS_LESSON: readonly LessonStep[] = [
       options: [
         {
           id: "skills",
-          text: "They're not learning how to write or think it through themselves",
+          text: "They're not learning to write for themselves",
           correct: true,
           feedback:
             "Yes. Essays are practice for your brain. Skipping the practice means skipping the learning, and it may break school rules.",
         },
         {
           id: "slow",
-          text: "AI is too slow at writing essays",
+          text: "AI is too slow at writing essays for school",
           correct: false,
           feedback: "AI writes very fast. The problem is that your friend isn't learning anything.",
         },

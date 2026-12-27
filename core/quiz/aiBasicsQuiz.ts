@@ -50,7 +50,7 @@ export const AI_BASICS_QUIZ: Quiz = {
         },
         {
           id: "timer",
-          text: "A microwave timer",
+          text: "A microwave timer that beeps when your food is done",
           correct: false,
           feedback: "A timer counts down the same way every time. It follows a rule and never learns.",
         },
@@ -137,7 +137,7 @@ export const AI_BASICS_QUIZ: Quiz = {
         },
         {
           id: "too-many",
-          text: "There are millions of purchases every minute, too many for people to check",
+          text: "There are too many purchases for people to check",
           correct: true,
           feedback: "Exactly. AI's big strength is handling huge amounts of data fast. It still gets some wrong.",
         },
@@ -152,13 +152,13 @@ export const AI_BASICS_QUIZ: Quiz = {
       options: [
         {
           id: "when-wrong",
-          text: "What happens when it's wrong, and having a teacher check its suggestions",
+          text: "Having a teacher check its suggestions",
           correct: true,
           feedback: "Yes. It's about real people, and it will sometimes be wrong. A teacher should always check.",
         },
         {
           id: "fast",
-          text: "Making it as fast as possible",
+          text: "Making it work as fast as possible",
           correct: false,
           feedback: "Speed matters less than fairness here. A fast wrong guess about a student still causes harm.",
         },
@@ -187,7 +187,7 @@ export const AI_BASICS_QUIZ: Quiz = {
         },
         {
           id: "skip",
-          text: "Skip it or ask a trusted adult. It doesn't need that information.",
+          text: "Skip it, or ask a trusted adult",
           correct: true,
           feedback: "Smart. A fun quiz doesn't need personal info. Once you share it, you can't take it back.",
         },
@@ -234,13 +234,13 @@ export const AI_BASICS_QUIZ: Quiz = {
       options: [
         {
           id: "human",
-          text: "No. A person should decide, because it's serious and AI can be wrong or unfair.",
+          text: "No. It's serious, and AI can be wrong",
           correct: true,
           feedback: "Yes. Big decisions about people need a human who can listen, understand, and take responsibility.",
         },
         {
           id: "fair",
-          text: "Yes, because AI is always fair",
+          text: "Yes, because AI is always fair to everyone",
           correct: false,
           feedback: "AI copies patterns in its data, including unfair ones. It isn't automatically fair.",
         },
@@ -314,7 +314,7 @@ export const AI_BASICS_QUIZ: Quiz = {
       options: [
         {
           id: "more-crushed",
-          text: "Train it with more photos of crushed cans labeled \"recycling\"",
+          text: "Train it with more photos of crushed cans",
           correct: true,
           feedback: "Exactly. It probably saw mostly uncrushed cans. Adding the missing kind of example is the fix.",
         },

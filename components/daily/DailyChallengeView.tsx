@@ -50,6 +50,7 @@ export default function DailyChallengeView({ links = {} }: { links?: Record<stri
         <h2 id="daily-q" className="text-2xl">
           {challenge.question}
         </h2>
+        <CheckOptions check={challenge} pickedId={pickedId} result={result} onPick={pick} />
         {!result && challenge.hint && (
           hintOpen ? (
             <p role="status" className="animate-pop mt-3 rounded-2xl bg-primary-soft px-4 py-3 font-semibold">
@@ -58,12 +59,12 @@ export default function DailyChallengeView({ links = {} }: { links?: Record<stri
           ) : (
             <button
               onClick={() => setHintOpen(true)}
-              className="mt-3 text-sm font-extrabold text-primary underline-offset-4 hover:underline"
-            >Need a hint?
+              className="mt-2 py-2 text-sm font-extrabold text-primary underline-offset-4 hover:underline"
+            >
+              Need a hint?
             </button>
           )
         )}
-        <CheckOptions check={challenge} pickedId={pickedId} result={result} onPick={pick} />
         {result && <ResultMessage result={result} />}
       </section>
 

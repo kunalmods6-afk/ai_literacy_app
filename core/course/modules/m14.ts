@@ -29,8 +29,8 @@ export const MODULE_14: CourseModuleDef = {
           check(
             "How does a search-based AI find a path?",
             "It tries possibilities.",
-            ["By exploring possible steps until it reaches the goal", "Right."],
-            ["By guessing one path and hoping", "Search checks possibilities systematically."],
+            ["By exploring steps until it reaches the goal", "It keeps track of where it has been, so it never misses a path by accident."],
+            ["By guessing one path and hoping that it works", "Search checks possibilities systematically."],
           ),
         ),
         step(
@@ -43,8 +43,8 @@ export const MODULE_14: CourseModuleDef = {
           check(
             "Why does the wave method find a shortest path?",
             "It checks closer squares first.",
-            ["It checks all closer squares before farther ones", "Right. So the first path to the goal is a shortest one."],
-            ["It's lucky", "It's not luck; it's the order it searches in."],
+            ["It checks closer squares before farther ones", "Right. So the first path to the goal is a shortest one."],
+            ["It gets lucky with the direction it tries first", "It's not luck; it's the order it searches in."],
           ),
         ),
       ],
@@ -63,9 +63,9 @@ export const MODULE_14: CourseModuleDef = {
           ],
         },
         questions: [
-          round("first", "1️⃣", "The search checked every 1-step square before any 2-step square.", check("Why does that matter?", "Closer first.", ["The first time it reaches the goal, the path is a shortest one", "Right."], ["It doesn't matter", "That order guarantees a shortest path."])),
+          round("first", "1️⃣", "The search checked every 1-step square before any 2-step square.", check("Why does that matter?", "Closer first.", ["The first path to the goal is a shortest one", "Squares one step away are checked first, then two steps, and so on."], ["It doesn't: any order would work just as well", "That order guarantees a shortest path."])),
           round("walls", "🧱", "The walls blocked some squares.", check("What did the search do at walls?", "Walls can't be crossed.", ["Went around them", "Right. It only spreads through open squares."], ["Went through them", "Walls block the search."])),
-          round("big", "🗺️", "A real city map has millions of possible routes.", check("What do real map apps do?", "The wave would be slow on huge maps.", ["Use smarter searches that head toward the goal first", "Right. Smarter searches skip directions that obviously go the wrong way."], ["Check every single route one by one", "That would be way too slow."])),
+          round("big", "🗺️", "A real city map has millions of possible routes.", check("What do real map apps do?", "The wave would be slow on huge maps.", ["Search toward the goal first", "Right. Smarter searches skip directions that obviously go the wrong way."], ["Check every single route, one by one", "That would be way too slow."])),
         ],
       },
       takeaways: [
@@ -93,8 +93,8 @@ export const MODULE_14: CourseModuleDef = {
           check(
             "Why can two people get different \"best\" routes to the same place?",
             "What does each one care about?",
-            ["They might care about different things, like time vs. cost", "Right. Best depends on the goal."],
-            ["The map is broken", "Different goals give different best routes."],
+            ["They may care about different things, like cost", "Right. Best depends on the goal."],
+            ["The map must be broken for one of the two people", "Different goals give different best routes."],
           ),
         ),
         step(
@@ -108,7 +108,7 @@ export const MODULE_14: CourseModuleDef = {
             "A map app sends tons of cars down a quiet street to save drivers 1 minute. Who is affected?",
             "Think beyond the driver.",
             ["People who live on that street", "Right. Route choices affect more than the driver."],
-            ["Nobody", "The street's neighbors are affected."],
+            ["Nobody, since it's a public road", "The street's neighbors are affected."],
           ),
         ),
       ],
@@ -120,7 +120,7 @@ export const MODULE_14: CourseModuleDef = {
           round("fast", "⏱️", "Goal: get there as fast as possible.", check("Which route?", "Lowest time.", ["Route A", "Right. 20 minutes is fastest."], ["Route C", "That's the slowest."])),
           round("cheap", "💰", "Goal: spend no money, and still be fairly quick.", check("Which route?", "No toll, least time.", ["Route B", "Right. No toll and faster than C."], ["Route A", "It has a $5 toll."])),
           round("bike", "🚲", "Goal: ride a bike safely.", check("Which route?", "Which has a bike path?", ["Route C", "Right. The bike path makes it safest for bikes."], ["Route A", "Bikes can't go on most highways."])),
-          round("lesson", "🎯", "Each goal had a different best route.", check("What does that show?", "What decides \"best\"?", ["\"Best\" depends on what you're trying to achieve", "Right. A search needs a clear goal."], ["Route A is always best", "Only for speed."])),
+          round("lesson", "🎯", "Each goal had a different best route.", check("What does that show?", "What decides \"best\"?", ["\"Best\" depends on your goal", "Right. A search needs a clear goal."], ["Route A is always the best one", "Only for speed."])),
         ],
       },
       takeaways: [
@@ -148,8 +148,8 @@ export const MODULE_14: CourseModuleDef = {
           check(
             "When looking ahead, what does a minimax AI assume about its opponent?",
             "Plan for a strong opponent.",
-            ["The opponent will make their best move", "Right. Plan for the toughest opponent."],
-            ["The opponent will make mistakes", "Counting on mistakes is risky."],
+            ["That the opponent will play their best move", "Right. Plan for the toughest opponent."],
+            ["That the opponent will make some mistakes", "Counting on mistakes is risky."],
           ),
         ),
         step(
@@ -163,8 +163,8 @@ export const MODULE_14: CourseModuleDef = {
           check(
             "Why can't a computer check every possible chess game?",
             "Think about how many there are.",
-            ["There are far too many", "Right. It has to search smartly and estimate."],
-            ["Chess has no rules", "Chess has clear rules; it's the number of games that's the problem."],
+            ["There are far too many of them", "Right. It has to search smartly and estimate."],
+            ["Chess doesn't have clear rules", "Chess has clear rules; it's the number of games that's the problem."],
           ),
         ),
       ],
@@ -175,8 +175,8 @@ export const MODULE_14: CourseModuleDef = {
         sim: { type: "tictactoe" },
         questions: [
           round("result", "🏁", "You played against the look-ahead computer.", check("What usually happens if you play your best?", "Can it lose?", ["A draw", "Right. With perfect play on both sides, tic-tac-toe is always a draw."], ["You win easily", "It checks every possibility, so it never loses."])),
-          round("count", "🔢", "Early in the game, it checked thousands of boards.", check("Why fewer later?", "Fewer empty squares.", ["Fewer empty squares means fewer possible futures", "Right."], ["It got tired", "Computers don't get tired; there were just fewer possibilities."])),
-          round("chess", "♟️", "A chess AI can't check every possible game.", check("What does it do instead?", "Look ahead some, then…", ["Look a few moves ahead and estimate how good the positions are", "Right."], ["Pick moves randomly", "Chess AIs are very strong. They search and estimate."])),
+          round("count", "🔢", "Early in the game, it checked thousands of boards.", check("Why fewer later?", "Fewer empty squares.", ["Fewer empty squares, so fewer futures", "Every filled square removes choices, so there's less left to check."], ["It got tired after the first few moves", "Computers don't get tired; there were just fewer possibilities."])),
+          round("chess", "♟️", "A chess AI can't check every possible game.", check("What does it do instead?", "Look ahead some, then…", ["Looks a few moves ahead and estimates", "It can't see the end of the game, so it scores positions that look strong."], ["Picks any of its possible moves randomly", "Chess AIs are very strong. They search and estimate."])),
         ],
       },
       takeaways: [
@@ -204,8 +204,8 @@ export const MODULE_14: CourseModuleDef = {
           check(
             "Why does ranking matter so much?",
             "How many results do most people click?",
-            ["Most people only look at the top few results", "Right."],
-            ["People read every result", "Most people stop at the top few."],
+            ["Most people only look at the top few", "That gives whoever decides the order a lot of power over what people learn."],
+            ["People read every result before choosing", "Most people stop at the top few."],
           ),
         ),
         step(
@@ -230,9 +230,9 @@ export const MODULE_14: CourseModuleDef = {
         prompt: "You search \"how do volcanoes form\" for a science project. Pick the best result in each set.",
         rounds: [
           round("source", "🌋", "Which result should you trust most?", check("Pick one.", "Who wrote it?", ["A page from a government geology agency explaining volcanoes", "Right. Expert, trustworthy source."], ["A random forum post: \"volcanoes are just angry mountains lol\"", "Not a reliable source."])),
-          round("ad", "📢", "The very first result says \"Sponsored: Buy volcano science kits!\"", check("Is it the best answer to your question?", "What does \"Sponsored\" mean?", ["No, it's an ad for products", "Right. Scroll past ads to real answers."], ["Yes, it's first", "First because they paid, not because it's best."])),
-          round("ai", "🤖", "An AI summary at the top gives a quick answer with links.", check("What should you do?", "AI summaries can make mistakes.", ["Read it, then check the linked sources", "Right. Use it as a starting point."], ["Copy it without checking", "AI summaries can get facts wrong."])),
-          round("date", "📅", "Two good pages: one updated this year, one from 15 years ago.", check("For a topic where scientists keep learning, which is usually better?", "Newer information.", ["The recent one, though older pages can still be correct", "Right. Recent pages include newer discoveries."], ["Always the old one", "Older pages may miss new discoveries."])),
+          round("ad", "📢", "The very first result says \"Sponsored: Buy volcano science kits!\"", check("Is it the best answer to your question?", "What does \"Sponsored\" mean?", ["No, it's an ad for products", "Right. Scroll past ads to real answers."], ["Yes, because it's listed first", "First because they paid, not because it's best."])),
+          round("ai", "🤖", "An AI summary at the top gives a quick answer with links.", check("What should you do?", "AI summaries can make mistakes.", ["Read it, then check the linked sources", "Right. Use it as a starting point."], ["Copy it, since the search page wrote it", "AI summaries can get facts wrong."])),
+          round("date", "📅", "Two good pages: one updated this year, one from 15 years ago.", check("For a topic where scientists keep learning, which is usually better?", "Newer information.", ["The recent one, though older ones can be right", "Right. Recent pages include newer discoveries."], ["The old one, because it's been around longer", "Older pages may miss new discoveries."])),
         ],
       },
       takeaways: [
@@ -260,8 +260,8 @@ export const MODULE_14: CourseModuleDef = {
           check(
             "What's the big difference between a chatbot and an AI agent?",
             "Talking vs…",
-            ["An agent takes actions, not just gives answers", "Right."],
-            ["Agents can't use the internet", "Agents often use the internet to act."],
+            ["An agent takes actions, not just gives answers", "A chatbot tells you how to book a trip. An agent could book it."],
+            ["An agent isn't able to use the internet at all", "Agents often use the internet to act."],
           ),
         ),
         step(
@@ -275,7 +275,7 @@ export const MODULE_14: CourseModuleDef = {
             "Which action should an AI agent always ask before doing?",
             "Can it be undone?",
             ["Buying something with your family's money", "Right. Spending money needs a human OK."],
-            ["Checking the weather", "That's harmless and doesn't need permission."],
+            ["Checking what the weather is this weekend", "That's harmless and doesn't need permission."],
           ),
         ),
       ],

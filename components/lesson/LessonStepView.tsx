@@ -84,7 +84,7 @@ export function Hint({ text }: { text: string }) {
   return (
     <button
       onClick={() => setOpen(true)}
-      className="mt-4 text-sm font-medium text-primary underline-offset-4 hover:underline"
+      className="mt-2 py-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
     >
       Need a hint?
     </button>

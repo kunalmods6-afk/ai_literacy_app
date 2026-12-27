@@ -30,8 +30,8 @@ export const MODULE_22: CourseModuleDef = {
           check(
             "How does AI help with medical scans?",
             "Flags vs. decides.",
-            ["It flags areas for the doctor to check more closely", "Right."],
-            ["It replaces the doctor completely", "Doctors still review and decide."],
+            ["It flags areas for the doctor to check closely", "AI is a second pair of eyes. The doctor still decides what the spot means."],
+            ["It replaces the doctor completely, day and night", "Doctors still review and decide."],
           ),
         ),
         step(
@@ -44,8 +44,8 @@ export const MODULE_22: CourseModuleDef = {
           check(
             "A skin-checking AI trained mostly on light skin. What's the risk?",
             "Who was missing?",
-            ["It may miss problems on darker skin", "Right."],
-            ["None", "Missing groups usually get more mistakes."],
+            ["It may miss problems on darker skin", "It saw few examples of darker skin, so it learned those patterns poorly."],
+            ["None, because skin is skin to an AI", "Missing groups usually get more mistakes."],
           ),
         ),
       ],
@@ -85,8 +85,8 @@ export const MODULE_22: CourseModuleDef = {
           check(
             "Why be careful with health app data?",
             "What could it reveal?",
-            ["It can reveal very private information about your body and health", "Right."],
-            ["Health data is boring", "It's some of the most sensitive data there is."],
+            ["It can reveal private things about you", "Sleep, mood, and location can say a lot about you, and apps may share them."],
+            ["Don't worry: health data is boring to others", "It's some of the most sensitive data there is."],
           ),
         ),
         step(
@@ -99,8 +99,8 @@ export const MODULE_22: CourseModuleDef = {
           check(
             "Who is it okay to share health details with?",
             "People who help care for you.",
-            ["Your parents or guardians and your doctor", "Right."],
-            ["A random online quiz", "Never share health details with strangers or random apps."],
+            ["Your parents or guardians and your doctor", "They care about you and can actually help. Most apps and quizzes can't."],
+            ["An online quiz that asks how you're feeling", "Never share health details with strangers or random apps."],
           ),
         ),
       ],
@@ -146,8 +146,8 @@ export const MODULE_22: CourseModuleDef = {
           check(
             "What did AlphaFold do?",
             "Shapes.",
-            ["Predicted the 3D shapes of proteins", "Right."],
-            ["Replaced all scientists", "Scientists still test and use the predictions."],
+            ["Predicted the 3D shapes of proteins", "A protein's shape helps scientists understand what it does in the body."],
+            ["Replaced all of the protein scientists", "Scientists still test and use the predictions."],
           ),
         ),
         step(
@@ -161,8 +161,8 @@ export const MODULE_22: CourseModuleDef = {
           check(
             "Do AI protein predictions still need to be tested?",
             "Science checks.",
-            ["Yes, scientists test them in labs", "Right."],
-            ["No, AI is always right", "Predictions are a starting point."],
+            ["Yes, scientists test them in labs", "A prediction can be wrong, so labs check before anyone relies on it."],
+            ["No, the AI's answers are always right", "Predictions are a starting point."],
           ),
         ),
       ],
@@ -171,10 +171,10 @@ export const MODULE_22: CourseModuleDef = {
         kind: "predict",
         prompt: "Predict how AI changes scientific work.",
         rounds: [
-          round("speed", "⏱️", "Before AlphaFold, finding one protein's shape could take a lab months or years.", check("What changed?", "Predictions.", ["Scientists can get a likely shape in minutes and focus lab time on testing", "Right."], ["Nothing changed", "It changed how fast scientists can start."])),
-          round("medicine", "💊", "Knowing a protein's shape helps scientists design medicines that fit it.", check("How might AI help medicine?", "Shapes → designs.", ["Speed up early steps of finding new medicines", "Right. Medicines still need years of testing."], ["Make medicine testing unnecessary", "Medicines must still be tested for safety."])),
-          round("wrong", "🧪", "An AI prediction turns out wrong when tested in a lab.", check("What does that show?", "Why test?", ["Why lab testing still matters", "Right."], ["AI is useless", "Most predictions help a lot; testing catches the misses."])),
-          round("share", "🌍", "AlphaFold's predictions were shared freely.", check("Why does that matter?", "Who can use them?", ["Scientists everywhere can use them, not just rich labs", "Right."], ["It doesn't", "Free sharing helps science worldwide."])),
+          round("speed", "⏱️", "Before AlphaFold, finding one protein's shape could take a lab months or years.", check("What changed?", "Predictions.", ["They get a likely shape in minutes, then test it", "Skipping months of work on one shape leaves more time for experiments."], ["Nothing much changed about how scientists work", "It changed how fast scientists can start."])),
+          round("medicine", "💊", "Knowing a protein's shape helps scientists design medicines that fit it.", check("How might AI help medicine?", "Shapes → designs.", ["Speed up the early steps of finding medicines", "Right. Medicines still need years of testing."], ["Make testing new medicines on people unnecessary", "Medicines must still be tested for safety."])),
+          round("wrong", "🧪", "An AI prediction turns out wrong when tested in a lab.", check("What does that show?", "Why test?", ["Why testing in a lab still matters", "Even a very good AI misses sometimes, and medicine has to be right."], ["That AI is useless for science", "Most predictions help a lot; testing catches the misses."])),
+          round("share", "🌍", "AlphaFold's predictions were shared freely.", check("Why does that matter?", "Who can use them?", ["Scientists everywhere can use them", "Small labs and poorer countries get the same head start as big ones."], ["It doesn't: only rich labs need them", "Free sharing helps science worldwide."])),
         ],
       },
       takeaways: [
@@ -201,8 +201,8 @@ export const MODULE_22: CourseModuleDef = {
           check(
             "Why should a doctor make the final call, even with good AI?",
             "What does the doctor know?",
-            ["The doctor knows the whole patient and is responsible", "Right."],
-            ["AI is never helpful", "AI can be very helpful as a tool."],
+            ["They know the whole patient and are responsible", "AI sees only the scan. A doctor can ask questions and answer for the choice."],
+            ["Because AI is never helpful with medical problems", "AI can be very helpful as a tool."],
           ),
         ),
         step(
@@ -216,7 +216,7 @@ export const MODULE_22: CourseModuleDef = {
             "A busy doctor approves every AI suggestion without looking. What's the problem?",
             "Is that really a human check?",
             ["The human check isn't really happening", "Right. The doctor has to actually review."],
-            ["No problem, AI is accurate", "Even accurate AI makes some mistakes."],
+            ["There isn't one, because AI is accurate", "Even accurate AI makes some mistakes."],
           ),
         ),
       ],
@@ -225,10 +225,10 @@ export const MODULE_22: CourseModuleDef = {
         kind: "scenario",
         prompt: "Choose the best response in each made-up medical situation.",
         scenes: [
-          scene("flag", "🩻", "AI flags a spot on an X-ray as \"possibly serious\".", "What should happen?", ["The doctor looks closely and decides on next steps", "Right."], ["The patient gets surgery right away based on AI alone", "AI flags; doctors decide."]),
-          scene("miss", "🙈", "AI says a scan looks normal, but the patient describes worrying symptoms.", "What should the doctor do?", ["Take the symptoms seriously and investigate further", "Right. AI can miss things; the whole patient matters."], ["Trust the AI and send them home", "Symptoms matter, even if AI says normal."]),
-          scene("clicks", "🖱️", "A hospital notices doctors approve AI suggestions in 2 seconds each.", "What should the hospital do?", ["Make sure doctors have time to really review, and train them on AI limits", "Right."], ["Remove the doctors to save time", "That removes the safety check."]),
-          scene("explain", "💬", "A patient asks why the AI flagged their scan.", "Best response?", ["The doctor explains what they saw and why they agree or disagree with the AI", "Right. Patients deserve explanations."], ["\"The computer said so.\"", "That's not an explanation."]),
+          scene("flag", "🩻", "AI flags a spot on an X-ray as \"possibly serious\".", "What should happen?", ["The doctor looks closely and decides on next steps", "The AI points to a spot, and a trained person finds out what it is."], ["The patient gets surgery right away based on AI alone", "AI flags; doctors decide."]),
+          scene("miss", "🙈", "AI says a scan looks normal, but the patient describes worrying symptoms.", "What should the doctor do?", ["Take the symptoms seriously and look further", "Right. AI can miss things; the whole patient matters."], ["Trust the AI's answer and send the patient home", "Symptoms matter, even if AI says normal."]),
+          scene("clicks", "🖱️", "A hospital notices doctors approve AI suggestions in 2 seconds each.", "What should the hospital do?", ["Give doctors time to review, and train them on AI", "Two seconds isn't a real review. A human check only works if the human checks."], ["Remove the doctors from this step to save more time", "That removes the safety check."]),
+          scene("explain", "💬", "A patient asks why the AI flagged their scan.", "Best response?", ["Explain what they saw and if they agree with the AI", "Right. Patients deserve explanations."], ["Say, \"The computer said so, and it's usually right.\"", "That's not an explanation."]),
         ],
       },
       takeaways: [
@@ -256,8 +256,8 @@ export const MODULE_22: CourseModuleDef = {
           check(
             "You've had a stomachache for three days. What's the best step?",
             "Who can actually help?",
-            ["Tell a parent or guardian so you can get checked", "Right."],
-            ["Ask a chatbot and follow whatever it says", "A chatbot can't examine you or know your history."],
+            ["Tell a parent or guardian so you can get checked", "Pain that lasts for days needs a person who can examine you."],
+            ["Ask a chatbot and follow whatever it tells you to do", "A chatbot can't examine you or know your history."],
           ),
         ),
         step(
@@ -270,8 +270,8 @@ export const MODULE_22: CourseModuleDef = {
           check(
             "A friend gets badly hurt at the park. What do you do?",
             "Emergency.",
-            ["Get an adult immediately or call 911", "Right."],
-            ["Ask a chatbot what to do", "Emergencies need real help, fast."],
+            ["Get an adult immediately or call 911", "In an emergency, every minute counts, and trained helpers can come to you."],
+            ["Ask a chatbot what you should do first", "Emergencies need real help, fast."],
           ),
         ),
       ],
@@ -280,10 +280,10 @@ export const MODULE_22: CourseModuleDef = {
         kind: "scenario",
         prompt: "Choose the safest next step in each made-up situation.",
         scenes: [
-          scene("vitamin", "🥕", "You're curious what vitamin C does in the body, for a school project.", "Is a chatbot okay here?", ["Yes, for general info, then check a trusted source", "Right. General learning is a fine use."], ["No, never ask about health topics", "General learning is okay; personal medical advice is not."]),
-          scene("rash", "🔴", "You have a rash that's spreading.", "Best step?", ["Tell a parent or guardian, and see a doctor if needed", "Right."], ["Ask a chatbot which cream to buy", "A doctor should look at it."]),
-          scene("sad", "😔", "You've been feeling really down for weeks.", "Best step?", ["Talk to a trusted adult, like a parent, teacher, or school counselor", "Right. You deserve real support."], ["Only talk to a chatbot about it", "Real people can help in ways a chatbot can't."]),
-          scene("breathing", "🚑", "Someone near you suddenly can't breathe.", "Best step?", ["Call 911 and get an adult right away", "Right."], ["Search online first", "Every second counts. Call for help."]),
+          scene("vitamin", "🥕", "You're curious what vitamin C does in the body, for a school project.", "Is a chatbot okay here?", ["Yes, for general info, then check a trusted source", "Right. General learning is a fine use."], ["No, you should never ask about any health topic at all", "General learning is okay; personal medical advice is not."]),
+          scene("rash", "🔴", "You have a rash that's spreading.", "Best step?", ["Tell a parent, and see a doctor if needed", "A rash that's spreading needs someone who can look at it."], ["Ask a chatbot which skin cream you should buy", "A doctor should look at it."]),
+          scene("sad", "😔", "You've been feeling really down for weeks.", "Best step?", ["Talk to an adult you trust, like a parent or counselor", "Right. You deserve real support."], ["Only talk to a chatbot about it, so nobody else finds out", "Real people can help in ways a chatbot can't."]),
+          scene("breathing", "🚑", "Someone near you suddenly can't breathe.", "Best step?", ["Call 911 and get an adult right away", "Trouble breathing is an emergency. A search can wait, and this can't."], ["Search online first to see what it could be", "Every second counts. Call for help."]),
         ],
       },
       takeaways: [

@@ -7,6 +7,7 @@ import { CONSENT_STATEMENT } from "@/core/accounts/notice";
 import { MODULES, type ModuleId } from "@/core/modules/registry";
 import { courseStats, type CourseOutline } from "@/core/course/overview";
 import {
+  emailLinkFailed,
   listChildren,
   callApi,
   recordConsent,
@@ -31,7 +32,7 @@ const panel = "rounded-3xl border-2 border-line bg-surface p-5 sm:p-6";
 export default function ParentArea({ outline }: { outline: CourseOutline }) {
   const account = useAccount();
 
-  if (account.status === "loading") return <div className="h-96" aria-hidden />;
+  if (account.status === "loading") return <p className="h-96 pt-10 text-center text-muted">Loading…</p>;
 
   return (
     <div className="animate-pop mx-auto max-w-2xl space-y-6">
@@ -100,12 +101,21 @@ function EmailStep() {
       <p className="rounded-2xl bg-primary-soft px-4 py-3 font-bold">
         Students: ask a parent or guardian to do this part.
       </p>
+      {emailLinkFailed() && !sent && (
+        <p role="alert" className="rounded-2xl bg-warn-soft px-4 py-3 font-bold text-warn">
+          That email link was already used or is too old. Enter your email and we&apos;ll send a new one.
+        </p>
+      )}
       {sent ? (
         <div className={`${panel} space-y-2`} role="status">
           <h2 className="text-xl font-black">Check your email</h2>
           <p className="font-semibold text-muted">
             We sent a sign-in link to <strong className="text-ink">{email}</strong>. Open it on this device to continue.
+            Can&apos;t find it? Check the spam folder.
           </p>
+          <button onClick={() => setSent(false)} className="font-bold text-primary underline-offset-4 hover:underline">
+            Use a different email
+          </button>
         </div>
       ) : (
         <form onSubmit={submit} className={`${panel} space-y-4`}>
@@ -187,19 +197,32 @@ function ConsentStep({ email }: { email: string }) {
 
 function Dashboard({ email, outline }: { email: string; outline: CourseOutline }) {
   const [children, setChildren] = useState<ChildSummary[] | null>(null);
+  const [failed, setFailed] = useState(false);
   const [created, setCreated] = useState<{ nickname: string; firstName: string | null } | null>(null);
 
-  const reload = useCallback(async () => setChildren(await listChildren()), []);
+  const show = useCallback((list: ChildSummary[] | null) => {
+    if (list) setChildren(list);
+    setFailed(list === null);
+  }, []);
+  const reload = useCallback(async () => show(await listChildren()), [show]);
   useEffect(() => {
     let live = true;
-    void listChildren().then((list) => live && setChildren(list));
+    void listChildren().then((list) => live && show(list));
     return () => {
       live = false;
     };
-  }, []);
+  }, [show]);
 
   return (
     <>
+      {failed && (
+        <div role="alert" className="space-y-3 rounded-2xl bg-warn-soft p-4 font-bold text-warn">
+          <p>We couldn&apos;t load your children&apos;s accounts. They&apos;re still there; this is only a connection problem.</p>
+          <button onClick={() => void reload()} className="btn-secondary rounded-xl px-4 py-2 text-sm font-extrabold">
+            Try again
+          </button>
+        </div>
+      )}
       {children !== null && children.length === 0 && !created && <Steps at={3} />}
 
       {created && (

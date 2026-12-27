@@ -30,9 +30,9 @@ export const MODULE_13: CourseModuleDef = {
           check(
             "How does a diffusion model start making a picture?",
             "Think TV static.",
-            ["From random noise, which it cleans up step by step", "Right."],
+            ["From random noise, cleaned up step by step", "It removes a little noise at a time until a picture that fits the prompt appears."],
             ["By copying one photo from the internet", "It builds a new image from noise, guided by what it learned."],
-            ["By drawing lines like a person", "It removes noise rather than drawing strokes."],
+            ["By drawing lines one at a time, like a person", "It removes noise rather than drawing strokes."],
           ),
         ),
         step(
@@ -46,8 +46,8 @@ export const MODULE_13: CourseModuleDef = {
           check(
             "Why can the same prompt make different pictures?",
             "What's random at the start?",
-            ["Each picture starts from different random noise", "Right."],
-            ["The AI gets bored", "It doesn't get bored; the starting noise changes."],
+            ["Each one starts from different noise", "A new starting point leads to a new picture, even with the same words."],
+            ["The AI gets bored of the first one", "It doesn't get bored; the starting noise changes."],
           ),
         ),
       ],
@@ -65,9 +65,9 @@ export const MODULE_13: CourseModuleDef = {
           ],
         },
         questions: [
-          round("start", "🎲", "Step 0 was pure noise.", check("Where did the picture come from?", "What guided each step?", ["Cleaning up noise step by step, guided by the prompt", "Right."], ["Copied from one photo", "It was built from noise, not copied."])),
-          round("again", "🔁", "You run the same prompt again.", check("What will you probably get?", "The starting noise changes.", ["A different sun-over-sea picture", "Right. New noise, new picture."], ["The exact same picture", "Different starting noise usually means a different picture."])),
-          round("learned", "📚", "The model knows what \"sea\" looks like.", check("How did it learn?", "Training data.", ["From millions of pictures paired with descriptions", "Right. Which raises the question in Lesson 13.5: whose pictures?"], ["It has been to the beach", "It learned from images and captions."])),
+          round("start", "🎲", "Step 0 was pure noise.", check("Where did the picture come from?", "What guided each step?", ["From noise, cleaned up to match the prompt", "The prompt steered every cleanup step toward what you asked for."], ["From one photo that it found and copied", "It was built from noise, not copied."])),
+          round("again", "🔁", "You run the same prompt again.", check("What will you probably get?", "The starting noise changes.", ["A different sun-over-sea picture", "Right. New noise, new picture."], ["The exact same picture as before", "Different starting noise usually means a different picture."])),
+          round("learned", "📚", "The model knows what \"sea\" looks like.", check("How did it learn?", "Training data.", ["From millions of pictures with descriptions", "Right. Which raises the question in Lesson 13.5: whose pictures?"], ["From its own visit to a beach at sunset", "It learned from images and captions."])),
         ],
       },
       takeaways: [
@@ -95,8 +95,8 @@ export const MODULE_13: CourseModuleDef = {
           check(
             "Which prompt gives the AI the most direction?",
             "More details = more steering.",
-            ["\"A cartoon robot reading a book under a tree at sunset\"", "Right. Subject, style, setting, and time of day."],
-            ["\"Robot\"", "One word leaves almost everything up to chance."],
+            ["\"A cartoon robot reading under a tree\"", "Right. Subject, style, setting, and time of day."],
+            ["\"Robot, but make it look really good\"", "That still leaves almost everything up to chance."],
           ),
         ),
         step(
@@ -110,7 +110,7 @@ export const MODULE_13: CourseModuleDef = {
             "You ask for \"exactly 9 birds on a wire\". What might happen?",
             "Exact counts are hard for image AI.",
             ["It might draw a different number of birds", "Right. Counting is a common weak spot."],
-            ["It always gets exact numbers right", "Exact counts often come out wrong."],
+            ["It always gets exact numbers like that right", "Exact counts often come out wrong."],
           ),
         ),
       ],
@@ -152,7 +152,7 @@ export const MODULE_13: CourseModuleDef = {
             "Why is \"count the fingers\" a weak test today?",
             "Do tools stay the same?",
             ["Newer tools often draw hands correctly", "Right. Clues fade as tools improve."],
-            ["Hands were never a problem", "They used to be a common giveaway."],
+            ["Hands were never a problem for AI tools", "They used to be a common giveaway."],
           ),
         ),
         step(
@@ -166,8 +166,8 @@ export const MODULE_13: CourseModuleDef = {
           check(
             "Which strategy will still work years from now?",
             "Which one doesn't depend on AI's mistakes?",
-            ["Checking the source and whether trusted sources confirm it", "Right."],
-            ["Looking for blurry backgrounds", "That depends on the AI making mistakes, which it does less over time."],
+            ["Checking if trusted sources confirm it", "It doesn't matter how good fakes get if you check who else is reporting it."],
+            ["Looking closely for a blurry background", "That depends on the AI making mistakes, which it does less over time."],
           ),
         ),
       ],
@@ -176,11 +176,11 @@ export const MODULE_13: CourseModuleDef = {
         kind: "predict",
         prompt: "Predict whether each way of spotting AI images will keep working as tools improve.",
         rounds: [
-          round("fingers", "✋", "Counting fingers on hands.", check("Will it keep working?", "Tools keep fixing mistakes.", ["Probably not; newer tools fix this", "Right."], ["Yes, forever", "This clue is already fading."])),
-          round("source", "🧭", "Finding out who first posted the image.", check("Will it keep working?", "It's about the source, not the pixels.", ["Yes, it doesn't depend on AI mistakes", "Right."], ["No", "Checking the source works no matter how good the AI gets."])),
+          round("fingers", "✋", "Counting fingers on hands.", check("Will it keep working?", "Tools keep fixing mistakes.", ["Probably not; newer tools fix this", "AI companies fix the mistakes people notice, so this clue keeps fading."], ["Yes, AI will always make this mistake", "This clue is already fading."])),
+          round("source", "🧭", "Finding out who first posted the image.", check("Will it keep working?", "It's about the source, not the pixels.", ["Yes, it doesn't depend on AI mistakes", "Who posted it and where it came from matter no matter how real it looks."], ["No, newer AI tools will get past this", "Checking the source works no matter how good the AI gets."])),
           round("text", "🔤", "Looking for jumbled letters on signs in the picture.", check("Will it keep working?", "Newer tools write text better.", ["Probably less and less", "Right. Text in images is improving."], ["Yes, AI can never write text", "Newer tools write text much better."])),
-          round("confirm", "📰", "Checking whether trusted news sources show the same event.", check("Will it keep working?", "Independent confirmation.", ["Yes, a lasting strategy", "Right."], ["No", "Independent confirmation stays useful."])),
-          round("label", "🏷️", "Looking for an \"AI-generated\" label.", check("Is a missing label proof it's real?", "Do all tools add labels?", ["No. Not all tools add labels, and labels can be removed", "Right. A label helps; no label proves nothing."], ["Yes, no label means real", "Labels are missing on lots of AI images."])),
+          round("confirm", "📰", "Checking whether trusted news sources show the same event.", check("Will it keep working?", "Independent confirmation.", ["Yes, it's a lasting strategy", "If several trusted sources agree, one fake picture can't fool you."], ["No, it'll stop working soon", "Independent confirmation stays useful."])),
+          round("label", "🏷️", "Looking for an \"AI-generated\" label.", check("Is a missing label proof it's real?", "Do all tools add labels?", ["No. Labels can be missing or removed", "Right. A label helps; no label proves nothing."], ["Yes. A picture with no label is always real", "Labels are missing on lots of AI images."])),
         ],
       },
       takeaways: [
@@ -208,8 +208,8 @@ export const MODULE_13: CourseModuleDef = {
           check(
             "Which is a helpful use of AI voice tools?",
             "Who benefits?",
-            ["Reading web pages aloud for people who can't see the screen", "Right. Text-to-speech is a big accessibility help."],
-            ["Copying a classmate's voice to prank-call someone", "That's harmful and can be a scam."],
+            ["Reading web pages aloud for blind people", "Right. Text-to-speech is a big accessibility help."],
+            ["Copying a classmate's voice for a prank call", "That's harmful and can be a scam."],
           ),
         ),
         step(
@@ -223,8 +223,8 @@ export const MODULE_13: CourseModuleDef = {
           check(
             "Is it okay to make an AI copy of a famous singer's voice and post songs as if they sang them?",
             "Did the singer agree?",
-            ["No, not without their permission. It can mislead fans and hurt the artist", "Right."],
-            ["Yes, AI makes it fair game", "Using someone's voice without permission can harm them."],
+            ["No, not without permission. It can mislead fans", "A voice belongs to a person, so they should get to say how it's used."],
+            ["Yes. Once a song is out, AI makes it fair game", "Using someone's voice without permission can harm them."],
           ),
         ),
       ],
@@ -265,8 +265,8 @@ export const MODULE_13: CourseModuleDef = {
           check(
             "Why are some artists upset about AI image tools?",
             "What was used to train them?",
-            ["Their work was used for training without being asked, credited, or paid", "Right. That's a big part of the debate."],
-            ["AI tools can't make pictures", "They can, and that's partly why it matters."],
+            ["Their work was used without asking or paying", "Right. That's a big part of the debate."],
+            ["AI tools can't make any pictures of their own", "They can, and that's partly why it matters."],
           ),
         ),
         step(
@@ -280,8 +280,8 @@ export const MODULE_13: CourseModuleDef = {
           check(
             "What's a fair way to approach this debate?",
             "Think about listening.",
-            ["Understand each side's concerns before forming your view", "Right."],
-            ["Decide quickly and ignore other views", "Real debates need listening."],
+            ["Understand each side before forming your view", "You can disagree with someone and still understand what worries them."],
+            ["Decide quickly and ignore the other views", "Real debates need listening."],
           ),
         ),
       ],
@@ -290,10 +290,10 @@ export const MODULE_13: CourseModuleDef = {
         kind: "scenario",
         prompt: "These situations are made up. Choose the most thoughtful response.",
         scenes: [
-          scene("style", "🎨", "An app lets you make pictures \"in the style of\" a living artist, who says it hurts her business.", "What's the most thoughtful response?", ["Take her concern seriously: support credit, permission, or opt-out options", "Right. Living artists' work and income are affected."], ["Her opinion doesn't matter; it's just style", "Her concerns about her work and income are real."]),
-          scene("contest", "🏆", "A student enters an AI-made picture in an art contest without saying AI made it.", "What should happen?", ["The student should say AI was used, following the contest's rules", "Right. Honesty about how work was made matters."], ["Nothing, nobody can tell", "Being honest matters even if no one can tell."]),
-          scene("credit", "🖌️", "You use an AI image tool for a school poster.", "What's a good practice?", ["Note that the image was AI-made, and check your school's rules", "Right. Honest labeling is a good habit."], ["Sign your name as the artist", "You didn't draw it, so that wouldn't be honest."]),
-          scene("debate", "💬", "In a class debate, someone says, \"AI art is just like a camera; a new tool.\"", "What's the best reply?", ["\"Good point. Cameras didn't need millions of artworks to learn from, though. How should artists be treated?\"", "Right. Engage with the idea and add a key difference."], ["\"That's dumb.\"", "Debates go better with reasons, not insults."]),
+          scene("style", "🎨", "An app lets you make pictures \"in the style of\" a living artist, who says it hurts her business.", "What's the most thoughtful response?", ["Take it seriously: credit and permission matter", "Right. Living artists' work and income are affected."], ["Tell her it doesn't matter, because it's just style", "Her concerns about her work and income are real."]),
+          scene("contest", "🏆", "A student enters an AI-made picture in an art contest without saying AI made it.", "What should happen?", ["The student should say that AI was used", "Right. Honesty about how work was made matters."], ["Nothing, because nobody can tell anyway", "Being honest matters even if no one can tell."]),
+          scene("credit", "🖌️", "You use an AI image tool for a school poster.", "What's a good practice?", ["Note that it's AI-made, and check school rules", "Right. Honest labeling is a good habit."], ["Sign your own name on it as the artist", "You didn't draw it, so that wouldn't be honest."]),
+          scene("debate", "💬", "In a class debate, someone says, \"AI art is just like a camera; a new tool.\"", "What's the best reply?", ["\"Good point. Cameras didn't learn from art, though.\"", "Right. Engage with the idea and add a key difference."], ["\"That's dumb. Cameras have nothing to do with this.\"", "Debates go better with reasons, not insults."]),
         ],
       },
       takeaways: [

@@ -31,9 +31,9 @@ export const MODULE_7: CourseModuleDef = {
           check(
             "Why keep the test set hidden during training?",
             "What would happen if the AI had already seen the test answers?",
-            ["So the test shows how the AI does on new examples", "Right. That's the only way to know if it learned instead of memorized."],
-            ["To save computer memory", "It's not about memory. It's about a fair test."],
-            ["Test sets aren't really needed", "Without one, you can't tell if the AI really works."],
+            ["To see how it does on new examples", "Right. That's the only way to know if it learned instead of memorized."],
+            ["To save memory on the computer", "It's not about memory. It's about a fair test."],
+            ["It's just a habit: test sets aren't needed", "Without one, you can't tell if the AI really works."],
           ),
         ),
         step(
@@ -46,8 +46,8 @@ export const MODULE_7: CourseModuleDef = {
           check(
             "A dog-detector scored 99% on a test set of perfect studio photos. Will it be 99% on kids' phone photos?",
             "Do studio photos look like phone photos?",
-            ["Probably not, because the test didn't look like real use", "Right. A score only means something if the test matches real life."],
-            ["Yes, 99% is 99%", "The score only applies to photos like the test photos."],
+            ["Probably not: the test didn't look like real use", "Right. A score only means something if the test matches real life."],
+            ["Yes, because 99% on a test is 99% everywhere else", "The score only applies to photos like the test photos."],
           ),
         ),
       ],
@@ -64,7 +64,7 @@ export const MODULE_7: CourseModuleDef = {
               "Can you trust the 100%?",
               "Has it seen these photos before?",
               ["No. It may have just memorized them", "Right. Testing on training data tells you almost nothing."],
-              ["Yes, 100% means it's perfect", "It already saw these exact photos."],
+              ["Yes, 100% means it's perfect at this", "It already saw these exact photos."],
             ),
           ),
           round(
@@ -74,8 +74,8 @@ export const MODULE_7: CourseModuleDef = {
             check(
               "Can you trust the 88%?",
               "Were these photos new to the AI?",
-              ["Yes, more than the 100%, because these were new photos", "Right. A lower score on a fair test is more honest."],
-              ["No, it should be 100%", "No real AI is perfect. 88% on new data is a real result."],
+              ["Yes, more than the 100%: these photos were new", "Right. A lower score on a fair test is more honest."],
+              ["No, a good AI should always be scoring 100%", "No real AI is perfect. 88% on new data is a real result."],
             ),
           ),
           round(
@@ -85,8 +85,8 @@ export const MODULE_7: CourseModuleDef = {
             check(
               "What's the problem?",
               "Did the test set stay a surprise?",
-              ["They tuned the AI to that test, so the score is too optimistic", "Right. If you peek too often, the test stops being new. Teams keep a final test set for the very end."],
-              ["No problem, more testing is always better", "Tuning to one test set makes it less trustworthy."],
+              ["They tuned it to that test, so the score is too high", "Right. If you peek too often, the test stops being new. Teams keep a final test set for the very end."],
+              ["There's no problem, because more testing is always better", "Tuning to one test set makes it less trustworthy."],
             ),
           ),
           round(
@@ -128,8 +128,8 @@ export const MODULE_7: CourseModuleDef = {
             "Training score 100%, test score 55%. What happened?",
             "Great on old examples, bad on new ones.",
             ["It memorized instead of learning (overfitting)", "Right. The big gap is the giveaway."],
-            ["It learned perfectly", "If it had learned the pattern, it would do well on new examples too."],
-            ["The test set was broken", "A gap like this usually means overfitting."],
+            ["It learned perfectly, and the 100% proves that", "If it had learned the pattern, it would do well on new examples too."],
+            ["The test set was broken, so the 55% is wrong", "A gap like this usually means overfitting."],
           ),
         ),
         step(
@@ -184,8 +184,8 @@ export const MODULE_7: CourseModuleDef = {
               "What happened?",
               "With two choices, what score would random guessing get?",
               ["It learned nothing, it's guessing", "Right. 50% with two choices is coin-flip guessing."],
-              ["It memorized", "It didn't even do well on training data."],
-              ["It learned the pattern", "Random guessing would get about the same."],
+              ["It memorized every example", "It didn't even do well on training data."],
+              ["It learned the pattern well", "Random guessing would get about the same."],
             ),
           ),
           round(
@@ -304,9 +304,9 @@ export const MODULE_7: CourseModuleDef = {
           check(
             "If you lower the threshold, what happens?",
             "A lower bar flags more things.",
-            ["More things get flagged: fewer misses, more false alarms", "Right. That's the trade-off."],
-            ["Fewer things get flagged", "A lower threshold flags more."],
-            ["Nothing changes", "The threshold controls what gets flagged."],
+            ["More gets flagged: fewer misses, more false alarms", "Right. That's the trade-off."],
+            ["Less gets flagged, so real spam slips through more often", "A lower threshold flags more."],
+            ["Nothing changes, because the AI itself stays the same", "The threshold controls what gets flagged."],
           ),
         ),
       ],
@@ -333,8 +333,8 @@ export const MODULE_7: CourseModuleDef = {
             check(
               "What was the cost?",
               "Look at the real emails.",
-              ["15 real emails were wrongly sent to spam", "Right. A low threshold means more false alarms."],
-              ["No cost at all", "Check the real emails flagged."],
+              ["15 real emails went to spam", "Right. A low threshold means more false alarms."],
+              ["There wasn't any cost at all", "Check the real emails flagged."],
             ),
           ),
           round(
@@ -345,7 +345,7 @@ export const MODULE_7: CourseModuleDef = {
               "What was the cost?",
               "Look at the spam caught.",
               ["Half the spam got through", "Right. A high threshold means more misses."],
-              ["No cost at all", "Only 10 of 20 spam emails were caught."],
+              ["There wasn't any cost at all", "Only 10 of 20 spam emails were caught."],
             ),
           ),
           round(
@@ -355,8 +355,8 @@ export const MODULE_7: CourseModuleDef = {
             check(
               "Which threshold fits best?",
               "Which mistake is worse here?",
-              ["A higher one, like 70–90%, to avoid false alarms", "Right. Missing a teacher's email is worse than seeing some spam."],
-              ["30%, to catch every spam", "That would send 15 real emails to spam."],
+              ["A higher one, like 70–90%", "Right. Missing a teacher's email is worse than seeing some spam."],
+              ["A low one, like 30%, to catch every spam", "That would send 15 real emails to spam."],
             ),
           ),
         ],
@@ -401,8 +401,8 @@ export const MODULE_7: CourseModuleDef = {
           check(
             "Training score keeps going up, but test score starts going down. What should you do?",
             "Which score shows real learning?",
-            ["Stop training, because it's starting to memorize", "Right. The test score is the one that matters."],
-            ["Keep going, training score is up", "Rising training score with falling test score means memorizing."],
+            ["Stop training: it's starting to memorize", "Right. The test score is the one that matters."],
+            ["Keep going, because the training score is up", "Rising training score with falling test score means memorizing."],
           ),
         ),
       ],
@@ -452,7 +452,7 @@ export const MODULE_7: CourseModuleDef = {
               "What does that gap mean?",
               "Remember Lesson 7.2.",
               ["Overfitting: it memorized its examples", "Right. Big gap = memorizing."],
-              ["It's the best model yet", "The test score went down."],
+              ["It's the best model yet, because 100% is perfect", "The test score went down."],
             ),
           ),
         ],

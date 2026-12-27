@@ -28,8 +28,8 @@ export const MODULE_26: CourseModuleDef = {
           check(
             "Why break a project into steps before asking AI?",
             "Who stays in charge?",
-            ["You know exactly what help you need, and you stay in charge", "Right."],
-            ["So AI can do all the steps", "The point is that you lead."],
+            ["You know what help you need and stay in charge", "A small, clear step is easy to check, and you decide what comes next."],
+            ["So that the AI can do every one of the steps for you", "The point is that you lead."],
           ),
         ),
         step(
@@ -52,10 +52,10 @@ export const MODULE_26: CourseModuleDef = {
         kind: "predict",
         prompt: "Plan a project: \"Which paper airplane design flies farthest?\" Choose the best answer for each step.",
         rounds: [
-          round("first", "1️⃣", "Step 1 of your plan.", check("What comes first?", "Before building…", ["Decide your question and what you'll measure", "Right. Everything builds on this."], ["Write the conclusion", "You can't conclude before testing."])),
-          round("ai", "💡", "You want a few airplane designs to try.", check("Good use of AI?", "Brainstorming.", ["Yes, ask for a few design ideas, then choose", "Right. A good brainstorming use."], ["No, AI can never help", "Brainstorming is a good use."])),
-          round("data", "📏", "Measuring how far each plane flies.", check("Who does it?", "Real-world data.", ["You, by actually throwing and measuring", "Right. Your data is what makes it science."], ["AI makes up some numbers", "Made-up data isn't science, and it isn't honest."])),
-          round("conclusion", "✍️", "Explaining why one design flew farthest.", check("Best approach?", "Your thinking.", ["Write it yourself, then maybe ask AI for feedback", "Right."], ["Have AI write it", "The conclusion is your thinking."])),
+          round("first", "1️⃣", "Step 1 of your plan.", check("What comes first?", "Before building…", ["Decide your question and what to measure", "Right. Everything builds on this."], ["Write the conclusion, so you know the goal", "You can't conclude before testing."])),
+          round("ai", "💡", "You want a few airplane designs to try.", check("Good use of AI?", "Brainstorming.", ["Yes, ask for a few ideas, then choose", "Right. A good brainstorming use."], ["No, AI can't ever help with a design", "Brainstorming is a good use."])),
+          round("data", "📏", "Measuring how far each plane flies.", check("Who does it?", "Real-world data.", ["You, by actually throwing and measuring", "Right. Your data is what makes it science."], ["AI, by making up some likely numbers", "Made-up data isn't science, and it isn't honest."])),
+          round("conclusion", "✍️", "Explaining why one design flew farthest.", check("Best approach?", "Your thinking.", ["Write it yourself, then maybe ask AI for feedback", "The conclusion is where you show what you figured out."], ["Have AI write it, then put your own name on it", "The conclusion is your thinking."])),
         ],
       },
       takeaways: [
@@ -83,8 +83,8 @@ export const MODULE_26: CourseModuleDef = {
           check(
             "Why include an example in your request?",
             "Patterns.",
-            ["The AI follows the pattern of your example", "Right."],
-            ["Examples confuse AI", "Examples usually help a lot."],
+            ["The AI follows your example's pattern", "One good example can explain more than a long description."],
+            ["You shouldn't: examples confuse the AI", "Examples usually help a lot."],
           ),
         ),
         step(
@@ -97,8 +97,8 @@ export const MODULE_26: CourseModuleDef = {
           check(
             "Your example quiz question has a spelling mistake. What might happen?",
             "It copies patterns.",
-            ["The AI might copy the mistake style", "Right. Check your examples."],
-            ["The AI always fixes it", "It might copy it instead."],
+            ["The AI might copy that kind of mistake", "Right. Check your examples."],
+            ["The AI always notices and fixes it", "It might copy it instead."],
           ),
         ),
       ],
@@ -107,10 +107,10 @@ export const MODULE_26: CourseModuleDef = {
         kind: "predict",
         prompt: "Predict how examples change what an AI gives you.",
         rounds: [
-          round("format", "📋", "You ask for vocabulary flashcards and show one example: \"Word: brave. Meaning: not afraid. Sentence: The brave kid spoke up.\"", check("What will the flashcards look like?", "It follows patterns.", ["Word, meaning, and sentence, like your example", "Right."], ["Random formats", "It follows your example's format."])),
-          round("level", "🎒", "Your example uses simple words for 6th graders.", check("What level will the answers be?", "Same pattern.", ["Similar, simple level", "Right."], ["College level", "It follows your example's level."])),
-          round("mistake", "❌", "Your example says \"Meaning: brave means scared.\"", check("What might happen?", "Bad examples.", ["Other cards might have wrong meanings too, so fix the example", "Right."], ["Everything will be perfect anyway", "Mistakes in examples can spread."])),
-          round("none", "🤷", "You ask \"Make flashcards\" with no example.", check("What happens?", "No pattern to follow.", ["You get whatever format the AI picks", "Right."], ["Exactly the format you wanted", "Without an example, it has to guess."])),
+          round("format", "📋", "You ask for vocabulary flashcards and show one example: \"Word: brave. Meaning: not afraid. Sentence: The brave kid spoke up.\"", check("What will the flashcards look like?", "It follows patterns.", ["Word, meaning, and sentence, like yours", "It copies the format you showed, piece by piece."], ["A different random format on every card", "It follows your example's format."])),
+          round("level", "🎒", "Your example uses simple words for 6th graders.", check("What level will the answers be?", "Same pattern.", ["A similar, simple level", "It matches your word choice as well as your format."], ["College level, with big words", "It follows your example's level."])),
+          round("mistake", "❌", "Your example says \"Meaning: brave means scared.\"", check("What might happen?", "Bad examples.", ["Other cards may be wrong too, so fix the example", "AI copies mistakes just as easily as it copies good patterns."], ["Everything will be perfect anyway, since AI knows words", "Mistakes in examples can spread."])),
+          round("none", "🤷", "You ask \"Make flashcards\" with no example.", check("What happens?", "No pattern to follow.", ["You get whatever format the AI picks", "With nothing to copy, the AI has to guess what you had in mind."], ["You get exactly the format you wanted", "Without an example, it has to guess."])),
         ],
       },
       takeaways: [
@@ -137,8 +137,8 @@ export const MODULE_26: CourseModuleDef = {
           check(
             "Why check each step, not just the final answer?",
             "Chains.",
-            ["One wrong step can make the whole answer wrong", "Right."],
-            ["Steps don't matter", "Every step matters."],
+            ["One wrong step can make the answer wrong", "Later steps are built on earlier ones, so a mistake gets carried along."],
+            ["You don't need to: only the answer matters", "Every step matters."],
           ),
         ),
         step(
@@ -151,8 +151,8 @@ export const MODULE_26: CourseModuleDef = {
           check(
             "\"All cats like fish. My pet likes fish. So my pet is a cat.\" What's wrong?",
             "Do only cats like fish?",
-            ["The conclusion doesn't follow: other animals like fish too", "Right. And not all cats like fish anyway!"],
-            ["Nothing, it's correct", "Liking fish doesn't prove it's a cat."],
+            ["It doesn't follow: other animals like fish too", "Right. And not all cats like fish anyway!"],
+            ["Nothing's wrong: both facts lead to that answer", "Liking fish doesn't prove it's a cat."],
           ),
         ),
       ],
@@ -208,8 +208,8 @@ export const MODULE_26: CourseModuleDef = {
           check(
             "Which is a time NOT to use AI?",
             "Practice.",
-            ["When the assignment is to practice the skill yourself", "Right."],
-            ["Brainstorming ideas for a fun story", "That's a fine use."],
+            ["When the assignment is to practice the skill", "If AI does the practice, AI gets the practice and you don't."],
+            ["When you want ideas for a fun story to write", "That's a fine use."],
           ),
         ),
         step(
@@ -222,8 +222,8 @@ export const MODULE_26: CourseModuleDef = {
           check(
             "Why write an apology to a friend yourself?",
             "What does it show?",
-            ["Your own words show you really mean it", "Right."],
-            ["AI writes better apologies", "Real apologies come from you."],
+            ["Your own words show you really mean it", "An apology is about how you feel, and only you know that."],
+            ["You shouldn't: AI writes much better ones", "Real apologies come from you."],
           ),
         ),
       ],
@@ -268,8 +268,8 @@ export const MODULE_26: CourseModuleDef = {
           check(
             "What does \"together\" usually look like?",
             "Who leads?",
-            ["You lead, AI helps, and you check the result", "Right."],
-            ["AI leads, you watch", "You should stay in charge."],
+            ["You lead, AI helps, and you check the result", "You choose the goal and catch the mistakes. AI speeds up the middle."],
+            ["AI leads, and you watch to see how it turns out", "You should stay in charge."],
           ),
         ),
         step(
@@ -282,7 +282,7 @@ export const MODULE_26: CourseModuleDef = {
           check(
             "What's the most important part of using AI well?",
             "Who decides?",
-            ["Your own judgment", "Right."],
+            ["Your own judgment", "The AI can suggest things, but only you know what's right and fair here."],
             ["Having the newest AI", "Judgment matters more than the tool."],
           ),
         ),

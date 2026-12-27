@@ -54,8 +54,8 @@ export const MODULE_11: CourseModuleDef = {
           check(
             "Is an artificial neuron the same as a brain cell?",
             "One is biology, one is math.",
-            ["No. It's simple math, loosely inspired by brain cells", "Right."],
-            ["Yes, exactly the same", "Real neurons are much more complex."],
+            ["No. It's simple math, loosely inspired by one", "It multiplies and adds numbers. A brain cell is alive and far more complex."],
+            ["Yes, it's exactly the same, just inside a computer", "Real neurons are much more complex."],
           ),
         ),
       ],
@@ -82,9 +82,9 @@ export const MODULE_11: CourseModuleDef = {
           ],
         },
         questions: [
-          round("weights", "⚖️", "One setting that works: homework +2, sunny +1, friends +1, threshold 3.", check("Why does homework need the biggest weight?", "Which input is required every time?", ["Without it, the total can never reach 3", "Right. Sunny + friends is only 2, so homework is required."], ["Homework is the most fun", "It's about the math: it has to be big enough to be required."])),
+          round("weights", "⚖️", "One setting that works: homework +2, sunny +1, friends +1, threshold 3.", check("Why does homework need the biggest weight?", "Which input is required every time?", ["Without it, the total can never reach 3", "Right. Sunny + friends is only 2, so homework is required."], ["Homework is the most fun of the three inputs", "It's about the math: it has to be big enough to be required."])),
           round("total", "➕", "With those weights, it's sunny and homework is done, but friends aren't free.", check("What's the total, and the answer?", "2 + 1 = ?", ["3, so yes", "Right. 3 reaches the threshold."], ["2, so no", "Homework (2) + sunny (1) = 3."])),
-          round("learn", "🤖", "You set the weights by hand.", check("How does a real neural network get its weights?", "Hint: training.", ["It adjusts them automatically during training, from examples", "Right. You just did by hand what training does automatically."], ["A person sets every weight by hand", "Big networks have billions of weights; training sets them."])),
+          round("learn", "🤖", "You set the weights by hand.", check("How does a real neural network get its weights?", "Hint: training.", ["It adjusts them during training, from examples", "Right. You just did by hand what training does automatically."], ["A person sets every one of its weights by hand", "Big networks have billions of weights; training sets them."])),
         ],
       },
       takeaways: [
@@ -113,8 +113,8 @@ export const MODULE_11: CourseModuleDef = {
             "Which input should get a negative weight for \"Is this snack healthy?\"",
             "Which one pushes toward no?",
             ["Lots of added sugar", "Right. Added sugar should pull the score toward \"not healthy\"."],
-            ["Has vegetables", "Vegetables should push toward yes."],
-            ["Has fiber", "Fiber is a plus."],
+            ["Has some vegetables", "Vegetables should push toward yes."],
+            ["Has plenty of fiber", "Fiber is a plus."],
           ),
         ),
         step(
@@ -128,8 +128,8 @@ export const MODULE_11: CourseModuleDef = {
           check(
             "A neuron says \"yes\" to a mushy banana, but it should say \"no\". What do you change?",
             "Which input should pull it toward no?",
-            ["Make the weight for \"mushy\" more negative", "Right. That pulls the total down for mushy bananas."],
-            ["Make \"mushy\" more positive", "That would push even harder toward yes."],
+            ["Make the \"mushy\" weight more negative", "Right. That pulls the total down for mushy bananas."],
+            ["Make the \"mushy\" weight more positive", "That would push even harder toward yes."],
           ),
         ),
       ],
@@ -156,9 +156,9 @@ export const MODULE_11: CourseModuleDef = {
           ],
         },
         questions: [
-          round("mushy", "🫠", "A setting that works: yellow +2, spots 0, mushy −2.", check("Why does mushy need −2?", "Yellow (+2) + mushy (?) must stay under 2.", ["So yellow + mushy = 0, which is below the threshold", "Right. The negative weight cancels out yellow."], ["Because mushy bananas are yellow", "It's about pulling the total below the threshold."])),
-          round("spots", "🟤", "Spots got a weight of 0.", check("What does a weight of 0 mean?", "Does it change the total?", ["That input doesn't matter to the decision", "Right. Zero weight means ignored."], ["That input is the most important", "Zero means it adds nothing."])),
-          round("start", "🔁", "The neuron started with every weight at +1.", check("What was wrong at the start?", "Try yellow + mushy with all weights +1.", ["It said yes to yellow mushy bananas", "Right: 1 + 1 = 2, reaching the threshold."], ["Nothing, it was perfect", "Check the mushy examples with +1 weights."])),
+          round("mushy", "🫠", "A setting that works: yellow +2, spots 0, mushy −2.", check("Why does mushy need −2?", "Yellow (+2) + mushy (?) must stay under 2.", ["So yellow + mushy = 0, below the threshold", "Right. The negative weight cancels out yellow."], ["Because mushy bananas are always yellow, too", "It's about pulling the total below the threshold."])),
+          round("spots", "🟤", "Spots got a weight of 0.", check("What does a weight of 0 mean?", "Does it change the total?", ["That input doesn't matter to the decision", "Right. Zero weight means ignored."], ["That input is the most important one of all", "Zero means it adds nothing."])),
+          round("start", "🔁", "The neuron started with every weight at +1.", check("What was wrong at the start?", "Try yellow + mushy with all weights +1.", ["It said yes to yellow mushy bananas", "Right: 1 + 1 = 2, reaching the threshold."], ["Nothing, it was perfect from the start", "Check the mushy examples with +1 weights."])),
         ],
       },
       takeaways: [
@@ -186,7 +186,7 @@ export const MODULE_11: CourseModuleDef = {
           check(
             "What does \"deep\" mean in deep learning?",
             "Deep = many…",
-            ["The network has many layers", "Right."],
+            ["The network has many layers", "Each layer builds on the one before it, from simple edges up to whole objects."],
             ["The AI thinks deep thoughts", "It just means many layers of neurons."],
             ["It works underwater", "Ha! No, it's about layers."],
           ),
@@ -244,7 +244,7 @@ export const MODULE_11: CourseModuleDef = {
           check(
             "What is the goal of training a network?",
             "Error = how wrong it is.",
-            ["Make the error as small as possible", "Right."],
+            ["Make the error as small as possible", "Every small change to the weights is meant to make the next guess a bit less wrong."],
             ["Make the error as big as possible", "Big error means lots of mistakes."],
           ),
         ),
@@ -259,8 +259,8 @@ export const MODULE_11: CourseModuleDef = {
           check(
             "Why take small steps instead of giant leaps?",
             "What if you jump too far?",
-            ["Giant leaps can jump right over the lowest point", "Right. Small steps get you down safely."],
-            ["Small steps are always slower and worse", "Too-big steps can overshoot the bottom."],
+            ["Giant leaps can jump over the lowest point", "Right. Small steps get you down safely."],
+            ["Small steps always get to the bottom sooner", "Too-big steps can overshoot the bottom."],
           ),
         ),
       ],
@@ -279,9 +279,9 @@ export const MODULE_11: CourseModuleDef = {
           ],
         },
         questions: [
-          round("direction", "🧭", "At each step, the network moved downhill.", check("What does downhill mean here?", "What's on the up-down axis?", ["The direction that lowers the error", "Right. Lower on the hill = fewer mistakes."], ["Toward the biggest weights", "Downhill means less error, not bigger weights."])),
-          round("big", "↔️", "In the last frame, the steps were too big.", check("What went wrong?", "Where did the ball end up?", ["It bounced over the bottom and never settled", "Right. Step size matters."], ["It reached the bottom faster", "It overshot instead."])),
-          round("repeat", "🔁", "Real networks have billions of weights.", check("How does training handle that?", "One step at a time.", ["It takes small downhill steps for all of them, millions of times", "Right. Lots of tiny adjustments add up."], ["A person adjusts each one", "That would be impossible by hand."])),
+          round("direction", "🧭", "At each step, the network moved downhill.", check("What does downhill mean here?", "What's on the up-down axis?", ["The direction that lowers the error", "Right. Lower on the hill = fewer mistakes."], ["The direction of the biggest weights", "Downhill means less error, not bigger weights."])),
+          round("big", "↔️", "In the last frame, the steps were too big.", check("What went wrong?", "Where did the ball end up?", ["It bounced over the bottom, never settling", "Right. Step size matters."], ["It reached the bottom faster than before", "It overshot instead."])),
+          round("repeat", "🔁", "Real networks have billions of weights.", check("How does training handle that?", "One step at a time.", ["Small downhill steps for all of them, many times", "Right. Lots of tiny adjustments add up."], ["A person looks at each weight and adjusts it", "That would be impossible by hand."])),
         ],
       },
       takeaways: [
@@ -309,8 +309,8 @@ export const MODULE_11: CourseModuleDef = {
           check(
             "Why are big neural networks called black boxes?",
             "Can you read billions of weights?",
-            ["It's very hard to tell exactly why they make a decision", "Right."],
-            ["They are painted black", "It's about being hard to see inside, not color."],
+            ["It's hard to tell why they decide something", "The answer comes from billions of numbers, and no single one explains it."],
+            ["The computers they run on are painted black", "It's about being hard to see inside, not color."],
           ),
         ),
         step(
@@ -324,8 +324,8 @@ export const MODULE_11: CourseModuleDef = {
           check(
             "When is an explanation most important?",
             "Who could be harmed by an unexplained decision?",
-            ["When the decision affects someone's life, like a loan or a job", "Right. People need to be able to question those."],
-            ["When suggesting a song", "Low stakes. An explanation is nice but not essential."],
+            ["When it affects someone's life, like a loan", "Right. People need to be able to question those."],
+            ["When an app is suggesting your next song", "Low stakes. An explanation is nice but not essential."],
           ),
         ),
       ],

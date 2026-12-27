@@ -27,7 +27,7 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
         },
         {
           id: "learns",
-          text: "A program that learns from examples to make guesses",
+          text: "A program that learns from examples",
           correct: true,
           feedback: "Yes! Learning from examples is the big idea of this lesson.",
         },
@@ -69,7 +69,7 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
       options: [
         {
           id: "too-many",
-          text: "Cats come in too many colors, shapes, and poses for any list of rules",
+          text: "Cats come in too many colors and shapes",
           correct: true,
           feedback:
             "Right. \"Pointy ears\" fails when a cat faces away. So people show AI thousands of cat photos instead.",
@@ -83,7 +83,7 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
         },
         {
           id: "easy",
-          text: "It isn't hard. Rules work fine for this.",
+          text: "It isn't hard. A few good rules work fine for this.",
           correct: false,
           feedback:
             "Try one: \"fur and four legs.\" That also fits dogs, foxes, and rabbits. Rules break fast on messy real things.",
@@ -128,7 +128,7 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
         },
         {
           id: "self-learn",
-          text: "It will go find other dogs on its own",
+          text: "It will go and find other dogs to learn from on its own",
           correct: false,
           feedback: "AI can't go find new examples by itself. If it's not in the data, it can't learn it.",
         },
@@ -183,7 +183,7 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
       options: [
         {
           id: "trust",
-          text: "Trust it. AI is always right.",
+          text: "Trust it. AI only sounds sure when it's right.",
           correct: false,
           feedback: "AI can sound sure and still be wrong. It's guessing from patterns, not checking facts.",
         },
@@ -261,7 +261,7 @@ export const WHAT_IS_AI_LESSON: readonly LessonStep[] = [
       options: [
         {
           id: "loves",
-          text: "It really loves pizza",
+          text: "It really loves pizza, just like many people do",
           correct: false,
           feedback: "It has never tasted anything. It has no likes or feelings.",
         },

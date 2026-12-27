@@ -29,8 +29,8 @@ export const MODULE_25: CourseModuleDef = {
           check(
             "Why do pictures online need text descriptions?",
             "How does a screen reader work?",
-            ["So screen readers can describe them to people who can't see them", "Right."],
-            ["To make pages load faster", "It's about access, not speed."],
+            ["So screen readers can describe them to people", "A screen reader speaks text out loud, so a picture needs words to be heard."],
+            ["So that the pictures make a page load faster", "It's about access, not speed."],
           ),
         ),
         step(
@@ -43,8 +43,8 @@ export const MODULE_25: CourseModuleDef = {
           check(
             "Which description of a field trip sign is most useful?",
             "What would you need to know?",
-            ["\"A sign that says: Field trip cancelled due to rain.\"", "Right. The message is what matters."],
-            ["\"A white rectangle on a wall.\"", "Accurate, but misses the important part."],
+            ["\"A sign: Field trip cancelled due to rain.\"", "Right. The message is what matters."],
+            ["\"A white rectangle with words on a brick wall.\"", "Accurate, but misses the important part."],
           ),
         ),
       ],
@@ -101,7 +101,7 @@ export const MODULE_25: CourseModuleDef = {
             "Who do live captions help most?",
             "Captions turn speech into text.",
             ["Deaf and hard-of-hearing people", "Right. (They also help in noisy places!)"],
-            ["People who can't see", "They'd need audio, not text."],
+            ["People who can't see the screen", "They'd need audio, not text."],
           ),
         ),
         step(
@@ -114,8 +114,8 @@ export const MODULE_25: CourseModuleDef = {
           check(
             "What's the \"curb cut effect\"?",
             "Ramps help more than one group.",
-            ["Features made for some people end up helping many", "Right."],
-            ["Curbs are bad", "It's about features that help everyone."],
+            ["Features made for some end up helping many", "Ramps built for wheelchairs also help strollers, carts, and suitcases."],
+            ["Curbs are bad and cities should remove them", "It's about features that help everyone."],
           ),
         ),
       ],
@@ -242,7 +242,7 @@ export const MODULE_25: CourseModuleDef = {
           check(
             "Testers say a feature is confusing. What should the team do?",
             "Listen and…",
-            ["Change the design to fix it", "Right."],
+            ["Change the design to fix it", "Asking for feedback only helps if something changes because of it."],
             ["Keep it, the team likes it", "Users' feedback should change the design."],
           ),
         ),
@@ -252,10 +252,10 @@ export const MODULE_25: CourseModuleDef = {
         kind: "scenario",
         prompt: "Choose the best design approach in each made-up project.",
         scenes: [
-          scene("captions", "💬", "A company builds a captioning tool for Deaf students.", "Best approach?", ["Work with Deaf students and teachers from the start", "Right."], ["Build it alone, then announce it", "Without users, they may miss what's needed."]),
-          scene("wheelchair", "♿", "A city plans an AI route app for wheelchair users.", "Best approach?", ["Ask wheelchair users which obstacles matter most, and test routes with them", "Right."], ["Use regular walking routes", "Stairs and curbs make many walking routes impossible."]),
-          scene("feedback", "🗣️", "Testers with low vision say the buttons are too small.", "What should the team do?", ["Make the buttons bigger and test again", "Right."], ["Say they'll get used to it", "Listen and fix it."]),
-          scene("elder", "👵", "A team designs a voice assistant for older adults.", "Best approach?", ["Include older adults in testing, with different hearing and tech experience", "Right."], ["Test only with young engineers", "They're not the users."]),
+          scene("captions", "💬", "A company builds a captioning tool for Deaf students.", "Best approach?", ["Work with Deaf students from the start", "They know what makes captions useful, and they'll spot problems early."], ["Build it alone, then announce it to them", "Without users, they may miss what's needed."]),
+          scene("wheelchair", "♿", "A city plans an AI route app for wheelchair users.", "Best approach?", ["Ask wheelchair users what matters, and test with them", "They know about broken ramps and steep hills that a map doesn't show."], ["Use regular walking routes, since those are well known", "Stairs and curbs make many walking routes impossible."]),
+          scene("feedback", "🗣️", "Testers with low vision say the buttons are too small.", "What should the team do?", ["Make the buttons bigger and test again", "If testers struggle with a button, the button is the problem, not the testers."], ["Say that people will get used to them", "Listen and fix it."]),
+          scene("elder", "👵", "A team designs a voice assistant for older adults.", "Best approach?", ["Include older adults in the testing", "The people who will use it can tell you what's too quiet, too fast, or confusing."], ["Test it only with young engineers", "They're not the users."]),
         ],
       },
       takeaways: [
@@ -282,8 +282,8 @@ export const MODULE_25: CourseModuleDef = {
           check(
             "What should come first when designing assistive AI?",
             "Need or tech?",
-            ["Understanding a real need, with the people who have it", "Right."],
-            ["Picking the most impressive AI", "Start with the need, not the tech."],
+            ["Understanding a real need with the people who have it", "A clever tool nobody needs doesn't help anyone."],
+            ["Picking the most impressive AI that you can find online", "Start with the need, not the tech."],
           ),
         ),
         step(
@@ -296,8 +296,8 @@ export const MODULE_25: CourseModuleDef = {
           check(
             "Why does assistive AI need a backup?",
             "AI makes mistakes.",
-            ["So people aren't stuck when the AI fails", "Right."],
-            ["It doesn't, AI never fails", "All AI makes mistakes."],
+            ["So people aren't stuck when the AI fails", "Someone may depend on it every day, so there has to be another way."],
+            ["It doesn't, because assistive AI never fails", "All AI makes mistakes."],
           ),
         ),
       ],

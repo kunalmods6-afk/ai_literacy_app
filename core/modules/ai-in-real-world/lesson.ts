@@ -26,7 +26,7 @@ export const REAL_WORLD_LESSON: readonly LessonStep[] = [
       options: [
         {
           id: "data",
-          text: "It's data the AI learns from, so it can recommend shows you'll like",
+          text: "So the AI can learn to recommend shows",
           correct: true,
           feedback:
             "Right. Your watch history is the AI's data. The more you watch, the better its guesses get (and the more it knows about you).",
@@ -87,7 +87,7 @@ export const REAL_WORLD_LESSON: readonly LessonStep[] = [
       options: [
         {
           id: "false-flag",
-          text: "It could wrongly flag a student who wrote their own essay, so a teacher should check",
+          text: "It could flag a student who wrote their own essay",
           correct: true,
           feedback:
             "Exactly. AI makes mistakes, and here a mistake could get an honest student in trouble. A human should check before anything happens.",
@@ -100,7 +100,7 @@ export const REAL_WORLD_LESSON: readonly LessonStep[] = [
         },
         {
           id: "no-risk",
-          text: "There's no risk, because AI doesn't make mistakes",
+          text: "There's no risk, because AI doesn't make mistakes like that",
           correct: false,
           feedback: "Like the spam filter, this AI will sometimes guess wrong. That's why a person should look before deciding.",
         },
@@ -121,7 +121,7 @@ export const REAL_WORLD_LESSON: readonly LessonStep[] = [
       options: [
         {
           id: "quiz",
-          text: "Ask it to quiz you on your notes, then check its answers in your textbook",
+          text: "Ask it to quiz you, and check its answers",
           correct: true,
           feedback: "Perfect. You do the thinking, the AI helps you practice, and you double-check its work.",
         },
@@ -168,7 +168,7 @@ export const REAL_WORLD_LESSON: readonly LessonStep[] = [
       options: [
         {
           id: "describe",
-          text: "Describing what you want in plain words and letting AI write the code",
+          text: "Describing an app and letting AI write the code",
           correct: true,
           feedback:
             "Yes. You still need to test the result and fix what's wrong, so knowing a little coding helps a lot.",
@@ -181,7 +181,7 @@ export const REAL_WORLD_LESSON: readonly LessonStep[] = [
         },
         {
           id: "no-computer",
-          text: "Writing code without a computer",
+          text: "Writing code on paper, without using a computer",
           correct: false,
           feedback: "Vibecoding uses a computer and an AI tool. You describe the app, and the AI writes the code.",
         },

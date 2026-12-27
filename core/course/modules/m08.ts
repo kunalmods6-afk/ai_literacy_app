@@ -39,9 +39,9 @@ export const MODULE_8: CourseModuleDef = {
           check(
             "How does a decision tree reach an answer?",
             "Think of Twenty Questions.",
-            ["By asking yes/no questions one after another", "Right. Each answer leads to the next question."],
-            ["By guessing randomly", "Each step depends on the last answer, not luck."],
-            ["By asking all questions at once", "It asks them in order, branching each time."],
+            ["By asking yes/no questions in order", "Right. Each answer leads to the next question."],
+            ["By guessing randomly until it's right", "Each step depends on the last answer, not luck."],
+            ["By asking all of its questions at once", "It asks them in order, branching each time."],
           ),
           { visual: ANIMAL_TREE },
         ),
@@ -56,8 +56,8 @@ export const MODULE_8: CourseModuleDef = {
           check(
             "What's one advantage of a decision tree?",
             "Can you follow its steps?",
-            ["You can see the exact questions that led to its answer", "Right. That makes it easier to check and explain."],
-            ["It never makes mistakes", "Trees make mistakes too, especially with unusual examples."],
+            ["You can see the questions behind its answer", "Right. That makes it easier to check and explain."],
+            ["It never makes mistakes on new examples", "Trees make mistakes too, especially with unusual examples."],
           ),
         ),
       ],
@@ -66,11 +66,11 @@ export const MODULE_8: CourseModuleDef = {
         kind: "predict",
         prompt: "Use this animal tree. Predict where each animal ends up.",
         rounds: [
-          round("owl", "🦉", "An owl: feathers, can fly.", check("Where does the tree put it?", "Start at question 1.", ["Bird that flies", "Feathers → yes, can fly → yes."], ["Mammal", "Owls have feathers, so question 1 sends it to birds."]), ANIMAL_TREE),
-          round("penguin", "🐧", "A penguin: feathers, can't fly, swims a lot.", check("Where does the tree put it?", "Question 1 comes first, before any question about water.", ["Bird that can't fly", "Feathers → yes, fly → no. The water question never comes up."], ["Fish", "The tree asks about feathers first, so penguins never reach the water question."]), ANIMAL_TREE),
-          round("dolphin", "🐬", "A dolphin: no feathers, lives in water, is actually a mammal.", check("Where does the tree put it?", "Follow the questions exactly.", ["Fish (which is wrong!)", "Right: no feathers → lives in water → Fish. This tree makes a mistake on dolphins."], ["Mammal", "The tree never asks about fur for water animals, so it says fish."]), ANIMAL_TREE),
+          round("owl", "🦉", "An owl: feathers, can fly.", check("Where does the tree put it?", "Start at question 1.", ["Bird that flies", "Feathers → yes, can fly → yes."], ["Mammal with fur", "Owls have feathers, so question 1 sends it to birds."]), ANIMAL_TREE),
+          round("penguin", "🐧", "A penguin: feathers, can't fly, swims a lot.", check("Where does the tree put it?", "Question 1 comes first, before any question about water.", ["Bird that can't fly", "Feathers → yes, fly → no. The water question never comes up."], ["Fish, since it swims", "The tree asks about feathers first, so penguins never reach the water question."]), ANIMAL_TREE),
+          round("dolphin", "🐬", "A dolphin: no feathers, lives in water, is actually a mammal.", check("Where does the tree put it?", "Follow the questions exactly.", ["Fish", "Right: no feathers → lives in water → Fish. This tree makes a mistake on dolphins."], ["Mammal", "The tree never asks about fur for water animals, so it says fish."]), ANIMAL_TREE),
           round("snake", "🐍", "A snake: no feathers, lives on land, no fur.", check("Where does the tree put it?", "Follow questions 1, 3, then 4.", ["Reptile", "No feathers → not water → no fur → reptile."], ["Fish", "It doesn't live in water."]), ANIMAL_TREE),
-          round("fix", "🛠️", "The tree called a dolphin a fish.", check("What would fix it?", "Dolphins breathe air.", ["Add a question for water animals, like \"Does it breathe air?\"", "Yes. Unusual examples show where a tree needs better questions."], ["Delete dolphins from the world", "Ha! Fix the tree instead."]), ANIMAL_TREE),
+          round("fix", "🛠️", "The tree called a dolphin a fish.", check("What would fix it?", "Dolphins breathe air.", ["Add a question like \"Does it breathe air?\"", "Yes. Unusual examples show where a tree needs better questions."], ["Take all of the dolphins out of the data", "Ha! Fix the tree instead."]), ANIMAL_TREE),
         ],
       },
       takeaways: [
@@ -113,8 +113,8 @@ export const MODULE_8: CourseModuleDef = {
           check(
             "Why put the biggest, clearest question first?",
             "What does a big split do?",
-            ["It sorts most things quickly, so fewer questions are needed", "Right. Good first questions make trees short and accurate."],
-            ["It doesn't matter at all", "A good order makes the tree simpler."],
+            ["It sorts most things fast, so fewer are needed", "Right. Good first questions make trees short and accurate."],
+            ["The order of the questions doesn't matter at all", "A good order makes the tree simpler."],
           ),
         ),
       ],
@@ -225,8 +225,8 @@ export const MODULE_8: CourseModuleDef = {
               "Best question?",
               "Which question puts all dogs on one side?",
               ["\"Does it live in water?\"", "Perfect split: fish yes, dogs no."],
-              ["\"Is it a pet?\"", "All six are pets, so nothing is separated."],
-              ["\"Is it cute?\"", "That's an opinion, and doesn't separate them."],
+              ["\"Is it kept as a pet?\"", "All six are pets, so nothing is separated."],
+              ["\"Is it cute or scary?\"", "That's an opinion, and doesn't separate them."],
             ),
           ),
           round(
@@ -237,8 +237,8 @@ export const MODULE_8: CourseModuleDef = {
               "Best question?",
               "Which feature is very different?",
               ["\"Is it bigger than your hand?\"", "Basketballs are; tennis balls aren't. Clean split."],
-              ["\"Is it round?\"", "They're all round."],
-              ["\"Does it bounce?\"", "They all bounce."],
+              ["\"Is it round like a ball?\"", "They're all round."],
+              ["\"Does it bounce at all?\"", "They all bounce."],
             ),
           ),
           round(
@@ -248,8 +248,8 @@ export const MODULE_8: CourseModuleDef = {
             check(
               "Best question?",
               "Which one connects to rain?",
-              ["\"Were there dark clouds in the morning?\"", "Strongly linked to rain, so it gives a good (if not perfect) split."],
-              ["\"Was it a weekday?\"", "Weather doesn't care what day it is."],
+              ["\"Were there dark clouds that morning?\"", "Strongly linked to rain, so it gives a good (if not perfect) split."],
+              ["\"Was it a weekday or the weekend?\"", "Weather doesn't care what day it is."],
             ),
           ),
           round(
@@ -259,8 +259,8 @@ export const MODULE_8: CourseModuleDef = {
             check(
               "Should the tree use it?",
               "Splitting well isn't the only thing that matters.",
-              ["No. It splits well only because past hiring was unfair, and using it would be unfair", "Right. A question can match old data and still be wrong to use."],
-              ["Yes, it splits the data well", "It copies past unfairness. Some questions should never be used about people."],
+              ["No. It only works because past hiring was unfair", "Right. A question can match old data and still be wrong to use."],
+              ["Yes. It splits the data well, so it's a good question", "It copies past unfairness. Some questions should never be used about people."],
             ),
           ),
         ],
@@ -323,9 +323,9 @@ export const MODULE_8: CourseModuleDef = {
           ],
         },
         questions: [
-          round("vote", "🗳️", "The 3 nearest were 2 lemons and 1 orange.", check("Why did it guess lemon?", "How do neighbors decide?", ["Lemons won the majority vote", "Right. Most of the nearest neighbors were lemons."], ["Lemons are better fruit", "It's just a vote among the nearest examples."])),
+          round("vote", "🗳️", "The 3 nearest were 2 lemons and 1 orange.", check("Why did it guess lemon?", "How do neighbors decide?", ["Lemons won the majority vote", "Right. Most of the nearest neighbors were lemons."], ["Lemons are a better fruit to guess", "It's just a vote among the nearest examples."])),
           round("far", "↗️", "A new fruit lands in the top right corner, next to the oranges.", check("What will it guess?", "Who are its neighbors?", ["Orange", "Its nearest neighbors are all oranges."], ["Lemon", "The lemons are far away in the bottom left."])),
-          round("people", "👥", "A shopping app uses nearest neighbors: \"Shoppers like you bought this.\"", check("What does \"like you\" mean here?", "Think about the map.", ["Shoppers whose data puts them close to you on the app's map", "Right. Recommendations often come from your nearest neighbors in the data."], ["People who live next door to you", "\"Near\" means similar data, not your street."])),
+          round("people", "👥", "A shopping app uses nearest neighbors: \"Shoppers like you bought this.\"", check("What does \"like you\" mean here?", "Think about the map.", ["Shoppers whose data is close to yours", "Right. Recommendations often come from your nearest neighbors in the data."], ["People who live next door to your family", "\"Near\" means similar data, not your street."])),
         ],
       },
       takeaways: [
@@ -353,8 +353,8 @@ export const MODULE_8: CourseModuleDef = {
           check(
             "Why is sorting people riskier than sorting fruit?",
             "What happens after the label?",
-            ["Labels can change how people are treated, even when they're wrong", "Right. Mistakes about people can follow them."],
-            ["People are easier to sort", "People are complicated, and mistakes hurt."],
+            ["Labels can change how people are treated", "Right. Mistakes about people can follow them."],
+            ["It isn't: people are easier to sort than fruit", "People are complicated, and mistakes hurt."],
           ),
         ),
         step(
@@ -367,8 +367,8 @@ export const MODULE_8: CourseModuleDef = {
           check(
             "Which is a good safeguard?",
             "How can a wrong label get fixed?",
-            ["Letting people see the reason and ask for a review", "Right. People deserve a way to challenge decisions about them."],
-            ["Keeping the AI's labels secret", "Secret labels can't be fixed."],
+            ["Letting people see why and ask for a review", "Right. People deserve a way to challenge decisions about them."],
+            ["Keeping the AI's labels secret from the people", "Secret labels can't be fixed."],
           ),
         ),
       ],
@@ -377,10 +377,10 @@ export const MODULE_8: CourseModuleDef = {
         kind: "scenario",
         prompt: "A made-up school is thinking about using AI to sort students. Choose the most responsible option.",
         scenes: [
-          scene("reading", "📖", "The AI suggests reading groups based on a quiz from the start of the year.", "What should the school do?", ["Use it as a starting point, and let teachers move students as they improve", "Right. Groups should change as students grow."], ["Keep students in the AI's groups all year", "Students improve. Fixed labels can hold them back."]),
-          scene("trouble", "🚩", "A company offers an AI that predicts which students will \"cause trouble\" next year.", "What should the school do?", ["Not use it. Labeling kids as future troublemakers can be harmful and unfair", "Right. Some predictions shouldn't be made about people at all."], ["Use it and watch those students closely", "Treating kids as suspects based on a prediction can harm them and create unfairness."], ["Use it but keep it secret", "Secret labels are even harder to challenge."]),
-          scene("clubs", "🎭", "An AI suggests clubs students might like, based on what they say they enjoy.", "Is this okay?", ["Yes, if students can ignore suggestions and pick any club", "Right. Suggestions are fine when students stay in control."], ["No, AI should never suggest anything", "Low-stakes suggestions that students control can be helpful."]),
-          scene("appeal", "📝", "The AI placed a student in a math group that's too easy. The student thinks it's wrong.", "What should happen?", ["The student can ask a teacher to review, and get moved if the AI was wrong", "Right. People need a way to appeal AI decisions."], ["The AI is right, so they stay", "AI makes mistakes. A human review fixes them."]),
+          scene("reading", "📖", "The AI suggests reading groups based on a quiz from the start of the year.", "What should the school do?", ["Use it as a start, and let teachers move students", "Right. Groups should change as students grow."], ["Keep every student in the AI's groups for the whole year", "Students improve. Fixed labels can hold them back."]),
+          scene("trouble", "🚩", "A company offers an AI that predicts which students will \"cause trouble\" next year.", "What should the school do?", ["Not use it. That label can be harmful and unfair", "Right. Some predictions shouldn't be made about people at all."], ["Use it, and watch those students much more closely", "Treating kids as suspects based on a prediction can harm them and create unfairness."], ["Use it, but keep it secret from students and parents", "Secret labels are even harder to challenge."]),
+          scene("clubs", "🎭", "An AI suggests clubs students might like, based on what they say they enjoy.", "Is this okay?", ["Yes, if students can still pick any club", "Right. Suggestions are fine when students stay in control."], ["No, an AI should never suggest anything to students", "Low-stakes suggestions that students control can be helpful."]),
+          scene("appeal", "📝", "The AI placed a student in a math group that's too easy. The student thinks it's wrong.", "What should happen?", ["A teacher reviews it and can move the student", "Right. People need a way to appeal AI decisions."], ["The student stays, because the AI has more data", "AI makes mistakes. A human review fixes them."]),
         ],
       },
       takeaways: [

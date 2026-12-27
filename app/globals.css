@@ -278,6 +278,11 @@ input::placeholder {
   outline-offset: 3px;
 }
 
+/* Headings the page moves focus to for screen readers. They aren't buttons, so no ring. */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 /* A small label above a heading. */
 @layer components {
   .eyebrow {

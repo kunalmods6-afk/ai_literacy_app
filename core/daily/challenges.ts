@@ -15,14 +15,14 @@ export const DAILY_CHALLENGES: readonly DailyChallenge[] = [
     options: [
       {
         id: "few-fluffy",
-        text: "It saw very few photos of fluffy dogs like this one when it was learning",
+        text: "It saw very few fluffy dogs like this when learning",
         correct: true,
         feedback:
           "Yes! A fluffy white dog and a mop can look alike. With too few fluffy-dog examples, the AI guessed wrong. More varied data would help.",
       },
       {
         id: "joke",
-        text: "The AI was making a joke",
+        text: "The AI was making a joke about how fluffy the dog is",
         correct: false,
         feedback: "AI doesn't make jokes on purpose. It made its best guess from patterns, and the guess was wrong.",
       },

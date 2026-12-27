@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { signOut, useAccount } from "@/services/accounts/browser";
+import { useAccount } from "@/services/accounts/browser";
+import SignOutButton from "./SignOutButton";
 
 /** Header corner: "Sign in" for visitors; "Hi, Maya!" (or the nickname) and "Sign out" for a student. */
 export default function AccountBadge() {
@@ -15,9 +16,7 @@ export default function AccountBadge() {
         <span className="hidden rounded-full px-2 py-1.5 text-sm font-medium text-muted min-[400px]:inline">
           {account.firstName ? `Hi, ${account.firstName}!` : account.nickname}
         </span>
-        <button onClick={() => void signOut()} className="btn-secondary rounded-full px-4 py-2 text-sm font-medium">
-          Sign out
-        </button>
+        <SignOutButton className="btn-secondary rounded-full px-4 py-2 text-sm font-medium" />
       </span>
     );
   }

@@ -81,12 +81,12 @@ export default function PinFields({
     <form onSubmit={submit} className="space-y-3">
       {askAccount && <UsernameField value={username} onChange={setUsername} who={askAccount} />}
       {askAccount && <FirstNameField value={name} onChange={setName} who={askAccount} />}
-      <div className="grid max-w-sm grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3">
         {pinInput(pin, setPin, "4-digit PIN")}
         {pinInput(again, setAgain, "Type it again")}
       </div>
       {problem && <p role="alert" className="font-bold text-warn">{problem}</p>}
-      <button type="submit" disabled={busy} className="btn-primary rounded-2xl px-6 py-3 font-black disabled:opacity-50">
+      <button type="submit" disabled={busy} className="btn-primary w-full rounded-2xl px-6 py-3.5 text-lg font-black disabled:opacity-50">
         {busy ? "Saving…" : label}
       </button>
     </form>
@@ -96,7 +96,7 @@ export default function PinFields({
 /** The username box. Letters, numbers and _ only (anything else is dropped as it's typed). */
 function UsernameField({ value, onChange, who }: { value: string; onChange: (v: string) => void; who: "self" | "child" }) {
   return (
-    <label className="block max-w-sm space-y-1">
+    <label className="block space-y-1">
       <span className="text-sm font-extrabold">{who === "self" ? "Choose a username" : "Choose a username for your child"}</span>
       <input
         type="text"
@@ -109,8 +109,8 @@ function UsernameField({ value, onChange, who }: { value: string; onChange: (v: 
         placeholder="like rocket_fan42"
         className={field}
       />
-      <span className="block text-xs font-semibold text-muted">
-        3 to 16 letters, numbers or _. {who === "self" ? "You" : "They"} sign in with it.{" "}
+      <span className="block text-sm font-semibold text-muted">
+        Use 3 to 16 letters or numbers (_ is OK too). {who === "self" ? "You" : "They"} sign in with it.{" "}
         <strong className="text-ink">Don&apos;t use a real name.</strong>
       </span>
     </label>
@@ -120,7 +120,7 @@ function UsernameField({ value, onChange, who }: { value: string; onChange: (v: 
 /** An optional first-name box. Letters only, so phone numbers and emails can't be typed in. */
 export function FirstNameField({ value, onChange, who }: { value: string; onChange: (v: string) => void; who: "self" | "child" }) {
   return (
-    <label className="block max-w-sm space-y-1">
+    <label className="block space-y-1">
       <span className="text-sm font-extrabold">
         {who === "self" ? "Your first name" : "Your child's first name"} <span className="font-semibold text-muted">(optional)</span>
       </span>
@@ -132,7 +132,7 @@ export function FirstNameField({ value, onChange, who }: { value: string; onChan
         onChange={(e) => onChange(e.target.value)}
         className={field}
       />
-      <span className="block text-xs font-semibold text-muted">
+      <span className="block text-sm font-semibold text-muted">
         First name only, no last name. {who === "self" ? "We use it to say hi to you." : "We use it only to greet them."} It&apos;s
         stored encrypted.
       </span>

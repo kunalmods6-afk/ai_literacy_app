@@ -30,8 +30,8 @@ export const MODULE_20: CourseModuleDef = {
           check(
             "Why do we need rules for AI?",
             "Think about seat belts.",
-            ["To prevent harms like unfairness, privacy invasions, and dangerous mistakes", "Right."],
-            ["To make AI less fun", "Rules are about preventing harm."],
+            ["To prevent harms like unfairness and mistakes", "Good rules stop harm before it happens and say who has to fix it."],
+            ["To make AI less fun for the people who use it", "Rules are about preventing harm."],
           ),
         ),
         step(
@@ -44,8 +44,8 @@ export const MODULE_20: CourseModuleDef = {
           check(
             "What's the challenge in making AI rules?",
             "Two goals.",
-            ["Protecting people while still allowing helpful uses", "Right."],
-            ["There's no challenge", "Balancing safety and progress is hard."],
+            ["Protecting people while allowing helpful uses", "Rules that are too loose let people get hurt. Too strict, and helpful tools never get made."],
+            ["There isn't one: good rules are easy to write", "Balancing safety and progress is hard."],
           ),
         ),
       ],
@@ -91,7 +91,7 @@ export const MODULE_20: CourseModuleDef = {
             "Who usually sets the rule \"you must be 13 to use this chatbot\"?",
             "The product's own rules.",
             ["The company that makes the chatbot", "Right. It's in their terms of use, often because of laws like COPPA."],
-            ["Your teacher", "Teachers set class rules, not app age limits."],
+            ["The teacher who runs your class", "Teachers set class rules, not app age limits."],
           ),
         ),
         step(
@@ -104,8 +104,8 @@ export const MODULE_20: CourseModuleDef = {
           check(
             "How can a student influence their school's AI policy?",
             "Speak up.",
-            ["Share feedback through student council or with teachers", "Right."],
-            ["Students can never influence rules", "Students can and do influence school rules."],
+            ["Share feedback through the student council", "You're one of the people the policy is about, so your view is useful."],
+            ["They can't: students never influence rules", "Students can and do influence school rules."],
           ),
         ),
       ],
@@ -146,8 +146,8 @@ export const MODULE_20: CourseModuleDef = {
           check(
             "Under the EU AI Act, what happens with high-risk AI like hiring tools?",
             "Allowed, but…",
-            ["It's allowed only with strict checks and oversight", "Right."],
-            ["It's completely banned", "Banned is the top level; high-risk is allowed with checks."],
+            ["It's allowed, but only with strict checks", "High-risk tools can change someone's life, so they need testing and human oversight."],
+            ["It's completely banned in every country there", "Banned is the top level; high-risk is allowed with checks."],
           ),
         ),
         step(
@@ -160,8 +160,8 @@ export const MODULE_20: CourseModuleDef = {
           check(
             "What's the main idea of sorting AI by risk?",
             "Strict where it matters.",
-            ["Strictest rules for the most harmful uses", "Right."],
-            ["Same rules for every AI", "Risk-based rules treat uses differently."],
+            ["Strictest rules for the most harmful uses", "A tool that can cost someone a job needs more care than one that picks songs."],
+            ["The very same rules for every kind of AI", "Risk-based rules treat uses differently."],
           ),
         ),
       ],
@@ -211,7 +211,7 @@ export const MODULE_20: CourseModuleDef = {
           check(
             "The school policy allows AI for brainstorming and practice. Can you use AI to quiz yourself before a test?",
             "Rule 1.",
-            ["Yes, that's practice", "Right."],
+            ["Yes, that's practice", "Practicing with AI is what rule 1 allows, because you're still doing the learning."],
             ["No, AI is never allowed", "Rule 1 allows practice."],
           ),
         ),
@@ -225,7 +225,7 @@ export const MODULE_20: CourseModuleDef = {
           check(
             "A situation isn't covered by the policy. What should you do?",
             "When unsure…",
-            ["Ask the teacher", "Right."],
+            ["Ask the teacher", "A quick question now is easier than getting in trouble later."],
             ["Assume anything goes", "When unsure, ask."],
           ),
         ),
@@ -235,10 +235,10 @@ export const MODULE_20: CourseModuleDef = {
         kind: "scenario",
         prompt: "Use the sample school policy from the lesson. Choose the response that follows it.",
         scenes: [
-          scene("ideas", "💡", "You use AI to brainstorm topics for a science fair, then pick one and do the project yourself.", "Is it allowed?", ["Yes, brainstorming is allowed; mention you used AI for ideas", "Right. Rules 1 and 3."], ["No", "Rule 1 allows brainstorming."]),
-          scene("essay", "📝", "You ask AI to write your history essay, then turn it in.", "Is it allowed?", ["No, rule 2 says AI may not write work you turn in", "Right."], ["Yes, if you change a few words", "It's still AI's work."]),
-          scene("name", "📛", "A homework app asks for your full name and school before helping.", "What does the policy say?", ["Don't share it: rule 4 says no personal info", "Right."], ["Share it; it's for homework", "Rule 4 applies to all AI tools."]),
-          scene("facts", "📅", "AI tells you a date for your report.", "What does the policy say?", ["Check it in a trusted source (rule 5)", "Right."], ["Use it as is", "Rule 5 says check AI facts."]),
+          scene("ideas", "💡", "You use AI to brainstorm topics for a science fair, then pick one and do the project yourself.", "Is it allowed?", ["Yes, if you mention you used it for ideas", "Right. Rules 1 and 3."], ["No, using AI is never allowed in this class", "Rule 1 allows brainstorming."]),
+          scene("essay", "📝", "You ask AI to write your history essay, then turn it in.", "Is it allowed?", ["No, rule 2 says AI can't write your work", "Changing a few words doesn't make it your work."], ["Yes, as long as you change a few of the words", "It's still AI's work."]),
+          scene("name", "📛", "A homework app asks for your full name and school before helping.", "What does the policy say?", ["Don't share it: rule 4 says no personal info", "A homework app doesn't need to know who you are or where you go to school."], ["Share it, because it's needed for your homework", "Rule 4 applies to all AI tools."]),
+          scene("facts", "📅", "AI tells you a date for your report.", "What does the policy say?", ["Check it in a trusted source (rule 5)", "AI can sound sure and be wrong, so facts need a second source."], ["Use it as is, since the AI sounded sure", "Rule 5 says check AI facts."]),
           scene("unclear", "❓", "You're not sure if using AI to fix grammar in your essay is okay.", "What should you do?", ["Ask your teacher", "Right. When unsure, ask."], ["Do it and hope", "Ask first."]),
         ],
       },
@@ -266,8 +266,8 @@ export const MODULE_20: CourseModuleDef = {
           check(
             "Which is a better rule?",
             "Clear and possible to follow.",
-            ["\"Say when and how you used AI on an assignment.\"", "Right. Clear and doable."],
-            ["\"Be good with AI.\"", "Too vague to follow."],
+            ["\"Say when and how you used AI on it.\"", "Right. Clear and doable."],
+            ["\"Be good and responsible with AI.\"", "Too vague to follow."],
           ),
         ),
         step(
@@ -280,7 +280,7 @@ export const MODULE_20: CourseModuleDef = {
           check(
             "Why is \"everyone must use a paid AI app\" a problem?",
             "Can everyone afford it?",
-            ["Not everyone can afford it", "Right."],
+            ["Not everyone can afford it", "A fair rule has to work for every student in the class."],
             ["Paid apps are always worse", "It's about fairness, not quality."],
           ),
         ),

@@ -30,8 +30,8 @@ export const MODULE_24: CourseModuleDef = {
           check(
             "Why use AI for camera trap photos?",
             "How many photos?",
-            ["There are far too many for people to sort quickly", "Right."],
-            ["Animals like AI", "It's about the huge number of photos."],
+            ["There are too many for people to sort quickly", "A few cameras can take millions of photos, and many show only moving grass."],
+            ["Animals behave better when an AI is watching", "It's about the huge number of photos."],
           ),
         ),
         step(
@@ -44,8 +44,8 @@ export const MODULE_24: CourseModuleDef = {
           check(
             "Where did the camera-trap AI's training labels come from?",
             "Someone had to label them.",
-            ["Scientists and volunteers who labeled photos", "Right."],
-            ["The animals labeled themselves", "Ha! People did the labeling."],
+            ["Scientists and volunteers who labeled photos", "The AI needed people who already knew the animals to give it the right answers."],
+            ["The animals, which labeled themselves by moving", "Ha! People did the labeling."],
           ),
         ),
       ],
@@ -54,10 +54,10 @@ export const MODULE_24: CourseModuleDef = {
         kind: "predict",
         prompt: "An AI trained on 1 million labeled savanna photos is sorting new ones. Predict what happens.",
         rounds: [
-          round("zebra", "🦓", "A clear daytime photo of a zebra.", check("How does it do?", "Common and clear.", ["Very well", "Right."], ["Badly", "Zebras are common in its training data."])),
+          round("zebra", "🦓", "A clear daytime photo of a zebra.", check("How does it do?", "Common and clear.", ["Very well", "It's a clear photo of an animal it has seen many times."], ["Badly", "Zebras are common in its training data."])),
           round("empty", "🌾", "A photo of just grass blowing in the wind.", check("What should it say?", "No animal.", ["Empty", "Right. Filtering out empty photos saves lots of time."], ["Lion", "There's no animal."])),
-          round("rare", "🐆", "A very rare animal that appeared in only 3 training photos.", check("What might happen?", "Few examples.", ["It may get it wrong, so a scientist should check", "Right. Rare species need extra checking."], ["It's perfect, rare animals are easy", "Few examples means more mistakes."])),
-          round("night", "🌙", "A blurry night photo of something's back half.", check("Best system design?", "Low confidence.", ["Send uncertain photos to people to check", "Right. A human checks what the AI isn't sure about."], ["Always trust its guess", "Uncertain guesses need human eyes."])),
+          round("rare", "🐆", "A very rare animal that appeared in only 3 training photos.", check("What might happen?", "Few examples.", ["It may be wrong, so a scientist should check", "Right. Rare species need extra checking."], ["It'll be perfect, since rare animals stand out", "Few examples means more mistakes."])),
+          round("night", "🌙", "A blurry night photo of something's back half.", check("Best system design?", "Low confidence.", ["Send uncertain photos to people to check", "Right. A human checks what the AI isn't sure about."], ["Always trust the AI's guess, to save time", "Uncertain guesses need human eyes."])),
         ],
       },
       takeaways: [
@@ -85,8 +85,8 @@ export const MODULE_24: CourseModuleDef = {
           check(
             "How can AI identify a bird from its song?",
             "Patterns in sound.",
-            ["By learning the sound patterns of each species from labeled recordings", "Right."],
-            ["By seeing the bird", "Here it only uses sound."],
+            ["By learning each species' sounds from recordings", "People labeled the recordings, so the AI could connect each sound to a species."],
+            ["By seeing the bird through a camera as it sings", "Here it only uses sound."],
           ),
         ),
         step(
@@ -99,8 +99,8 @@ export const MODULE_24: CourseModuleDef = {
           check(
             "Why is sound helpful for studying animals?",
             "Hard to see.",
-            ["Many animals are easier to hear than to see", "Right."],
-            ["Animals are always silent", "Many animals are noisy."],
+            ["Many animals are easier to hear than to see", "A bird can hide in the leaves, but its song still gives it away."],
+            ["It isn't, since most animals are always silent", "Many animals are noisy."],
           ),
         ),
       ],
@@ -141,8 +141,8 @@ export const MODULE_24: CourseModuleDef = {
           check(
             "What do AI weather models learn from?",
             "History.",
-            ["Decades of past weather data", "Right."],
-            ["Guesses from people", "They learn from recorded weather data."],
+            ["Decades of past weather data", "It looks for past days like today and learns what usually came next."],
+            ["Guesses from lots of people", "They learn from recorded weather data."],
           ),
         ),
         step(
@@ -155,8 +155,8 @@ export const MODULE_24: CourseModuleDef = {
           check(
             "Why are rare extreme storms hard for AI to forecast?",
             "Training examples.",
-            ["There are few past examples to learn from", "Right."],
-            ["Storms don't have data", "They do, but rare ones have fewer examples."],
+            ["There are few past examples to learn from", "AI learns from what happened before, and extreme storms don't happen often."],
+            ["Storms move too fast to leave any data", "They do, but rare ones have fewer examples."],
           ),
         ),
       ],
@@ -165,10 +165,10 @@ export const MODULE_24: CourseModuleDef = {
         kind: "scenario",
         prompt: "Choose the best response in each made-up weather situation.",
         scenes: [
-          scene("rain", "☔", "The forecast says 70% chance of rain tomorrow.", "What does that mean?", ["Rain is likely but not certain, so bring an umbrella", "Right."], ["It will definitely rain for 70% of the day", "It's the chance of rain, not how long."]),
-          scene("disagree", "🔀", "An AI model and a physics model disagree about where a hurricane will go.", "What do forecasters do?", ["Look at both, plus other data, and explain the uncertainty", "Right."], ["Pick the AI because it's newer", "Newer isn't always right; experts compare."]),
+          scene("rain", "☔", "The forecast says 70% chance of rain tomorrow.", "What does that mean?", ["Rain is likely but not certain", "On 10 days like this, you'd expect rain on about 7 of them."], ["It will rain for 70% of the day", "It's the chance of rain, not how long."]),
+          scene("disagree", "🔀", "An AI model and a physics model disagree about where a hurricane will go.", "What do forecasters do?", ["Look at both, and explain the uncertainty", "When two forecasts disagree, people should know that nobody is sure yet."], ["Pick the AI, because it's the newer one", "Newer isn't always right; experts compare."]),
           scene("warning", "📢", "Officials issue an evacuation order for your area.", "What should your family do?", ["Follow the official order", "Right. Official warnings come from experts looking at all the forecasts."], ["Ask a chatbot if it's really necessary", "Follow official instructions in emergencies."]),
-          scene("rare", "⚡", "A forecaster sees an unusual storm pattern that looks unlike anything in recent records.", "What should they do?", ["Be extra careful, since AI has few examples of storms like this", "Right."], ["Trust the AI completely", "Unusual events are where AI is weakest."]),
+          scene("rare", "⚡", "A forecaster sees an unusual storm pattern that looks unlike anything in recent records.", "What should they do?", ["Be extra careful: AI has seen few storms like it", "AI is weakest when something is new, so human experience matters more here."], ["Trust the AI completely, since it's usually right", "Unusual events are where AI is weakest."]),
         ],
       },
       takeaways: [
@@ -196,8 +196,8 @@ export const MODULE_24: CourseModuleDef = {
           check(
             "What does a transit look like in the data?",
             "The planet blocks some light.",
-            ["A small, temporary dip in the star's brightness", "Right."],
-            ["The star gets much brighter", "The planet blocks light, so it gets dimmer."],
+            ["A small, short dip in brightness", "A planet passing in front blocks a tiny bit of the star's light for a short time."],
+            ["The star gets much brighter for a bit", "The planet blocks light, so it gets dimmer."],
           ),
         ),
         step(
@@ -211,8 +211,8 @@ export const MODULE_24: CourseModuleDef = {
           check(
             "After the AI spotted Kepler-90i, what happened?",
             "Scientists check.",
-            ["Astronomers checked it carefully before announcing it", "Right."],
-            ["They announced it instantly without checking", "Science checks first."],
+            ["Astronomers checked it before announcing it", "Being careful first means people can trust the discovery later."],
+            ["They announced it instantly, without checking", "Science checks first."],
           ),
         ),
       ],
@@ -231,8 +231,8 @@ export const MODULE_24: CourseModuleDef = {
         },
         questions: [
           round("which", "🪐", "Look at stars A, B, and C.", check("Which star most likely has a planet?", "Repeating dips.", ["Star B", "Right. Its dip repeated on a regular schedule."], ["Star A", "Star A never dimmed."], ["Star C", "Random flicker isn't a regular pattern."])),
-          round("repeat", "🔁", "Star B's dip repeated.", check("Why does repeating matter?", "Orbits repeat.", ["Planets orbit, so their dips repeat on a schedule", "Right."], ["It doesn't matter", "Repeating is key evidence."])),
-          round("ai", "🤖", "Kepler measured about 150,000 stars for years.", check("Why use AI?", "So much data.", ["Too much data for people to check every dip by hand", "Right."], ["AI can see planets directly", "It finds dips in brightness data."])),
+          round("repeat", "🔁", "Star B's dip repeated.", check("Why does repeating matter?", "Orbits repeat.", ["Planets orbit, so their dips repeat", "A planet comes back around on a regular schedule. A random flicker doesn't."], ["It doesn't: one dip is as good as ten", "Repeating is key evidence."])),
+          round("ai", "🤖", "Kepler measured about 150,000 stars for years.", check("Why use AI?", "So much data.", ["There's too much data to check by hand", "There are far too many stars, so AI picks out the few worth a closer look."], ["AI can see the planets directly", "It finds dips in brightness data."])),
         ],
       },
       takeaways: [
@@ -260,7 +260,7 @@ export const MODULE_24: CourseModuleDef = {
           check(
             "An AI suggests a new material might conduct electricity really well. What's next?",
             "Suggestion → ?",
-            ["Scientists make it and test it", "Right."],
+            ["Scientists make it and test it", "The AI only suggests. A real test shows whether the material works."],
             ["Announce a breakthrough right away", "It needs testing first."],
           ),
         ),
@@ -274,8 +274,8 @@ export const MODULE_24: CourseModuleDef = {
           check(
             "Why do scientists share how they used AI in their research?",
             "So others can…",
-            ["So others can check and repeat the work", "Right."],
-            ["To show off", "It's about letting others check."],
+            ["So others can check and repeat the work", "If others get the same result, everyone can trust it more."],
+            ["To show off that they know how to use AI", "It's about letting others check."],
           ),
         ),
       ],

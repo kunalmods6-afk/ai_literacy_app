@@ -29,7 +29,7 @@ export const MODULE_23: CourseModuleDef = {
           check(
             "A guard in a game always walks the same path and chases you if you get close. What kind of AI is that?",
             "Does it change over time?",
-            ["Scripted rules written by designers", "Right."],
+            ["Scripted rules written by designers", "It does the same thing every time, so nothing is being learned."],
             ["A learning AI that improves every game", "It does the same thing every time, so it's following rules."],
           ),
         ),
@@ -43,8 +43,8 @@ export const MODULE_23: CourseModuleDef = {
           check(
             "Which is a good use of learning AI in games?",
             "Patterns in lots of data.",
-            ["Spotting cheaters by finding unusual play patterns", "Right."],
-            ["Making every enemy unbeatable", "That wouldn't be fun."],
+            ["Spotting cheaters by their unusual play", "Cheaters often do things real players almost never can, and AI is good at spotting that."],
+            ["Making every single enemy unbeatable", "That wouldn't be fun."],
           ),
         ),
       ],
@@ -90,8 +90,8 @@ export const MODULE_23: CourseModuleDef = {
           check(
             "How does \"people like you also liked\" work?",
             "Matching tastes.",
-            ["It finds people with similar likes and suggests what they enjoyed", "Right."],
-            ["It watches the shows and judges them", "It only uses who liked what."],
+            ["It suggests what people with similar likes enjoyed", "It compares lists of likes. It doesn't know what any show is about."],
+            ["It watches all of the shows and judges them for you", "It only uses who liked what."],
           ),
         ),
         step(
@@ -104,7 +104,7 @@ export const MODULE_23: CourseModuleDef = {
           check(
             "Why are brand-new shows hard to recommend this way?",
             "Who has liked it?",
-            ["Nobody has rated them yet", "Right."],
+            ["Nobody has rated them yet", "The method needs other people's ratings, and a new show doesn't have any."],
             ["New shows are always bad", "They just have no ratings yet."],
           ),
         ),
@@ -125,11 +125,11 @@ export const MODULE_23: CourseModuleDef = {
             "suggest",
             "🍿",
             "Ava liked Dragon Bakery. You haven't seen it.",
-            check("Will the app recommend Dragon Bakery to you?", "Your match liked it.", ["Probably yes, because your closest match liked it", "Right."], ["No, because Ben liked it", "Ben's taste doesn't match yours; Ava's does."]),
+            check("Will the app recommend Dragon Bakery to you?", "Your match liked it.", ["Probably yes: your closest match liked it", "You and Ava like the same things, so her favorites are good guesses for you."], ["No, because Ben is the one who liked it", "Ben's taste doesn't match yours; Ava's does."]),
             { kind: "chips", items: [{ emoji: "👩", label: "Ava", detail: "Dragon Bakery 👍" }] },
           ),
-          round("bubble", "🫧", "You only ever watch shows the app recommends.", check("What might happen?", "Remember feed bubbles.", ["You might see less variety over time", "Right. Search for new things sometimes."], ["You'll see every kind of show", "Recommendations tend to narrow over time."])),
-          round("new", "🆕", "A brand-new show has zero ratings.", check("Can \"people like you\" recommend it?", "No ratings yet.", ["Not yet. That's the cold-start problem", "Right."], ["Yes, easily", "Without ratings, there's no one to match."])),
+          round("bubble", "🫧", "You only ever watch shows the app recommends.", check("What might happen?", "Remember feed bubbles.", ["You might see less variety over time", "Right. Search for new things sometimes."], ["You'll see every kind of show there is", "Recommendations tend to narrow over time."])),
+          round("new", "🆕", "A brand-new show has zero ratings.", check("Can \"people like you\" recommend it?", "No ratings yet.", ["Not yet. That's the cold-start problem", "With no ratings, there's nobody to match you with, so apps look at the genre instead."], ["Yes, easily, since it's a brand-new show", "Without ratings, there's no one to match."])),
         ],
       },
       takeaways: [
@@ -157,7 +157,7 @@ export const MODULE_23: CourseModuleDef = {
           check(
             "What happens if two players use the same seed?",
             "Same seed, same…",
-            ["They get the same world", "Right."],
+            ["They get the same world", "The seed controls every \"random\" choice, so the same start gives the same result."],
             ["They get totally different worlds", "Same seed means same world."],
           ),
         ),
@@ -171,8 +171,8 @@ export const MODULE_23: CourseModuleDef = {
           check(
             "Does classic procedural generation learn from data?",
             "Rules plus random numbers.",
-            ["No, it follows rules with random numbers", "Right."],
-            ["Yes, always", "Classic methods use rules, not learning."],
+            ["No, it follows rules with random numbers", "People wrote the rules. The numbers only change the details."],
+            ["Yes, it always studies lots of real worlds", "Classic methods use rules, not learning."],
           ),
         ),
       ],
@@ -190,9 +190,9 @@ export const MODULE_23: CourseModuleDef = {
           ],
         },
         questions: [
-          round("same", "🔁", "Seed 42 made the same island twice.", check("Why?", "Same seed.", ["The same seed with the same rules always gives the same world", "Right."], ["Coincidence", "It's guaranteed, not luck."])),
-          round("rules", "📜", "Every world had water at the edges.", check("Why?", "What stayed the same?", ["The rules said water goes at the edges", "Right. Rules stay fixed; the seed changes details."], ["Random luck", "That was a rule."])),
-          round("big", "🌌", "Some games have billions of possible worlds.", check("How is that possible?", "Rules + seeds.", ["Rules plus many possible seeds, without designers making each one", "Right."], ["Designers built each world by hand", "That would take forever."])),
+          round("same", "🔁", "Seed 42 made the same island twice.", check("Why?", "Same seed.", ["The same seed always gives the same world", "The numbers aren't truly random. They all come from the seed."], ["It's a coincidence that the worlds match", "It's guaranteed, not luck."])),
+          round("rules", "📜", "Every world had water at the edges.", check("Why?", "What stayed the same?", ["The rules said water goes at the edges", "Right. Rules stay fixed; the seed changes details."], ["It was random luck that it ended up there", "That was a rule."])),
+          round("big", "🌌", "Some games have billions of possible worlds.", check("How is that possible?", "Rules + seeds.", ["Rules plus many seeds can make them", "A few good rules and billions of seeds add up to more worlds than anyone could draw."], ["Designers built each world by hand", "That would take forever."])),
         ],
       },
       takeaways: [
@@ -220,8 +220,8 @@ export const MODULE_23: CourseModuleDef = {
           check(
             "Why do apps use streaks?",
             "What happens if you miss a day?",
-            ["So you feel you have to come back every day", "Right."],
-            ["Just to be nice", "Streaks are designed to bring you back."],
+            ["So you feel you have to come back daily", "Losing a streak feels bad, and the app uses that feeling to bring you back."],
+            ["Just to be nice and cheer you on", "Streaks are designed to bring you back."],
           ),
         ),
         step(
@@ -235,8 +235,8 @@ export const MODULE_23: CourseModuleDef = {
           check(
             "A game says \"Only 10 minutes left to get this deal!\" What's a smart response?",
             "Who made the timer?",
-            ["Pause and decide if you really want it; the rush is a trick", "Right."],
-            ["Buy it fast before time runs out", "The timer is designed to rush you."],
+            ["Pause and decide if you really want it", "If it's a good deal, it will still seem like one after you've thought about it."],
+            ["Buy it fast, before the time runs out", "The timer is designed to rush you."],
           ),
         ),
       ],
@@ -299,7 +299,7 @@ export const MODULE_23: CourseModuleDef = {
           check(
             "What makes a game opponent fun?",
             "Challenging but…",
-            ["It's challenging but beatable", "Right."],
+            ["It's challenging but beatable", "Too easy gets boring and impossible gets frustrating. Fun is in the middle."],
             ["It wins every single time", "Always losing isn't fun."],
           ),
         ),
@@ -314,7 +314,7 @@ export const MODULE_23: CourseModuleDef = {
             "A racing game's AI cars secretly get a speed boost whenever they fall behind. How might players feel?",
             "Fair?",
             ["Cheated, once they notice", "Right. Hidden advantages feel unfair."],
-            ["Happy", "Most players dislike secret cheating."],
+            ["Happy, since it's a close race", "Most players dislike secret cheating."],
           ),
         ),
       ],

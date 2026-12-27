@@ -30,9 +30,9 @@ export const MODULE_12: CourseModuleDef = {
           check(
             "What is a token?",
             "Think pieces.",
-            ["A piece of text, like a word or part of a word", "Right. Chatbots work with tokens, not letters or whole sentences."],
+            ["A word or part of a word", "Right. Chatbots work with tokens, not letters or whole sentences."],
             ["A coin for arcade games", "In AI, a token is a piece of text."],
-            ["A whole paragraph", "Tokens are much smaller: words or parts of words."],
+            ["A whole paragraph of text", "Tokens are much smaller: words or parts of words."],
           ),
           { visual: { kind: "chips", items: [{ emoji: "🧩", label: "un" }, { emoji: "🧩", label: "believ" }, { emoji: "🧩", label: "able" }] } },
         ),
@@ -47,7 +47,7 @@ export const MODULE_12: CourseModuleDef = {
           check(
             "Why might a chatbot miscount the letter \"r\" in \"strawberry\"?",
             "Does it see letters or chunks?",
-            ["It sees chunks of the word, not individual letters", "Right. Letter-level tasks can trip it up."],
+            ["It sees chunks of the word, not letters", "Right. Letter-level tasks can trip it up."],
             ["It doesn't know what strawberries are", "It knows lots about strawberries; it just doesn't see each letter."],
           ),
         ),
@@ -58,8 +58,8 @@ export const MODULE_12: CourseModuleDef = {
         prompt: "Predict how tokens affect the chatbot.",
         rounds: [
           round("common", "🐱", "\"cat\" vs \"photosynthesis\"", check("Which is more likely to be split into several tokens?", "Common words are usually one piece.", ["\"photosynthesis\"", "Right. Long, rarer words get split into pieces."], ["\"cat\"", "Short, common words are usually a single token."])),
-          round("count", "🔢", "You ask a chatbot: \"How many letters are in 'onomatopoeia'?\"", check("What might happen?", "It sees tokens, not letters.", ["It might get the count wrong, so count yourself", "Right. Letter counting is a known weak spot."], ["It's always perfect at counting letters", "Letter tasks are tricky for chatbots."])),
-          round("long", "📚", "You paste a whole very long book into a chatbot with a small token limit.", check("What might happen?", "Can it read more than its limit?", ["It can't take it all in at once, so it may miss parts", "Right. Each chatbot has a limit on how many tokens it handles at once."], ["It reads every word perfectly", "Limits are real, though some chatbots can handle a lot."])),
+          round("count", "🔢", "You ask a chatbot: \"How many letters are in 'onomatopoeia'?\"", check("What might happen?", "It sees tokens, not letters.", ["It might be wrong, so count yourself", "Right. Letter counting is a known weak spot."], ["It's always perfect at counting letters", "Letter tasks are tricky for chatbots."])),
+          round("long", "📚", "You paste a whole very long book into a chatbot with a small token limit.", check("What might happen?", "Can it read more than its limit?", ["It can't take it all in, so it may miss parts", "Right. Each chatbot has a limit on how many tokens it handles at once."], ["It reads and remembers every word perfectly", "Limits are real, though some chatbots can handle a lot."])),
           round("numbers", "🧮", "After chopping text into tokens, the chatbot…", check("…turns each token into what?", "Computers work with…", ["Numbers", "Right. Everything becomes numbers for the model."], ["Pictures", "Tokens become numbers, not pictures."])),
         ],
       },
@@ -104,8 +104,8 @@ export const MODULE_12: CourseModuleDef = {
           check(
             "Where does the word map come from?",
             "How did it learn?",
-            ["From patterns of how words are used together in training text", "Right."],
-            ["A dictionary's alphabetical order", "Alphabetical order says nothing about meaning."],
+            ["From how words are used together in text", "Words that show up in similar sentences end up close together on the map."],
+            ["From a dictionary, in alphabetical order", "Alphabetical order says nothing about meaning."],
           ),
         ),
       ],
@@ -116,8 +116,8 @@ export const MODULE_12: CourseModuleDef = {
         rounds: [
           round("kitten", "🐈", "\"kitten\"", check("Which word is closest?", "Similar meaning, similar sentences.", ["cat", "Right. Very similar meaning."], ["skyscraper", "Very different meaning."], ["spaghetti", "Different topic."])),
           round("happy", "😄", "\"happy\"", check("Which word is closest?", "Think about meaning.", ["joyful", "Right. Near-synonyms sit close together."], ["refrigerator", "Unrelated."])),
-          round("bank", "🏦", "\"bank\" can mean a money bank or a river bank.", check("Where might it sit?", "It's used in two ways.", ["Between money words and river words, and context helps choose", "Right. Lesson 12.3 shows how context picks the meaning."], ["Only near money words", "It also shows up near river words."])),
-          round("bias", "⚠️", "In some training text, \"nurse\" appears near \"she\" much more than \"he\".", check("What might the map learn?", "It learns from how words are used.", ["A stereotype linking nurses with women", "Right. Maps can pick up stereotypes from text, so builders test and adjust."], ["Nothing, maps are always neutral", "Maps reflect the text they learned from."])),
+          round("bank", "🏦", "\"bank\" can mean a money bank or a river bank.", check("Where might it sit?", "It's used in two ways.", ["Between money words and river words", "Right. Lesson 12.3 shows how context picks the meaning."], ["Only near money words, like \"cash\"", "It also shows up near river words."])),
+          round("bias", "⚠️", "In some training text, \"nurse\" appears near \"she\" much more than \"he\".", check("What might the map learn?", "It learns from how words are used.", ["A stereotype linking nurses with women", "Right. Maps can pick up stereotypes from text, so builders test and adjust."], ["Nothing bad: word maps are always neutral", "Maps reflect the text they learned from."])),
         ],
       },
       takeaways: [
@@ -146,7 +146,7 @@ export const MODULE_12: CourseModuleDef = {
             "In \"She swung the bat and hit a home run\", which words help the most?",
             "Which words are about baseball?",
             ["\"swung\" and \"home run\"", "Right. Those point to baseball."],
-            ["\"She\" and \"the\"", "Those don't help decide which bat."],
+            ["\"She\" and \"the\" and \"and\"", "Those don't help decide which bat."],
           ),
         ),
         step(
@@ -169,10 +169,10 @@ export const MODULE_12: CourseModuleDef = {
         kind: "predict",
         prompt: "Use the context, like attention does, to choose the meaning.",
         rounds: [
-          round("bark", "🌳", "\"The bark on the old tree was rough.\"", check("What does \"bark\" mean?", "Which words are nearby?", ["The outside of a tree", "Right. \"Tree\" and \"rough\" give it away."], ["A dog's sound", "Not with \"tree\" and \"rough\" nearby."])),
-          round("light", "🪶", "\"The box was so light I lifted it with one finger.\"", check("What does \"light\" mean?", "Lifting…", ["Not heavy", "Right."], ["Brightness", "\"Lifted\" points to weight, not brightness."])),
+          round("bark", "🌳", "\"The bark on the old tree was rough.\"", check("What does \"bark\" mean?", "Which words are nearby?", ["The outside of a tree", "Right. \"Tree\" and \"rough\" give it away."], ["The sound that a dog makes", "Not with \"tree\" and \"rough\" nearby."])),
+          round("light", "🪶", "\"The box was so light I lifted it with one finger.\"", check("What does \"light\" mean?", "Lifting…", ["Not heavy", "If one finger can lift it, \"light\" has to be about weight."], ["Brightness", "\"Lifted\" points to weight, not brightness."])),
           round("it", "🐕", "\"The dog chased the ball until it was tired.\"", check("What is \"it\"?", "What gets tired?", ["The dog", "Right. Balls don't get tired."], ["The ball", "Balls can't be tired."])),
-          round("they", "🧑‍🤝‍🧑", "\"The students thanked the coaches because they had worked so hard on the trip.\"", check("Who does \"they\" most likely mean?", "This one is tricky, even for people.", ["The coaches, who planned the trip", "Most likely, since students are thanking them. Some sentences really are unclear, and chatbots can guess wrong too."], ["The students", "Possible, but the students are the ones saying thanks, so the coaches fit better."])),
+          round("they", "🧑‍🤝‍🧑", "\"The students thanked the coaches because they had worked so hard on the trip.\"", check("Who does \"they\" most likely mean?", "This one is tricky, even for people.", ["The coaches, who planned the trip", "Most likely, since students are thanking them. Some sentences really are unclear, and chatbots can guess wrong too."], ["The students, who went on the trip", "Possible, but the students are the ones saying thanks, so the coaches fit better."])),
         ],
       },
       takeaways: [
@@ -235,9 +235,9 @@ export const MODULE_12: CourseModuleDef = {
           ],
         },
         questions: [
-          round("facts", "📅", "You need the year a famous event happened.", check("Which temperature?", "Facts want predictable.", ["Very low", "Right."], ["Way too high", "That might give gibberish or a random year."])),
+          round("facts", "📅", "You need the year a famous event happened.", check("Which temperature?", "Facts want predictable.", ["Very low", "A low temperature sticks to the most likely words, which is what you want for facts."], ["Way too high", "That might give gibberish or a random year."])),
           round("story", "📖", "You want wild ideas for a fantasy story.", check("Which temperature works best?", "Creative, but still makes sense.", ["High", "Right. Creative but still readable."], ["Very low", "You'd get plain, predictable ideas."])),
-          round("why", "🎲", "At \"way too high\", the sentence made no sense.", check("Why?", "What kind of words get picked?", ["It picked too many unlikely words", "Right. Unlikely words in a row turn into nonsense."], ["The chatbot was broken", "It worked as set; the setting was just too extreme."])),
+          round("why", "🎲", "At \"way too high\", the sentence made no sense.", check("Why?", "What kind of words get picked?", ["It picked too many unlikely words", "Right. Unlikely words in a row turn into nonsense."], ["The chatbot was broken that time", "It worked as set; the setting was just too extreme."])),
         ],
       },
       takeaways: [
@@ -265,8 +265,8 @@ export const MODULE_12: CourseModuleDef = {
           check(
             "Which is a limit of a chatbot on its own?",
             "Remember what it can't do alone.",
-            ["It can't check whether its own answers are true", "Right. It predicts text; it doesn't fact-check."],
-            ["It can't write sentences", "Writing sentences is what it does best."],
+            ["It can't check if its own answers are true", "Right. It predicts text; it doesn't fact-check."],
+            ["It can't write sentences that make sense", "Writing sentences is what it does best."],
           ),
         ),
         step(
@@ -280,7 +280,7 @@ export const MODULE_12: CourseModuleDef = {
             "Some chatbot apps have a memory feature that saves notes about you. Why be careful?",
             "What might get saved?",
             ["Anything personal you share might be stored", "Right. Keep personal info out of chats."],
-            ["Memory makes chatbots always correct", "Memory doesn't make answers correct."],
+            ["A memory makes a chatbot correct every time", "Memory doesn't make answers correct."],
           ),
         ),
       ],

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { birthYearOptions, isSurelyOldEnough } from "@/core/accounts/accounts";
 import { recentlyUnder13, rememberUnder13 } from "@/services/accounts/ageGate";
 import { createOwnAccount, sendParentLink, signOut, useAccount } from "@/services/accounts/browser";
@@ -29,8 +29,14 @@ type Step = "age" | "own" | "parent";
 export default function SignUp() {
   const account = useAccount();
   const [step, setStep] = useState<Step>("age");
+  const heading = useRef<HTMLHeadingElement>(null);
 
-  if (account.status === "loading") return <div className="h-96" aria-hidden />;
+  // On a new step, move to its heading so screen readers and keyboards don't get left behind.
+  useEffect(() => {
+    if (step !== "age") heading.current?.focus();
+  }, [step]);
+
+  if (account.status === "loading") return <p className="h-96 pt-10 text-center text-muted">Loading…</p>;
 
   if (account.status === "off") {
     return (
@@ -74,7 +80,7 @@ export default function SignUp() {
     <div className="animate-pop mx-auto max-w-lg space-y-6">
       <div className="text-center">
         <p className="mb-3 font-bold text-primary">New account</p>
-        <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
+        <h1 ref={heading} tabIndex={-1} className="text-3xl font-black tracking-tight outline-none sm:text-4xl">
           {step === "age" ? "Let's make your account" : step === "own" ? "Make your account" : "Let's get a grown-up"}
         </h1>
       </div>
@@ -157,6 +163,7 @@ function OwnAccountStep({ onBack }: { onBack: () => void }) {
   const [name, setName] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [made, setMade] = useState(false);
 
   async function create(pin: string, details: AccountDetails) {
     setName(details.firstName);
@@ -165,7 +172,21 @@ function OwnAccountStep({ onBack }: { onBack: () => void }) {
     const result = await createOwnAccount(pin, details);
     setBusy(false);
     if (result.ok) setNickname(result.nickname);
-    else setError(result.error);
+    else {
+      setError(result.error);
+      setMade(result.made === true);
+    }
+  }
+
+  if (made) {
+    return (
+      <section className={`${panel} space-y-4 text-center`} role="alert">
+        <p className="font-bold">{error}</p>
+        <Link href="/sign-in" className="btn-primary inline-block rounded-2xl px-6 py-3 font-black">
+          Go to sign in
+        </Link>
+      </section>
+    );
   }
 
   if (nickname) {
@@ -175,8 +196,7 @@ function OwnAccountStep({ onBack }: { onBack: () => void }) {
   return (
     <section className={`${panel} space-y-4`}>
       <p className="font-semibold text-muted">
-        Pick a username and a 4-digit PIN. That&apos;s how you sign in, so you don&apos;t need an email. Add your
-        first name if you want the site to say hi to you by name.
+        Pick a username and a 4-digit PIN. That&apos;s how you sign in, so you don&apos;t need an email.
       </p>
       <PinFields onSubmit={create} label="Make my account" busy={busy} askAccount="self" />
       {error && <p role="alert" className="font-bold text-warn">{error}</p>}
@@ -206,17 +226,19 @@ function ParentEmailStep() {
   if (sent) {
     return (
       <section className={`${panel} space-y-4 text-center`} role="status">
-        <p className="text-4xl" aria-hidden>
-          📬
-        </p>
         <h2 className="text-2xl font-black">We emailed your grown-up!</h2>
         <p className="rounded-2xl bg-primary-soft px-4 py-3 font-bold">
           Tell them to look for an email called <strong>&ldquo;Your Magic Link&rdquo;</strong> (check the spam folder
           too) and click the link in it.
         </p>
         <p className="font-semibold text-muted">
-          The link opens our parent page, where they&apos;ll read what we save, and choose your username and
-          PIN with you. Then come back and sign in.
+          We sent it to <strong className="break-all text-ink">{email.trim()}</strong>.{" "}
+          <button onClick={() => setSent(false)} className="text-primary underline-offset-4 hover:underline">
+            Wrong email?
+          </button>
+        </p>
+        <p className="font-semibold text-muted">
+          They&apos;ll read what we save, then choose your username and PIN with you. After that, you can sign in.
         </p>
         <p className="font-semibold text-muted">Until then, keep learning. Your progress saves on this computer.</p>
         <Link href="/modules" className="btn-primary inline-block rounded-2xl px-6 py-3 font-black">

@@ -32,7 +32,7 @@ export const MODULE_19: CourseModuleDef = {
             "Where does a chatbot actually run?",
             "\"The cloud\" is…",
             ["In data centers full of computers", "Right. The cloud is real buildings using real energy."],
-            ["Inside your phone's screen", "Big chatbots run on powerful computers in data centers."],
+            ["Inside the screen of your phone", "Big chatbots run on powerful computers in data centers."],
           ),
         ),
         step(
@@ -57,9 +57,9 @@ export const MODULE_19: CourseModuleDef = {
         prompt: "Predict which task in each pair takes more computing (and so more energy).",
         rounds: [
           round("train", "🏋️", "Training a giant AI model vs. asking it one question.", check("Which takes more?", "Training happens over weeks on thousands of computers.", ["Training the model", "Right. Training is the biggest single energy use."], ["Asking one question", "One question is tiny compared to training."])),
-          round("video", "🎬", "Asking AI for a one-line answer vs. a one-minute AI video.", check("Which takes more?", "A video is many pictures.", ["The AI video", "Right."], ["The one-line answer", "Text is much lighter."])),
+          round("video", "🎬", "Asking AI for a one-line answer vs. a one-minute AI video.", check("Which takes more?", "A video is many pictures.", ["The AI video", "A video is made of many pictures every second, and each one takes work to create."], ["The one-line answer", "Text is much lighter."])),
           round("calc", "🧮", "Adding 25 + 17 on a calculator vs. asking a big chatbot.", check("Which takes more?", "Simple tools use tiny amounts of energy.", ["Asking the big chatbot", "Right. For simple math, a calculator is far lighter."], ["The calculator", "Calculators use very little energy."])),
-          round("many", "🌐", "One person's question vs. the same question asked by millions of people each day.", check("Why does everyday use matter?", "Small amounts add up.", ["Millions of small uses add up to a lot", "Right."], ["It doesn't matter", "Tiny amounts times millions is big."])),
+          round("many", "🌐", "One person's question vs. the same question asked by millions of people each day.", check("Why does everyday use matter?", "Small amounts add up.", ["Millions of small uses add up to a lot", "One question is tiny, but millions of people ask them every day."], ["It doesn't, because each use is so small", "Tiny amounts times millions is big."])),
         ],
       },
       takeaways: [
@@ -86,8 +86,8 @@ export const MODULE_19: CourseModuleDef = {
           check(
             "How can AI help with forests?",
             "Satellites take lots of pictures.",
-            ["Spotting illegal tree cutting in satellite images", "Right. AI can scan far more images than people could."],
-            ["Planting trees by itself", "AI helps analyze data; people still do the planting."],
+            ["Spotting illegal cutting in satellite images", "Right. AI can scan far more images than people could."],
+            ["Planting new trees all by itself, with no people", "AI helps analyze data; people still do the planting."],
           ),
         ),
         step(
@@ -100,8 +100,8 @@ export const MODULE_19: CourseModuleDef = {
           check(
             "Why is AI useful for environmental science?",
             "What kind of data do scientists have?",
-            ["There's huge amounts of data to search for patterns", "Right."],
-            ["Nature has no data", "Nature produces tons of data."],
+            ["There are huge amounts of data to search", "Satellites and sensors collect far more than people could ever read through."],
+            ["Nature doesn't have any data to collect", "Nature produces tons of data."],
           ),
         ),
       ],
@@ -156,8 +156,8 @@ export const MODULE_19: CourseModuleDef = {
           check(
             "What makes a data center's climate impact smaller?",
             "Where does its power come from?",
-            ["Running on clean energy like solar and wind", "Right."],
-            ["Painting it green", "Ha! The energy source is what matters."],
+            ["Running on clean energy, like solar", "The computers use the same amount of power, but making it causes less pollution."],
+            ["Painting the whole building green", "Ha! The energy source is what matters."],
           ),
         ),
       ],
@@ -217,8 +217,8 @@ export const MODULE_19: CourseModuleDef = {
           check(
             "Which task fits a chatbot best?",
             "Something flexible and hard for simple tools.",
-            ["Explaining a confusing science idea in a different way", "Right."],
-            ["Finding 7 × 8", "A calculator or memory is better."],
+            ["Explaining a confusing science idea", "It can explain the same idea a new way until one clicks. Check the facts, though."],
+            ["Finding the answer to 7 × 8 quickly", "A calculator or memory is better."],
           ),
         ),
       ],
@@ -228,8 +228,8 @@ export const MODULE_19: CourseModuleDef = {
         prompt: "Choose the best tool for each made-up task.",
         scenes: [
           scene("math", "➗", "You need to calculate 348 × 27 for homework (you're allowed a calculator).", "Best tool?", ["A calculator", "Right. Accurate and uses almost no energy."], ["A chatbot", "It might even get it wrong, and uses more energy."]),
-          scene("define", "📖", "You need the definition of \"photosynthesis\".", "Best tool?", ["A dictionary or your textbook", "Right. Reliable and simple."], ["An AI video generator", "Far more than needed."]),
-          scene("explain", "🤔", "You've read your textbook three times and still don't understand how vaccines work.", "Best tool?", ["Ask a teacher, or use a chatbot to explain it differently, then check with your textbook", "Right. A good fit for a chatbot, plus checking."], ["Just a calculator", "A calculator can't explain vaccines."]),
+          scene("define", "📖", "You need the definition of \"photosynthesis\".", "Best tool?", ["A dictionary or your textbook", "Right. Reliable and simple."], ["An AI tool that makes videos", "Far more than needed."]),
+          scene("explain", "🤔", "You've read your textbook three times and still don't understand how vaccines work.", "Best tool?", ["Ask a teacher, or a chatbot plus your textbook", "Right. A good fit for a chatbot, plus checking."], ["Just use a calculator, since it's always correct", "A calculator can't explain vaccines."]),
           scene("weather", "🌦️", "You want tomorrow's weather.", "Best tool?", ["A weather app", "Right. Made for exactly that."], ["A chatbot without internet access", "It doesn't know tomorrow's weather."]),
         ],
       },
@@ -271,8 +271,8 @@ export const MODULE_19: CourseModuleDef = {
           check(
             "Why measure a green project's results?",
             "How do you know it helps?",
-            ["To show it really helps more than it costs", "Right."],
-            ["Measuring is a waste of time", "Without measuring, you can't know if it works."],
+            ["To show it helps more than it costs", "A project that sounds green could still use more than it saves. Numbers tell you."],
+            ["You don't need to: it's a waste of time", "Without measuring, you can't know if it works."],
           ),
         ),
       ],

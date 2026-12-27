@@ -30,9 +30,9 @@ export const MODULE_17: CourseModuleDef = {
           check(
             "Which permission does a calculator app need?",
             "What does a calculator do?",
-            ["None of these: not camera, location, or contacts", "Right. A calculator just needs to calculate."],
-            ["Your contacts", "Calculating doesn't need your contacts."],
-            ["Your location", "Math works the same everywhere."],
+            ["None: not camera, location, or contacts", "Right. A calculator just needs to calculate."],
+            ["Your contacts, so it can share answers", "Calculating doesn't need your contacts."],
+            ["Your location, so it knows where you are", "Math works the same everywhere."],
           ),
         ),
         step(
@@ -92,8 +92,8 @@ export const MODULE_17: CourseModuleDef = {
           check(
             "Which is face recognition (identification)?",
             "One face vs. many.",
-            ["A camera in a store compares shoppers' faces to a big database", "Right. That's figuring out who someone is."],
-            ["Your phone checks it's you before unlocking", "That's verification: one face, one owner."],
+            ["A store camera compares shoppers to a database", "Right. That's figuring out who someone is."],
+            ["Your phone checks that it's you before unlocking", "That's verification: one face, one owner."],
           ),
         ),
         step(
@@ -107,7 +107,7 @@ export const MODULE_17: CourseModuleDef = {
             "Why is face data extra sensitive?",
             "Can you get a new face?",
             ["You can't change your face like a password", "Right. Once it's leaked or misused, you can't reset it."],
-            ["Faces are boring data", "Faces are some of the most sensitive data there is."],
+            ["It isn't: a face is pretty boring data to have", "Faces are some of the most sensitive data there is."],
           ),
         ),
       ],
@@ -166,8 +166,8 @@ export const MODULE_17: CourseModuleDef = {
           check(
             "What's the safest way to post a vacation photo?",
             "When are you no longer there?",
-            ["Post it after you get home, without the exact location", "Right."],
-            ["Post your live location while you're there", "That tells strangers exactly where you are right now."],
+            ["Post it once you're home, without the location", "By then nobody can use the photo to find you or to know your home is empty."],
+            ["Post your live location while you're still there", "That tells strangers exactly where you are right now."],
           ),
         ),
       ],
@@ -176,10 +176,10 @@ export const MODULE_17: CourseModuleDef = {
         kind: "predict",
         prompt: "Jordan is a made-up student whose app shared location all week. Predict what the data reveals.",
         rounds: [
-          round("night", "🌙", "Every night from 9 p.m. to 7 a.m., Jordan's phone is at the same house.", check("What does that reveal?", "Where do people sleep?", ["Where Jordan lives", "Right."], ["Jordan's favorite food", "Location doesn't show food preferences."])),
+          round("night", "🌙", "Every night from 9 p.m. to 7 a.m., Jordan's phone is at the same house.", check("What does that reveal?", "Where do people sleep?", ["Where Jordan lives", "Where a phone spends every night is almost always its owner's home."], ["Jordan's favorite food", "Location doesn't show food preferences."])),
           round("day", "🏫", "Weekdays 8 a.m. to 3 p.m., Jordan is at the same building.", check("What does that reveal?", "Where are students on weekdays?", ["Jordan's school", "Right. Now strangers could know where to find Jordan every day."], ["Nothing useful", "It reveals Jordan's daily routine."])),
-          round("tues", "⚽", "Every Tuesday at 5 p.m., Jordan is at a soccer field.", check("Why could that be risky?", "Predictable schedule.", ["A stranger would know where Jordan will be at a set time", "Right. Routines are private information."], ["It's not risky at all", "Predictable routines can be used to find someone."])),
-          round("fix", "⚙️", "Jordan's family wants to keep sharing location with each other only.", check("Best setting?", "Who should see it?", ["Share with family only, and turn off location for apps that don't need it", "Right."], ["Share with everyone publicly", "That exposes Jordan's routine to strangers."])),
+          round("tues", "⚽", "Every Tuesday at 5 p.m., Jordan is at a soccer field.", check("Why could that be risky?", "Predictable schedule.", ["A stranger would know where Jordan will be", "Right. Routines are private information."], ["It's not: a practice time isn't private at all", "Predictable routines can be used to find someone."])),
+          round("fix", "⚙️", "Jordan's family wants to keep sharing location with each other only.", check("Best setting?", "Who should see it?", ["Share with family only, and turn it off elsewhere", "The people who need to know still can, and nobody else can follow the routine."], ["Share with everyone, so that friends can find you", "That exposes Jordan's routine to strangers."])),
         ],
       },
       takeaways: [
@@ -207,8 +207,8 @@ export const MODULE_17: CourseModuleDef = {
           check(
             "Which line in a privacy policy matters most to read carefully?",
             "Who gets your data?",
-            ["\"We may share your data with partners and advertisers.\"", "Right. That says your data leaves the app."],
-            ["\"Welcome to our app!\"", "That's just a greeting."],
+            ["\"We may share your data with partners.\"", "Right. That says your data leaves the app."],
+            ["\"Welcome to our app! We're glad you're here.\"", "That's just a greeting."],
           ),
         ),
         step(
@@ -221,8 +221,8 @@ export const MODULE_17: CourseModuleDef = {
           check(
             "Why do many apps ask your age when you sign up?",
             "Think about COPPA.",
-            ["Kids under 13 need a parent's permission for apps to collect their info", "Right."],
-            ["Just to say happy birthday", "There's a legal reason."],
+            ["Kids under 13 need a parent's permission", "The law is called COPPA, and it's there to protect kids' information."],
+            ["They want to tell you happy birthday", "There's a legal reason."],
           ),
         ),
       ],
@@ -286,8 +286,8 @@ export const MODULE_17: CourseModuleDef = {
           check(
             "What can a parent do under COPPA?",
             "Think about parents and kids under 13.",
-            ["Review and delete their child's information", "Right."],
-            ["Nothing", "COPPA gives parents real rights."],
+            ["Review and delete their child's information", "Parents can see what was collected, have it erased, and say no to more."],
+            ["Nothing, since the company owns the data", "COPPA gives parents real rights."],
           ),
         ),
         step(
@@ -300,8 +300,8 @@ export const MODULE_17: CourseModuleDef = {
           check(
             "You want an old game account and its data deleted. What's a good first step?",
             "Look for the option, get help.",
-            ["Ask a parent to help find the app's delete option", "Right."],
-            ["Just stop using it", "The data stays unless you delete it."],
+            ["Ask a parent to help find the delete option", "Deleting only the app often leaves your account and data behind."],
+            ["Just stop using it, and the data goes away", "The data stays unless you delete it."],
           ),
         ),
       ],

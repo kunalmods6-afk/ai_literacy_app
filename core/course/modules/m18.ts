@@ -30,8 +30,8 @@ export const MODULE_18: CourseModuleDef = {
           check(
             "Is there one right answer to \"Can AI be creative?\"",
             "Do thoughtful people agree?",
-            ["No. Thoughtful people disagree, depending on what they think creativity means", "Right. It's a real debate."],
-            ["Yes, and everyone agrees", "People have different views."],
+            ["No. It depends on what you think creativity means", "Right. It's a real debate."],
+            ["Yes. Everyone who has studied it agrees on the answer", "People have different views."],
           ),
         ),
         step(
@@ -45,7 +45,7 @@ export const MODULE_18: CourseModuleDef = {
             "What can a person bring to a story that AI can't?",
             "Think about lived experience.",
             ["Meaning from their own real experiences", "Right. AI hasn't lived a life."],
-            ["Typing speed", "AI is much faster at producing text."],
+            ["Faster typing and much better spelling", "AI is much faster at producing text."],
           ),
         ),
       ],
@@ -91,7 +91,7 @@ export const MODULE_18: CourseModuleDef = {
           check(
             "Which is using AI as a creative partner?",
             "Who's still doing the creating?",
-            ["Asking AI for 5 story ideas, then writing your own story from one", "Right. You did the creating."],
+            ["Asking for 5 ideas, then writing your own story", "Right. You did the creating."],
             ["Asking AI to write the whole story and turning it in", "That's AI doing the work."],
           ),
         ),
@@ -105,8 +105,8 @@ export const MODULE_18: CourseModuleDef = {
           check(
             "Why keep your own voice in your writing?",
             "What makes it unique?",
-            ["Your ideas and style make it original", "Right."],
-            ["AI writing is always better", "AI writing is often generic. Your voice is unique."],
+            ["Your ideas and style make it original", "AI tends to write in an average way. Nobody else has your stories."],
+            ["You shouldn't: AI writing is always better", "AI writing is often generic. Your voice is unique."],
           ),
         ),
       ],
@@ -115,10 +115,10 @@ export const MODULE_18: CourseModuleDef = {
         kind: "scenario",
         prompt: "Choose the best way to use AI in each made-up creative project.",
         scenes: [
-          scene("comic", "📚", "You're making a comic for fun and you're stuck on a villain idea.", "Best use of AI?", ["Ask for a few villain ideas, then design your own twist", "Right. It sparks ideas; you create."], ["Have AI make the entire comic", "Then it's not really your comic."]),
-          scene("poem", "✍️", "Your English class assignment is to write a poem about a place you love. AI isn't allowed.", "What should you do?", ["Write it yourself, about a real place you love", "Right. Follow the rules, and your real memories make it great."], ["Use AI anyway and don't mention it", "That breaks the rules and isn't honest."]),
-          scene("song", "🎸", "You wrote song lyrics and want feedback before showing friends.", "Best use of AI?", ["Ask for feedback on rhythm, then decide which suggestions to keep", "Right. You stay in charge of your song."], ["Let AI rewrite all the lyrics", "Then they're not your lyrics anymore."]),
-          scene("stuck", "🧱", "You've been stuck on a drawing for an hour.", "What might help?", ["Look at AI-made variations for inspiration, then draw your own", "Right. Inspiration, not copying."], ["Trace an AI image and call it yours", "That's not your original work."]),
+          scene("comic", "📚", "You're making a comic for fun and you're stuck on a villain idea.", "Best use of AI?", ["Ask for villain ideas, then add your own twist", "Right. It sparks ideas; you create."], ["Have AI make the entire comic from start to end", "Then it's not really your comic."]),
+          scene("poem", "✍️", "Your English class assignment is to write a poem about a place you love. AI isn't allowed.", "What should you do?", ["Write it yourself, about a place you love", "Right. Follow the rules, and your real memories make it great."], ["Use AI anyway, and just don't mention it", "That breaks the rules and isn't honest."]),
+          scene("song", "🎸", "You wrote song lyrics and want feedback before showing friends.", "Best use of AI?", ["Ask for feedback, then decide what to keep", "Right. You stay in charge of your song."], ["Let AI rewrite all of the lyrics for you", "Then they're not your lyrics anymore."]),
+          scene("stuck", "🧱", "You've been stuck on a drawing for an hour.", "What might help?", ["Look at AI variations, then draw your own", "Right. Inspiration, not copying."], ["Trace an AI image and say that it's yours", "That's not your original work."]),
         ],
       },
       takeaways: [
@@ -146,8 +146,8 @@ export const MODULE_18: CourseModuleDef = {
           check(
             "In the U.S., can a picture made entirely by AI from a one-line prompt usually be copyrighted?",
             "Who has to be the author?",
-            ["Generally no, because copyright requires a human author", "Right, under current U.S. guidance."],
-            ["Yes, always", "U.S. guidance says a human author is required."],
+            ["Generally no: it needs a human author", "Right, under current U.S. guidance."],
+            ["Yes, always: every picture gets one", "U.S. guidance says a human author is required."],
           ),
         ),
         step(
@@ -160,8 +160,8 @@ export const MODULE_18: CourseModuleDef = {
           check(
             "What's the smartest way to think about AI copyright rules?",
             "Are they settled?",
-            ["They're still being decided, and differ by country", "Right."],
-            ["They'll never change", "They're actively changing."],
+            ["They're still being decided, and differ by country", "Courts and governments are still working on it, so check for the newest rules."],
+            ["They're finished now, and they'll never change again", "They're actively changing."],
           ),
         ),
       ],
@@ -170,10 +170,10 @@ export const MODULE_18: CourseModuleDef = {
         kind: "predict",
         prompt: "Based on current U.S. guidance, predict the answer in each made-up case.",
         rounds: [
-          round("drawn", "✏️", "You drew a comic completely by hand.", check("Is it protected by copyright?", "Who made it?", ["Yes, you're the human author", "Right."], ["No", "Human-made original work is protected."])),
-          round("prompt", "💬", "You typed \"a dragon on a skateboard\" and AI made the whole image.", check("Can the image usually be copyrighted?", "Did a human author it?", ["Generally no, under current U.S. guidance", "Right. The AI made the image."], ["Yes, the prompt makes you the artist", "A short prompt generally isn't enough, under current guidance."])),
-          round("mixed", "📖", "You wrote a story and arranged AI-made pictures throughout it.", check("What could be protected?", "Which parts did you make?", ["Your writing and your arrangement, but not the AI pictures themselves", "Right. That's roughly what the Copyright Office decided in a 2023 comic book case."], ["Nothing at all", "Your own writing and arrangement can be protected."])),
-          round("country", "🌍", "A student in another country asks if the same rules apply to them.", check("What's the best answer?", "Do laws differ?", ["Not necessarily. Rules differ by country and are changing", "Right."], ["Yes, every country has the same rules", "Laws differ between countries."])),
+          round("drawn", "✏️", "You drew a comic completely by hand.", check("Is it protected by copyright?", "Who made it?", ["Yes, you're the human author", "A person made every creative choice, and that's what copyright protects."], ["No, drawings can't be protected", "Human-made original work is protected."])),
+          round("prompt", "💬", "You typed \"a dragon on a skateboard\" and AI made the whole image.", check("Can the image usually be copyrighted?", "Did a human author it?", ["Generally no, under current U.S. guidance", "Right. The AI made the image."], ["Yes, writing the prompt makes you the artist", "A short prompt generally isn't enough, under current guidance."])),
+          round("mixed", "📖", "You wrote a story and arranged AI-made pictures throughout it.", check("What could be protected?", "Which parts did you make?", ["Your writing and arrangement, not the AI pictures", "Right. That's roughly what the Copyright Office decided in a 2023 comic book case."], ["Nothing at all, because some of the comic is AI", "Your own writing and arrangement can be protected."])),
+          round("country", "🌍", "A student in another country asks if the same rules apply to them.", check("What's the best answer?", "Do laws differ?", ["Not necessarily. Rules differ and are changing", "Each country writes its own copyright laws, and many are updating them for AI."], ["Yes, every country in the world has the same rules", "Laws differ between countries."])),
         ],
       },
       takeaways: [
@@ -201,8 +201,8 @@ export const MODULE_18: CourseModuleDef = {
           check(
             "When is labeling AI content most important?",
             "When could people be misled?",
-            ["When people could be fooled into believing something false", "Right."],
-            ["Never", "Labels prevent people from being misled."],
+            ["When people could be fooled by it", "A label matters most for things like fake news photos or a copied voice."],
+            ["Never, since labels don't matter", "Labels prevent people from being misled."],
           ),
         ),
         step(
@@ -216,7 +216,7 @@ export const MODULE_18: CourseModuleDef = {
             "Does using spell-check on an essay need an \"AI was used\" label?",
             "Did it change what you wrote?",
             ["Usually not. It fixed spelling, not your ideas", "Right. Check your class rules to be sure, though."],
-            ["Yes, always", "Small fixes usually don't change your work."],
+            ["Yes, always, even if it only fixed one word", "Small fixes usually don't change your work."],
           ),
         ),
       ],
@@ -261,8 +261,8 @@ export const MODULE_18: CourseModuleDef = {
           check(
             "Which is part of using AI responsibly in a project?",
             "Honesty.",
-            ["Giving honest credit for what AI did", "Right."],
-            ["Hiding that you used AI", "Honesty matters."],
+            ["Giving honest credit for what AI did", "It shows which work is yours and lets people judge the project fairly."],
+            ["Hiding that you used AI to help you", "Honesty matters."],
           ),
         ),
         step(
