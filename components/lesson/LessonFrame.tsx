@@ -1,19 +1,24 @@
 // Wraps every lesson, check, quiz and practice screen: gives the page its unit's color and puts a
-// line at the top saying which module you're in, with a link back to it.
+// line at the top saying which module you're in, with a link back to it and the lesson's video.
 
 import Link from "next/link";
 import ModuleArt, { unitOfModule } from "@/components/art/ModuleArt";
+import type { LessonVideoInfo } from "@/core/course/videos";
+import LessonVideo from "./LessonVideo";
 
 export default function LessonFrame({
   module,
   moduleTitle,
   label,
+  video,
   children,
 }: {
   module: number;
   moduleTitle: string;
   /** What this screen is, e.g. "Lesson 2" or "Module check". */
   label: string;
+  /** The lesson's short video, if it has one yet. */
+  video?: LessonVideoInfo | null;
   children: React.ReactNode;
 }) {
   return (
@@ -28,6 +33,7 @@ export default function LessonFrame({
           </Link>
           <span className="block text-sm text-muted">{label}</span>
         </p>
+        {video && <LessonVideo video={video} />}
       </div>
       {children}
     </div>

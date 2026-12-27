@@ -10,6 +10,7 @@ import type { Score } from "@/core/course/grading";
 import type { GlossaryTerm } from "@/core/course/glossary";
 import type { CourseShape } from "@/core/course/overview";
 import type { PlayCard as Card } from "@/core/course/playNext";
+import type { LessonVideoInfo } from "@/core/course/videos";
 import LessonFrame from "@/components/lesson/LessonFrame";
 import { ActivityHeader, DoneCard, DoneScreen, PickedUp, Takeaways } from "@/components/lesson/ActivityParts";
 import LessonStepView from "@/components/lesson/LessonStepView";
@@ -34,9 +35,11 @@ interface Props {
   words?: GlossaryTerm[];
   /** A game or lab about the same idea, shown on the finish screen. */
   play?: Card | null;
+  /** The lesson's short video, if it has one yet. */
+  video?: LessonVideoInfo | null;
 }
 
-export default function CourseLessonRunner({ lesson, moduleNumber, moduleTitle, next, shape, words = [], play }: Props) {
+export default function CourseLessonRunner({ lesson, moduleNumber, moduleTitle, next, shape, words = [], play, video }: Props) {
   const steps = lesson.steps;
   const place = useLessonPlace(lesson.id, steps.length);
   const [score, setScore] = useState<Score | null>(null);
@@ -51,7 +54,7 @@ export default function CourseLessonRunner({ lesson, moduleNumber, moduleTitle, 
   }
 
   return (
-    <LessonFrame module={moduleNumber} moduleTitle={moduleTitle} label={`Lesson ${lesson.number}: ${lesson.title}`}>
+    <LessonFrame module={moduleNumber} moduleTitle={moduleTitle} label={`Lesson ${lesson.number}: ${lesson.title}`} video={video}>
       {phase === "learn" && <ModuleProgress parts={["Learn", lesson.activityTitle]} current={0} detail={`${place.at + 1} of ${steps.length}`} />}
       {phase !== "done" && <PickedUp place={place} />}
 

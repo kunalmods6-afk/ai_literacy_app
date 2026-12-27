@@ -7,6 +7,7 @@ import { GLOSSARY } from "@/core/course/glossary";
 import { courseShape } from "@/core/course/outline";
 import { activityPictures } from "@/core/course/pictures";
 import { playAfter } from "@/core/course/playNext";
+import { lessonVideo } from "@/core/course/videos";
 
 // One lesson from Modules 2-30. Only this lesson's content is sent to the browser.
 
@@ -42,6 +43,7 @@ export default async function LessonPage({ params }: PageProps<"/course/[module]
         shape={courseShape()}
         words={GLOSSARY.filter((g) => g.lesson === found.l.id)}
         play={playAfter(found.l.id)}
+        video={lessonVideo(found.l.id)}
       />
     </LessonExtras>
   );
