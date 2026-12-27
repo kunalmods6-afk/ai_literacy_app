@@ -7,8 +7,9 @@
 import { useCallback, useSyncExternalStore } from "react";
 import type { QuizId } from "@/core/modules/registry";
 import { parseQuizResults, recordQuizResult, type QuizResultMap } from "@/core/quiz/quiz";
+import { STORAGE_KEYS, announceSaved } from "./localSaved";
 
-const STORAGE_KEY = "ai-literacy-quiz-v1";
+const STORAGE_KEY = STORAGE_KEYS.quiz;
 const EMPTY: QuizResultMap = {};
 
 const listeners = new Set<() => void>();
@@ -30,6 +31,7 @@ function save(results: QuizResultMap) {
     // Storage can be full or blocked. The score just won't be remembered.
   }
   listeners.forEach((l) => l());
+  announceSaved();
 }
 
 function subscribe(listener: () => void) {

@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# AI Explorers: rules for every session
+# Alzara (formerly AI Explorers): rules for every session
 
 An AI literacy **website** for middle schoolers, built by three high school students for next
 year's Congressional App Challenge. Website only, no mobile app yet; it will become an app later,
@@ -14,8 +14,27 @@ so logic stays separate from screens.
 ## Current stage: simple prototype
 - **In scope now:** home page, a Modules page, and 4 lessons, progress saved in the browser. Waiting on the team:
   Module 3 "real or AI" images, and a decision on what students train the Module 4 model on.
+- **Built beyond v1 (Dec 2026, at Kunal's request; needs team + advisor review before launch):**
+  all 30 modules / 149 lessons from `docs/full-course-plan.md` (content in `core/course/modules/`,
+  pages at `/course/N/L`), module checks (`/course/N/check`), study sheets (`/course/N/summary`),
+  unit practice (`/practice/U`), badges, certificate (no name), glossary, grown-ups guide (`/guide`),
+  61 daily challenges, 100 games (`/games`; six kinds with their own rules in `core/games/rules.ts`,
+  content in `core/games/content/`, structure modeled on Coinly: role, short turns, meters, target,
+  replay for a best score; scores stay in this browser and are NOT synced to accounts), and a Night / Day theme picker. Visual design "quiet page, lively content" (Dec 25, after Kunal rejected the CGI look, the plain white one and a loud six-color one; studied from Brilliant, Linear, Notion, Stripe, Duolingo): light gray page, white rounded cards with a hairline and small shadow, Hanken Grotesk at 500-600, ONE blue main button per screen. Unit hues (`data-unit="1..6"`) appear only in the module drawings, their pale tiles and badges, never as big color blocks. Home is one screen on laptops with a trainable cat/dog classifier (`components/home/Playground.tsx`, math in `core/playground/`). `/modules` shows one unit at a time with tabs. `SiteNav` is on every page. Lesson screens share `components/lesson/ActivityParts.tsx` (read left, answer right on a `unit-panel`; feedback and Continue in one sticky `ActionBar`; no footer); use those parts for any new activity. No emoji as interface decoration, no photos, video, glows, gradients or star fields; pen renders are off the site (files kept in `public/images/brand/` and `blender/`). Tokens and roles at the top of `app/globals.css`. Browser code gets the small `courseOutline()`
+  (core/course/outline.ts), never the whole catalog.
 - **Not yet (don't build unless asked):** pre/post quizzes, misconception engine,
-  any accounts, Supabase, LLM calls, hosting/Vercel, AI_USAGE.md.
+  LLM calls, hosting/Vercel, AI_USAGE.md.
+- **Accounts (team decision, 2026-12-05, updated same day):** optional. Students go Sign in ->
+  "Create one!" -> birth month + year (menus, never saved; neutral, not "are you 13?").
+  **13+:** choose a username + PIN, no parent (`children.parent_id` is null).
+  **Under 13:** the student types a parent's email; the parent gets the link, agrees to the notice,
+  and picks the username + PIN with the child. An under-13 answer is remembered in the browser for a day.
+  Optional **first name** (decided 2026-12-06): under 13 only the parent types it, after consent;
+  13+ students may type their own. Letters only, no spaces, max 20 (`cleanFirstName`). Stored
+  AES-256-GCM encrypted in `student_names` (RLS on, no policies: server only), key
+  `NAME_ENCRYPTION_KEY`. Used only for greeting. No student email on any account.
+  Every lesson works without an account.
+  Setup: `docs/accounts-setup.md`. Background: `docs/accounts-and-consent-plan.md`.
 - **No teacher accounts.** Students use the site on their own.
 - **No LLM calls** in the prototype. All activity answers and feedback are prepared ahead of time.
 
@@ -61,11 +80,19 @@ Students should spend most of their time doing, not reading.
 - Use a fixed set of prepared images and answers. Never generate images live.
 
 ## Privacy (users are middle schoolers, some under 13)
-- Collect no personal data. No email, no password, no real names.
+- Collect as little as possible from students. No student email, last name, birthday, or school.
+  Personal data: the parent's email (sign-in and consent) and an optional, encrypted student
+  first name (see Accounts). Never put the first name in logs, URLs, or the browser-readable
+  `children` table. Children sign in with a
+  chosen username + 4-digit PIN; the PIN is never stored. Usernames (decided 2026-12-06): 3-16
+  letters/numbers/_, case-insensitive unique (`username_lower`), can't contain the first name,
+  small blocked-words list (`cleanUsername`). DB column is still `children.nickname`.
+- Any change to what is collected must update `core/accounts/notice.ts` and bump
+  `CONSENT_NOTICE_VERSION`, and be reviewed by the team's adult advisor.
 - Never send anything a student typed, or any student name, to an LLM API.
 - Avoid free-text inputs; kids will type personal info into them.
 
 ## Libraries
-- Approved: next, react, tailwindcss, vitest. TensorFlow.js and Supabase libraries when those
-  stages start.
+- Approved: next, react, tailwindcss, vitest, @supabase/supabase-js. TensorFlow.js when that
+  stage starts.
 - **Ask before adding any other library or service.** (zod: not for now.)

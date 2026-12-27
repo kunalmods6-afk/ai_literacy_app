@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
-import LessonPath from "@/components/LessonPath";
-import { COURSE_MODULES } from "@/core/modules/registry";
+import ContinueCard from "@/components/course/ContinueCard";
+import CourseMap from "@/components/course/CourseMap";
+import { courseOutline } from "@/core/course/outline";
+import { COURSE, MODULE_1_CARD, UNITS, lessonCount } from "@/core/course/catalog";
 
 export const metadata: Metadata = {
-  title: "Modules · AI Explorers",
+  title: "Modules · Alzara",
 };
 
 export default function ModulesPage() {
   return (
     <div className="space-y-8">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-black tracking-tight sm:text-4xl">Modules</h1>
-        <p className="text-lg text-muted">
-          Pick a lesson. Go in order if it&apos;s your first time. Your progress saves in this browser.
+      <div>
+        <h1 className="text-4xl sm:text-5xl">Modules</h1>
+        <p className="mt-3 text-lg text-muted">
+          {COURSE.length + 1} modules and {lessonCount()} lessons, 5 to 10 minutes each. Go in order or jump around.
         </p>
       </div>
-
-      {COURSE_MODULES.map((m, i) => (
-        <LessonPath key={m.title} module={m} number={i + 1} />
-      ))}
+      <ContinueCard outline={courseOutline()} />
+      <CourseMap units={UNITS} module1={MODULE_1_CARD} modules={COURSE.map((m) => ({ number: m.number, title: m.title, icon: m.icon, summary: m.summary, lessons: m.lessons.map((l) => ({ id: l.id })) }))} />
     </div>
   );
 }

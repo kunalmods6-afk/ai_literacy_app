@@ -1,128 +1,169 @@
 @import "tailwindcss";
 
 /*
-  COLOR THEMES
-  Every color on the site comes from the variables below. To switch the whole site to
-  another theme, change data-theme on <html> in app/layout.tsx:
-    "path" (current), "midnight", "teal", "grape", "sky"
-  Role rule for "path": --accent (gold) means "finished" only. Don't use it for labels or decoration.
+  ALZARA DESIGN SYSTEM: quiet page, lively content
+  Studied from Brilliant, Linear, Notion, Stripe and Duolingo (Dec 2026). What they share: a neutral
+  page, medium-weight type, one clear button per screen, soft cards with a hairline and a small
+  shadow, and color saved for the content itself. The page should never compete with the lesson.
+
+  Type: Hanken Grotesk, one family, headings at 600.
+
+  Color roles:
+    --primary    blue: the main button, links, progress, the selected answer
+    --unit       the hue of a unit (data-unit="1".."6"). Only for drawings, their tiles and badges.
+    --accent     gold: things a student EARNED
+    --success / --warn   feedback after answering only
+
+  Two themes (footer picker, saved in this browser): "daylight" (default) and "ink" (night).
 */
 
-
 :root,
-[data-theme="teal"] {
-  /* Teal & Tangerine: cool teal base, warm orange accent */
-  --canvas: #f3f7f6;
-  --surface: #ffffff;
-  --ink: #0f2a2e;
-  --muted: #4a6266;
-  --line: #d3e2df;
-  --primary: #0e7c7b;
-  --primary-strong: #095857;
-  --primary-soft: #dcf0ee;
-  --on-primary: #ffffff;
-  --accent: #f27a1a;
-  --accent-strong: #a84d05;
-  --accent-soft: #ffead6;
-  --success: #13743a;
-  --success-soft: #e2f4e8;
-  --warn: #9a5b00;
-  --warn-soft: #fff1cc;
-}
-
-[data-theme="midnight"] {
-  /* Night Sky: deep navy, cyan, warm starlight amber. Dark mode. */
-  color-scheme: dark;
-  --canvas: #0f1630;
-  --surface: #172045;
-  --ink: #eef1fb;
-  --muted: #aab4d8;
-  --line: #2c3868;
-  --primary: #3dd6f5;
-  --primary-strong: #1683a0;
-  --primary-soft: #14304f;
-  --on-primary: #06202b;
-  --accent: #ffc04d;
-  --accent-strong: #ffd27f;
-  --accent-soft: #3a2f16;
-  --success: #6be39b;
-  --success-soft: #133626;
-  --warn: #ffa98a;
-  --warn-soft: #3d221d;
-}
-
-[data-theme="grape"] {
-  /* Grape & Sunshine: violet + yellow, playful */
-  --canvas: #f8f5ff;
-  --surface: #ffffff;
-  --ink: #221a3a;
-  --muted: #5b5375;
-  --line: #e2d9f3;
-  --primary: #6d28d9;
-  --primary-strong: #4c1d95;
-  --primary-soft: #ede4ff;
-  --on-primary: #ffffff;
-  --accent: #f5b800;
-  --accent-strong: #7a5900;
-  --accent-soft: #fff4cc;
-  --success: #13743a;
-  --success-soft: #e2f4e8;
-  --warn: #9a5b00;
-  --warn-soft: #fff1cc;
-}
-
-[data-theme="sky"] {
-  /* Sky & Coral: bright blue + coral, clean and modern */
-  --canvas: #f4f7fc;
-  --surface: #ffffff;
-  --ink: #14213d;
-  --muted: #4f5d78;
-  --line: #d9e1ef;
-  --primary: #2563eb;
-  --primary-strong: #1e40af;
-  --primary-soft: #e0e9ff;
-  --on-primary: #ffffff;
-  --accent: #f0645a;
-  --accent-strong: #b3362d;
-  --accent-soft: #ffe4e1;
-  --success: #13743a;
-  --success-soft: #e2f4e8;
-  --warn: #9a5b00;
-  --warn-soft: #fff1cc;
-}
-
-/* Listed last so it wins over the :root default above. */
-[data-theme="path"] {
-  /* Chunky Path: white, cobalt blue, gold for finished lessons. Rounded and bright. */
+[data-theme="daylight"] {
+  color-scheme: light;
   --canvas: #ffffff;
+  --page: #f7f7f8;
   --surface: #ffffff;
-  --ink: #1f2937;
-  --muted: #5b6472;
-  --line: #e3e7ee;
-  --line-edge: #c9d0db;
-  --primary: #1769d6;
-  --primary-strong: #0f4fa8;
-  --primary-soft: #e5f0ff;
+  --surface-raised: #fafafb;
+  --ink: #1a1b1f;
+  --muted: #62656f;
+  --line: #e7e7ea;
+  --line-strong: #d6d7dc;
+  --primary: #2b5bea;
+  --primary-strong: #1f48c4;
+  --primary-soft: #eef3ff;
   --on-primary: #ffffff;
-  --accent: #ffc61a;
-  --accent-strong: #8a6400;
-  --accent-edge: #d9a400;
-  --accent-soft: #fff4cc;
-  --success: #237a34;
-  --success-bright: #2f9e44;
-  --success-edge: #1f6b2d;
-  --success-soft: #e6f7e9;
-  --warn: #b54708;
-  --warn-soft: #fff1e6;
+  --accent: #f0ab18;
+  --accent-strong: #8a5a00;
+  --accent-edge: #b47e00;
+  --accent-soft: #fdf3d9;
+  --success: #12813f;
+  --success-bright: #18a34f;
+  --success-edge: #0e6a33;
+  --success-soft: #e6f5eb;
+  --warn: #b9410e;
+  --warn-soft: #fdefe7;
+  --fill: #f1f1f3;
+  --fill-strong: #e6e7eb;
+  --elev: 0 0 0 1px rgb(20 22 30 / 0.06), 0 1px 2px rgb(20 22 30 / 0.04), 0 10px 28px -16px rgb(20 22 30 / 0.14);
+  --cat: #ef6a3a;
+  --cat-soft: #fdeee7;
+  --dog: #2b5bea;
+  --dog-soft: #eaf0ff;
+  --glass: rgb(255 255 255 / 0.88);
+  --btn: #17181c;
+  --btn-edge: #000000;
+  --on-btn: #ffffff;
+}
+
+[data-theme="ink"] {
+  color-scheme: dark;
+  --canvas: #131416;
+  --page: #131416;
+  --surface: #1b1c1f;
+  --surface-raised: #222327;
+  --ink: #f1f1ee;
+  --muted: #a3a6ad;
+  --line: #2c2d31;
+  --line-strong: #3b3c41;
+  --primary: #7aa5ff;
+  --primary-strong: #a3c1ff;
+  --primary-soft: rgb(122 165 255 / 0.13);
+  --on-primary: #0d1424;
+  --accent: #f2b934;
+  --accent-strong: #f6cd6a;
+  --accent-edge: #a87a10;
+  --accent-soft: rgb(242 185 52 / 0.13);
+  --success: #5fd08a;
+  --success-bright: #2fb463;
+  --success-edge: #1d7a42;
+  --success-soft: rgb(95 208 138 / 0.12);
+  --warn: #ff9d73;
+  --warn-soft: rgb(255 157 115 / 0.12);
+  --fill: #222327;
+  --fill-strong: #2b2c31;
+  --elev: 0 0 0 1px var(--line);
+  --cat: #ff8f63;
+  --cat-soft: #33231d;
+  --dog: #7aa5ff;
+  --dog-soft: #1d2538;
+  --glass: rgb(19 20 22 / 0.9);
+  --btn: #f1f1ee;
+  --btn-edge: #9a9a94;
+  --on-btn: #131416;
+}
+
+/* Each unit's hue, used by its drawings, their tiles and its badges. */
+[data-unit] { --unit-on: #ffffff; }
+[data-unit="1"] { --unit: #3a66f0; }
+[data-unit="2"] { --unit: #12a085; }
+[data-unit="3"] { --unit: #a94bc4; }
+[data-unit="4"] { --unit: #ef6a3a; }
+[data-unit="5"] { --unit: #2b9ae8; }
+[data-unit="6"] { --unit: #f0ab18; --unit-on: #2b1f00; }
+
+/* A pale tile of the unit's hue, for a drawing or a highlighted card. */
+.unit-panel {
+  background: color-mix(in srgb, var(--unit) 11%, var(--surface));
+  color: var(--ink);
+}
+[data-theme="ink"] .unit-panel {
+  background: color-mix(in srgb, var(--unit) 18%, var(--surface));
+}
+@layer components {
+  .module-art {
+    color: var(--unit, var(--primary));
+    --art2: color-mix(in srgb, var(--unit, var(--primary)) 45%, var(--surface));
+    --art-bg: var(--surface);
+  }
+}
+/* Cards: white, with a hairline and a small soft shadow. */
+.rounded-3xl.bg-surface {
+  box-shadow: var(--elev);
+}
+.card-link {
+  transition: box-shadow 160ms ease, transform 160ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .rounded-3xl.card-link:hover {
+    box-shadow: 0 0 0 1px var(--line-strong), 0 14px 32px -16px rgb(20 22 30 / 0.24);
+  }
+}
+.handle,
+.handle:focus,
+.handle:focus-visible {
+  outline: none;
+}
+.handle:focus-visible circle:last-child {
+  stroke: var(--primary);
+  stroke-width: 5;
+}
+
+/* Tailwind's scale, retuned once so every screen gets the same calmer shapes and weights. */
+@theme {
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.25rem;
+  --font-weight-black: 600;
+  --font-weight-extrabold: 600;
+  --font-weight-bold: 600;
+  --tracking-wider: 0.08em;
+  --shadow-elev: var(--elev);
 }
 
 @theme inline {
-  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  /* The certificate keeps the same face; there is no second typeface on the site. */
+  --font-serif: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --color-fill: var(--fill);
+  --color-fill-strong: var(--fill-strong);
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-primary: var(--primary);
   --color-primary-strong: var(--primary-strong);
   --color-primary-soft: var(--primary-soft);
@@ -136,113 +177,485 @@
   --color-warn-soft: var(--warn-soft);
 }
 
+html {
+  overflow-x: clip;
+  /* Keep room for the scrollbar so the header does not jump sideways between pages. */
+  scrollbar-gutter: stable;
+}
 body {
-  background: var(--canvas);
+  background-color: var(--page);
   color: var(--ink);
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
-/* "Pressable" 3D buttons: a solid shadow underneath that shrinks when clicked. */
+/* Headings: the same face, bold and slightly tight as they grow. */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+h1 {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+p {
+  text-wrap: pretty;
+}
+/* Lesson content still starts some headings with an emoji. The new design has no stickers:
+   they are hidden (they were already aria-hidden, so screen readers never read them). */
+h1 > span[aria-hidden]:first-child,
+h2 > span[aria-hidden]:first-child {
+  display: none;
+}
+
+/* A fieldset legend behaves like a normal heading instead of sitting on the border. */
+legend {
+  float: left;
+  width: 100%;
+}
+legend + * {
+  clear: both;
+}
+
+input.border-line,
+select.border-line,
+textarea.border-line {
+  border-color: var(--line-strong);
+  background-color: var(--surface);
+}
+input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+::selection {
+  background: var(--primary-soft);
+}
+
+/* Buttons: rounded. One blue one per screen; everything else is the quiet white one. */
+.btn-primary,
+.btn-success,
+.btn-secondary {
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  font-weight: 600;
+}
 .btn-primary,
 .btn-success {
-  background: var(--primary);
-  color: var(--on-primary);
-  box-shadow: 0 5px 0 var(--primary-strong);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  transition: transform 80ms, box-shadow 80ms, filter 120ms;
-}
-/* Green "Continue" after a student answers. */
-.btn-success {
-  background: var(--success-bright, var(--success));
   color: #ffffff;
-  box-shadow: 0 5px 0 var(--success-edge, var(--success));
+  background: #2b5bea;
 }
-.btn-success:hover {
-  filter: brightness(1.06);
-}
-.btn-success:active {
-  transform: translateY(4px);
-  box-shadow: 0 1px 0 var(--success-edge, var(--success));
-}
-.btn-primary:hover {
-  filter: brightness(1.06);
-}
-.btn-primary:active {
-  transform: translateY(4px);
-  box-shadow: 0 1px 0 var(--primary-strong);
+.btn-primary:disabled,
+.btn-success:disabled {
+  background: var(--fill-strong);
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 1;
 }
 .btn-secondary {
   background: var(--surface);
   color: var(--ink);
-  border: 2px solid var(--line);
-  box-shadow: 0 4px 0 var(--line-edge, var(--line));
-  transition: transform 80ms, box-shadow 80ms, border-color 120ms;
+  border-color: var(--line-strong);
 }
-.btn-secondary:hover {
-  border-color: var(--primary);
-}
-.btn-secondary:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--line-edge, var(--line));
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover:not(:disabled),
+  .btn-success:hover:not(:disabled) {
+    background: #1f48c4;
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--fill);
+  }
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
 
-/* Gentle entrance animations. Turned off for people who ask their device for less motion. */
-@keyframes pop-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.animate-pop {
-  animation: pop-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-pop {
-    animation: none;
-  }
-  .btn-primary,
-  .btn-success,
-  .btn-secondary,
-  .path-node {
-    transition: none;
+/* A small label above a heading. */
+@layer components {
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--muted);
   }
 }
 
-/* Round lesson buttons on the Modules page path. They press down like the buttons above. */
+.rule-fade {
+  height: 1px;
+  border: 0;
+  background: var(--line);
+}
+
+/* Number tiles: finished = check on solid ink, up next = the unit color, not started = outlined. */
 .path-node {
-  transition: transform 80ms, box-shadow 80ms;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .path-node--done {
-  --node-edge: var(--accent-edge, var(--accent-strong));
-  background: var(--accent);
-  box-shadow: 0 6px 0 var(--node-edge);
+  background: var(--success-soft);
+  color: var(--success);
 }
 .path-node--next {
-  --node-edge: var(--primary-strong);
   background: var(--primary);
-  box-shadow: 0 6px 0 var(--node-edge), 0 0 0 8px var(--primary-soft);
+  color: var(--on-primary);
 }
 .path-node--open {
-  --node-edge: var(--line-edge, var(--line));
-  background: var(--surface);
-  border: 3px solid var(--line);
-  box-shadow: 0 6px 0 var(--node-edge);
+  color: var(--muted);
+  background: var(--fill);
 }
 .path-node--locked {
-  background: var(--line);
-  filter: grayscale(1);
-  opacity: 0.7;
+  background: var(--fill);
+  color: var(--muted);
 }
-a:active .path-node {
-  transform: translateY(4px);
-  box-shadow: 0 2px 0 var(--node-edge);
+
+/* Answer buttons in lessons, quizzes and games. */
+.option {
+  border: 1.5px solid var(--line-strong);
+  border-radius: 0.875rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .option:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+}
+.option--right {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+.option--wrong {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+.option--rest {
+  opacity: 0.55;
+}
+.option--on {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* ── Lesson screens ─────────────────────────────────────────────────────────────────────────
+   One narrow column for a single card; wider when the screen has two sides (.lesson-wide). */
+.lesson-frame {
+  max-width: 44rem;
+}
+.lesson-frame:has(.lesson-wide) {
+  max-width: 66rem;
+}
+/* Lessons are for focusing: tighter padding and no footer. The top bar still has every link. */
+body:has(.lesson-frame) #main {
+  padding-block: 1.75rem 2rem;
+}
+body:has(.lesson-frame) > footer {
+  display: none;
+}
+
+/* Feedback and the Continue button. Sticks to the bottom of the window until you go on. */
+.action-bar {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem 1.125rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: 0 16px 40px -18px rgb(20 22 30 / 0.35);
+}
+@media (min-width: 640px) {
+  .action-bar {
+    flex-wrap: nowrap;
+  }
+}
+.action-bar--right {
+  border-color: color-mix(in srgb, var(--success) 45%, var(--surface));
+  background: color-mix(in srgb, var(--success) 9%, var(--surface));
+}
+.action-bar--wrong {
+  border-color: color-mix(in srgb, var(--warn) 40%, var(--surface));
+  background: color-mix(in srgb, var(--warn) 8%, var(--surface));
+}
+
+/* Sliders in the simulators: a thick track and a big white handle that's easy to grab. */
+.range {
+  height: 1.75rem;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--fill-strong);
+}
+.range::-moz-range-track {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--fill-strong);
+}
+.range::-webkit-slider-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: -0.5rem;
+  appearance: none;
+  border: 3px solid var(--primary);
+  border-radius: 9999px;
+  background: var(--surface);
+}
+.range::-moz-range-thumb {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 3px solid var(--primary);
+  border-radius: 9999px;
+  background: var(--surface);
+}
+
+/* Grouped list: one bordered surface, rows split by hairlines that start after the number. */
+.inset-group {
+  overflow: hidden;
+  border-radius: var(--radius-3xl);
+  background: var(--surface);
+  box-shadow: var(--elev);
+}
+.inset-group > li {
+  position: relative;
+}
+.inset-group > li + li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 4.25rem;
+  height: 1px;
+  background: var(--line);
+}
+@media (min-width: 640px) {
+  .inset-group > li + li::before {
+    left: 5rem;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .row-link:hover {
+    background: var(--surface-raised);
+  }
+}
+.row-link:active {
+  background: var(--fill-strong);
+  transition: none;
+}
+
+/* ── Motion ────────────────────────────────────────────────────────────────────────────────
+   Small and physical: buttons press, feedback arrives, progress fills. Nothing floats, glows
+   or blurs. People who ask for less motion keep the fades and lose the movement. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  a,
+  button,
+  summary,
+  [role="radio"] {
+    transition:
+      color 120ms ease,
+      background-color 120ms ease,
+      border-color 120ms ease,
+      box-shadow 120ms ease,
+      opacity 120ms ease;
+  }
+}
+
+/* Press: a small, quick give. */
+.btn-primary,
+.btn-success,
+.btn-secondary,
+.option {
+  transition:
+    transform 100ms ease-out,
+    border-color 120ms ease,
+    color 120ms ease,
+    background-color 120ms ease;
+}
+.btn-primary:active:not(:disabled),
+.btn-success:active:not(:disabled),
+.btn-secondary:active,
+.option:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.animate-pop {
+  animation: arrive 220ms var(--ease-out) both;
+}
+/* Kept as a hook; the hero no longer animates in. */
+.focus-in > * {
+  animation: none;
+}
+
+/* Sections fade up once as you reach them (components/motion/Reveal.tsx hides only sections
+   that start below the screen, so nothing can get stuck invisible). */
+.reveal {
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 700ms var(--ease-out);
+}
+.reveal[data-pending] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.stagger > * {
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 600ms var(--ease-out);
+}
+.stagger > :nth-child(2) { transition-delay: 60ms; }
+.stagger > :nth-child(3) { transition-delay: 120ms; }
+.stagger > :nth-child(4) { transition-delay: 170ms; }
+.stagger > :nth-child(5) { transition-delay: 210ms; }
+.stagger > :nth-child(6) { transition-delay: 245ms; }
+.reveal[data-pending] .stagger > * {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.nudge,
+.nudge-down {
+  transition: transform 200ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .nudge { transform: translateX(3px); }
+  .group:hover .nudge-down { transform: translateY(2px); }
+}
+
+@keyframes gauge-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+.gauge {
+  transform-origin: left center;
+  animation: gauge-fill 900ms var(--ease-out) 150ms both;
+}
+.reveal[data-pending] .gauge {
+  animation-play-state: paused;
+}
+
+@keyframes dial-sweep {
+  from {
+    stroke-dashoffset: var(--dial-c);
+  }
+}
+.dial-sweep {
+  animation: dial-sweep 1000ms var(--ease-out) 150ms both;
+}
+
+/* The certificate seal keeps no shine effect; the class stays so the markup needs no change. */
+.foil-glint::after {
+  content: none;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: caret 1060ms steps(1) infinite;
+}
+
+::view-transition-old(.page) {
+  animation: 120ms ease-out both fade-out;
+}
+::view-transition-new(.page) {
+  animation: 200ms ease-out both fade;
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop {
+    animation-name: fade;
+  }
+  .gauge,
+  .dial-sweep {
+    animation: none;
+  }
+  .reveal[data-pending],
+  .reveal[data-pending] .stagger > * {
+    transform: none;
+  }
+  .nudge,
+  .nudge-down {
+    transition: none;
+  }
+  .btn-primary:active:not(:disabled),
+  .btn-success:active:not(:disabled),
+  .btn-secondary:active,
+  .option:active:not(:disabled) {
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A row that can scroll sideways without showing a scrollbar (the top bar on phones). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* The home page is one screen: no footer under it (the top bar has every link). */
+body:has(#home) > footer {
+  display: none;
+}
+/* The home page is one screen on a laptop, so it skips the tall page padding. */
+body:has(#home) #main {
+  padding-block: 2rem;
+}
+
+@media print {
+  .reveal,
+  .stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  body > header,
+  body > footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .print-keep {
+    break-inside: avoid;
+  }
 }

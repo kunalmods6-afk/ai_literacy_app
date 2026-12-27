@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import LessonReview from "@/components/lesson/LessonReview";
+import { ActivityHeader, DoneCard, DoneScreen, Takeaways } from "@/components/lesson/ActivityParts";
 import LessonStepView from "@/components/lesson/LessonStepView";
 import ModuleProgress from "@/components/lesson/ModuleProgress";
-import ScoreRing from "@/components/lesson/ScoreRing";
 import { PROS_CONS_LESSON, PROS_CONS_TAKEAWAYS } from "@/core/modules/pros-vs-cons/lesson";
 import { SCENARIOS, scenarioScore, type ScenarioResult } from "@/core/modules/pros-vs-cons/scenarios";
 import { useProgress } from "@/services/progress/localProgressStore";
@@ -29,12 +28,12 @@ export default function ProsConsModule() {
     .filter(({ r }) => !r.decisionCorrect);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      {step !== "done" && (
+    <div className="space-y-6">
+      {step === "learn" && (
         <ModuleProgress
           parts={PARTS}
-          current={step === "learn" ? 0 : 1}
-          detail={step === "learn" ? `${lessonIndex + 1} of ${LESSON_COUNT}` : undefined}
+          current={0}
+          detail={`${lessonIndex + 1} of ${LESSON_COUNT}`}
         />
       )}
 
@@ -55,9 +54,7 @@ export default function ProsConsModule() {
 
       {step === "decide" && (
         <>
-          <div className="flex justify-end">
-            <LessonReview steps={PROS_CONS_LESSON} />
-          </div>
+          <ActivityHeader title="Should AI do this?" prompt="Make the call, then pick the best reason for it." review={PROS_CONS_LESSON} />
           <ScenarioGame
             key={round}
             onDone={(r) => {
@@ -72,31 +69,32 @@ export default function ProsConsModule() {
       )}
 
       {step === "done" && (
-        <div className="space-y-7 text-center">
-          <ScoreRing correct={score.correct} total={score.total} />
-          <div className="space-y-2">
-            <h1 className="text-3xl font-extrabold tracking-tight">Lesson 3 complete! 🎉</h1>
-            <p className="text-lg text-muted">
-              You earned a point for each good decision and each best reason.
-            </p>
-          </div>
-
-          <div className="rounded-3xl border-2 border-primary bg-primary-soft p-6 text-left">
-            <p className="font-bold">What you learned</p>
-            <ul className="mt-3 space-y-2">
-              {PROS_CONS_TAKEAWAYS.map((t) => (
-                <li key={t} className="flex gap-2">
-                  <span aria-hidden>✓</span>
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
+        <DoneScreen
+          correct={score.correct}
+          total={score.total}
+          title="Lesson 3 done"
+          subtitle="You earned a point for each good decision and each best reason."
+          actions={
+            <>
+              <Link href="/modules/coding-vs-ai" className="btn-primary px-6 py-3">
+                Next: Coding vs AI
+              </Link>
+              <button
+                onClick={() => {
+                  setRound(round + 1);
+                  setStep("decide");
+                }}
+                className="btn-secondary px-6 py-3"
+              >
+                Try again
+              </button>
+            </>
+          }
+        >
+          <Takeaways items={PROS_CONS_TAKEAWAYS} />
           {missed.length > 0 && (
-            <div className="rounded-3xl border-2 border-line bg-surface p-6 text-left">
-              <p className="font-bold">Scenarios to remember</p>
-              <ul className="mt-3 space-y-3">
+            <DoneCard title="Scenarios to remember">
+              <ul className="space-y-4">
                 {missed.map(({ r, s }) => (
                   <li key={s.id} className="flex gap-3">
                     <span className="text-2xl" aria-hidden>
@@ -109,24 +107,9 @@ export default function ProsConsModule() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </DoneCard>
           )}
-
-          <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-            <button
-              onClick={() => {
-                setRound(round + 1);
-                setStep("decide");
-              }}
-              className="btn-secondary rounded-2xl px-7 py-3.5 font-bold"
-            >
-              Try again
-            </button>
-            <Link href="/modules" className="btn-primary rounded-2xl px-7 py-3.5 font-bold">
-              Back to lessons
-            </Link>
-          </div>
-        </div>
+        </DoneScreen>
       )}
     </div>
   );

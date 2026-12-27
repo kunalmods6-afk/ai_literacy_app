@@ -1,39 +1,35 @@
 import Link from "next/link";
-import { MODULES } from "@/core/modules/registry";
+import { HomeLinks, HomeStart } from "@/components/home/HomeButtons";
+import Playground from "@/components/home/Playground";
+import { courseOutline } from "@/core/course/outline";
+import { COURSE, lessonCount } from "@/core/course/catalog";
+import { GAMES } from "@/core/games/catalog";
 
-// Zig-zag positions for the little path picture (same idea as the real path on /modules).
-const ART_OFFSETS = ["ml-0", "ml-16", "ml-28", "ml-10"];
-// Picture only: shows what the path looks like (gold = finished, blue = next). Not real progress.
-const ART_STATES = ["done", "done", "next", "open"] as const;
+// The home page is one screen on a laptop: what this is and one main button on the left, a small
+// AI you can train on the right, and quiet links into the rest of the site underneath.
 
 export default function HomePage() {
-  return (
-    <section className="rounded-[2rem] bg-primary-soft px-7 py-10 sm:px-12 sm:py-14">
-      <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
-        <div className="max-w-xl space-y-6">
-          <h1 className="text-4xl leading-[1.08] font-black tracking-tight text-balance sm:text-5xl">
-            Figure out how AI works by trying it yourself.
-          </h1>
-          <p className="max-w-md text-xl font-semibold text-muted">
-            Four short lessons. Sort, match, decide, and train a tiny AI of your own. No sign-up needed.
-          </p>
-          <Link href="/modules" className="btn-primary inline-block rounded-2xl px-8 py-4 text-lg font-black">
-            Start learning
-          </Link>
-        </div>
+  const outline = courseOutline();
+  const modules = COURSE.length + 1;
 
-        <ol className="hidden space-y-5 md:block" aria-hidden>
-          {MODULES.map((m, i) => (
-            <li key={m.id} className={ART_OFFSETS[i]}>
-              <div
-                className={`path-node path-node--${ART_STATES[i]} grid h-16 w-16 place-items-center rounded-full text-3xl`}
-              >
-                {m.icon}
-              </div>
-            </li>
-          ))}
-        </ol>
+  return (
+    <div id="home" className="flex flex-col justify-center gap-10 lg:min-h-[calc(100svh-8rem-2px)]">
+      <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+        <div>
+          <h1 className="text-[2.5rem] sm:text-[3.5rem]">Learn how AI works by doing it</h1>
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">
+            {lessonCount()} short, hands-on lessons for middle schoolers. Free, and no account needed.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <HomeStart outline={outline} />
+            <Link href="/guide" className="btn-secondary px-6 py-3.5 text-lg">
+              For parents and teachers
+            </Link>
+          </div>
+        </div>
+        <Playground />
       </div>
-    </section>
+      <HomeLinks outline={outline} moduleCount={modules} gameCount={GAMES.length} />
+    </div>
   );
 }

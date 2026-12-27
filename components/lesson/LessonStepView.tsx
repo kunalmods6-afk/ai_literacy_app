@@ -3,7 +3,8 @@
 import { useId, useState } from "react";
 import type { LessonStep, LessonVisual, QuickCheck } from "@/core/lesson/types";
 import { gradeCheck, type CheckFeedback } from "@/core/lesson/grading";
-import { CheckOptions, ResultMessage } from "@/components/lesson/CheckOptions";
+import { ActionBar, Split } from "@/components/lesson/ActivityParts";
+import { CheckOptions, ResultMessage, ResultText } from "@/components/lesson/CheckOptions";
 
 interface Props {
   step: LessonStep;
@@ -25,68 +26,57 @@ export default function LessonStepView({ step, isLast, lastLabel, onBack, onNext
   }
 
   return (
-    <div className="animate-pop space-y-6">
-      <div className="flex items-center gap-3">
-        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primary-soft text-2xl" aria-hidden>
-          {step.emoji}
-        </span>
-        <h1 className="text-3xl font-black tracking-tight sm:text-4xl">{step.title}</h1>
-      </div>
-
-      <div className="space-y-3 text-lg leading-relaxed">
-        {step.body.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
-      </div>
-
-      {step.visual && <Visual visual={step.visual} />}
-
-      {step.after && (
-        <div className="space-y-3 text-lg leading-relaxed">
-          {step.after.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+    <>
+      <Split className="animate-pop lg:min-h-[calc(100svh-22rem)] lg:items-center lg:gap-14">
+        <div className="space-y-5">
+          <h1 className="text-3xl sm:text-[2.5rem]">{step.title}</h1>
+          <div className="space-y-4 text-lg leading-[1.7] lg:text-[1.1875rem]">
+            {step.body.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+          {step.visual && <Visual visual={step.visual} />}
+          {step.after && (
+            <div className="space-y-4 text-lg leading-[1.7] lg:text-[1.1875rem]">
+              {step.after.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          )}
+          {onBack && (
+            <button onClick={onBack} className="text-sm font-medium text-muted hover:text-ink">
+              ‹ Previous step
+            </button>
+          )}
         </div>
+
+        <div className="space-y-4">
+          <section aria-labelledby={`${step.id}-q`} className="unit-panel rounded-3xl p-5 sm:p-8">
+            <h2 id={`${step.id}-q`} className="text-xl sm:text-[1.375rem]">
+              {step.check.question}
+            </h2>
+            <CheckOptions check={step.check} pickedId={pickedId} result={result} onPick={pick} />
+            {!result && step.check.hint && <Hint text={step.check.hint} />}
+          </section>
+          {result && step.challenge && <ChallengeCard check={step.challenge} />}
+        </div>
+      </Split>
+
+      {result && (
+        <ActionBar right={result.correct} button={isLast ? lastLabel : "Continue"} onNext={onNext}>
+          <ResultText result={result} />
+        </ActionBar>
       )}
-
-      <section aria-labelledby={`${step.id}-q`} className="rounded-3xl border-2 border-line bg-surface p-5 sm:p-6">
-        <p className="text-sm font-extrabold tracking-wider text-primary uppercase">Quick check</p>
-        <h2 id={`${step.id}-q`} className="mt-1 text-xl font-bold">
-          {step.check.question}
-        </h2>
-
-        {!result && step.check.hint && <Hint text={step.check.hint} />}
-        <CheckOptions check={step.check} pickedId={pickedId} result={result} onPick={pick} />
-        {result && <ResultMessage result={result} />}
-      </section>
-
-      {result && step.challenge && <ChallengeCard check={step.challenge} />}
-
-      <div className="flex gap-3">
-        {onBack && (
-          <button onClick={onBack} className="btn-secondary rounded-2xl px-6 py-3.5 font-bold">
-            Back
-          </button>
-        )}
-        <button
-          onClick={onNext}
-          disabled={!result}
-          className={`${result ? "btn-success" : "btn-primary"} flex-1 rounded-2xl py-3.5 text-lg font-black disabled:cursor-not-allowed disabled:opacity-40`}
-        >
-          {!result ? "Answer to continue" : isLast ? lastLabel : "Continue"}
-        </button>
-      </div>
-    </div>
+    </>
   );
 }
 
 /** "Need a hint?" link that opens a nudge written ahead of time. Doesn't affect anything else. */
-function Hint({ text }: { text: string }) {
+export function Hint({ text }: { text: string }) {
   const [open, setOpen] = useState(false);
   if (open) {
     return (
-      <p role="status" className="animate-pop mt-3 rounded-2xl bg-primary-soft px-4 py-3 font-semibold">
-        <span aria-hidden>💡 </span>
+      <p role="status" className="animate-pop mt-4 rounded-2xl bg-surface px-4 py-3">
         {text}
       </p>
     );
@@ -94,9 +84,9 @@ function Hint({ text }: { text: string }) {
   return (
     <button
       onClick={() => setOpen(true)}
-      className="mt-3 text-sm font-extrabold text-primary underline-offset-4 hover:underline"
+      className="mt-4 text-sm font-medium text-primary underline-offset-4 hover:underline"
     >
-      <span aria-hidden>💡 </span>Need a hint?
+      Need a hint?
     </button>
   );
 }
@@ -110,10 +100,10 @@ function ChallengeCard({ check }: { check: QuickCheck }) {
 
   if (!open) {
     return (
-      <div className="animate-pop flex flex-wrap items-center justify-between gap-4 rounded-3xl border-2 border-dashed border-primary bg-primary-soft p-5">
+      <div className="animate-pop flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-surface p-5">
         <div>
-          <p className="text-sm font-extrabold tracking-wider text-primary uppercase">Bonus challenge</p>
-          <p className="font-bold">Want a harder one? It&apos;s optional and doesn&apos;t change your score.</p>
+          <p className="text-sm font-medium text-primary">Bonus challenge</p>
+          <p>Want a harder one? It&apos;s optional and doesn&apos;t change your score.</p>
         </div>
         <button onClick={() => setOpen(true)} className="btn-secondary rounded-2xl px-5 py-2.5 font-black">
           Try it
@@ -123,8 +113,8 @@ function ChallengeCard({ check }: { check: QuickCheck }) {
   }
 
   return (
-    <section aria-labelledby={headingId} className="animate-pop rounded-3xl border-2 border-primary bg-surface p-5 sm:p-6">
-      <p className="text-sm font-extrabold tracking-wider text-primary uppercase">Bonus challenge</p>
+    <section aria-labelledby={headingId} className="animate-pop rounded-3xl bg-surface p-5 sm:p-6">
+      <p className="text-sm font-medium text-primary">Bonus challenge</p>
       <h2 id={headingId} className="mt-1 text-xl font-bold">
         {check.question}
       </h2>
@@ -151,13 +141,13 @@ export function Visual({ visual }: { visual: LessonVisual }) {
         {visual.items.map((item, i) => (
           <div
             key={item.title}
-            className={`rounded-3xl border-2 p-5 ${i === visual.items.length - 1 ? "border-primary bg-primary-soft" : "border-line bg-surface"}`}
+            className={`rounded-3xl p-5 ${i === visual.items.length - 1 ? "unit-panel" : "bg-surface"}`}
           >
             <div className="text-3xl" aria-hidden>
               {item.emoji}
             </div>
             <h3 className="mt-2 text-lg font-bold">{item.title}</h3>
-            <p className="mt-1 text-muted">{item.text}</p>
+            <p className="mt-1">{item.text}</p>
           </div>
         ))}
       </div>
@@ -168,7 +158,7 @@ export function Visual({ visual }: { visual: LessonVisual }) {
     return (
       <ul className="grid gap-3 sm:grid-cols-2">
         {visual.items.map((item) => (
-          <li key={item.label} className="flex items-center gap-3 rounded-2xl border-2 border-line bg-surface px-4 py-3">
+          <li key={item.label} className="flex items-center gap-3 rounded-2xl bg-surface px-4 py-3">
             <span className="text-2xl" aria-hidden>
               {item.emoji}
             </span>
@@ -184,15 +174,15 @@ export function Visual({ visual }: { visual: LessonVisual }) {
 
   // guesses: a confidence bar chart
   return (
-    <figure className="rounded-3xl border-2 border-line bg-surface p-5">
-      <figcaption className="font-semibold">{visual.caption}</figcaption>
-      <ul className="mt-4 space-y-3">
+    <figure className="rounded-3xl bg-surface p-5 sm:p-6">
+      {visual.caption && <figcaption className="mb-4 font-semibold">{visual.caption}</figcaption>}
+      <ul className="space-y-3">
         {visual.items.map((item, i) => (
-          <li key={item.label} className="grid grid-cols-[4rem_1fr_3rem] items-center gap-3">
-            <span className="font-bold">{item.label}</span>
-            <span className="h-4 rounded-full bg-line">
+          <li key={item.label} className="grid grid-cols-[6.5rem_1fr_2.75rem] items-center gap-3">
+            <span className="text-[0.9375rem] leading-tight font-medium">{item.label}</span>
+            <span className="h-5 overflow-hidden rounded-full bg-fill">
               <span
-                className={`block h-4 rounded-full ${i === 0 ? "bg-primary" : "bg-muted"}`}
+                className={`block h-5 rounded-full ${i === 0 ? "bg-[var(--unit,var(--primary))]" : "bg-[color-mix(in_srgb,var(--unit,var(--primary))_45%,var(--surface))]"}`}
                 style={{ width: `${item.percent}%` }}
               />
             </span>

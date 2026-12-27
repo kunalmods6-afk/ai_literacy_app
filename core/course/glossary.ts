@@ -1,0 +1,75 @@
+// The AI glossary: short, kid-friendly meanings, each linked to the lesson that teaches the idea.
+// glossary.test.ts checks every lesson link exists and every term is unique.
+// Keep meanings to one or two plain sentences.
+
+export interface GlossaryTerm {
+  term: string;
+  emoji: string;
+  meaning: string;
+  /** Lesson id like "6.3"; "1.1"-"1.4" are the AI Basics lessons. */
+  lesson: string;
+}
+
+export const GLOSSARY: readonly GlossaryTerm[] = [
+  { term: "Agent (AI agent)", emoji: "🧑‍💼", meaning: "An AI that can take actions for you, like booking or buying, not just answer questions. It should ask before doing anything important.", lesson: "14.5" },
+  { term: "AI winter", emoji: "❄️", meaning: "A time when interest and money for AI dried up because results didn't match big promises.", lesson: "29.2" },
+  { term: "Algorithm", emoji: "📋", meaning: "A set of step-by-step instructions a computer follows to do a task.", lesson: "1.4" },
+  { term: "Alt text", emoji: "🗣️", meaning: "A written description of a picture so screen readers can describe it to people who can't see it.", lesson: "25.1" },
+  { term: "Artificial intelligence (AI)", emoji: "🤖", meaning: "Computer programs that learn patterns from examples to make guesses, sort things, or create things.", lesson: "1.1" },
+  { term: "Attention", emoji: "🔦", meaning: "How a chatbot figures out which earlier words matter most for guessing the next one.", lesson: "12.3" },
+  { term: "Bias", emoji: "⚖️", meaning: "When an AI works better for some groups than others, often because of who was missing from its training data.", lesson: "16.1" },
+  { term: "Black box", emoji: "⬛", meaning: "An AI whose reasons are hard to see or explain, even for the people who built it.", lesson: "11.5" },
+  { term: "Chatbot", emoji: "💬", meaning: "An AI you talk to in words. It writes answers by predicting likely next words, one at a time.", lesson: "3.1" },
+  { term: "Classifier", emoji: "🗃️", meaning: "An AI that sorts things into groups, like spam or not spam.", lesson: "8.1" },
+  { term: "Cluster", emoji: "🫧", meaning: "A group of things that are alike, found by an AI without being told the groups ahead of time.", lesson: "9.2" },
+  { term: "Cold-start problem", emoji: "🥶", meaning: "When a recommender can't suggest something new because no one has rated it yet.", lesson: "23.2" },
+  { term: "Collaborative filtering", emoji: "👥", meaning: "Recommending things by finding people with tastes like yours and suggesting what they liked.", lesson: "23.2" },
+  { term: "Confidence", emoji: "📊", meaning: "How sure an AI is about its guess, often shown as a percent. Sure is not the same as right.", lesson: "7.4" },
+  { term: "Copyright", emoji: "©️", meaning: "The rights a creator has over their work. Rules for AI-made work are still being decided.", lesson: "18.3" },
+  { term: "Data", emoji: "🗂️", meaning: "Information like numbers, words, pictures, or sounds. AI learns from it.", lesson: "6.1" },
+  { term: "Decision tree", emoji: "🌳", meaning: "A chart of yes-or-no questions that leads to an answer, like a game of Twenty Questions.", lesson: "8.2" },
+  { term: "Deepfake", emoji: "🎭", meaning: "A fake video, picture, or voice made with AI to look or sound like a real person.", lesson: "4.1" },
+  { term: "Diffusion", emoji: "🌫️", meaning: "A way AI makes pictures: start with random noise and clean it up, step by step, into an image.", lesson: "13.1" },
+  { term: "Embedding", emoji: "🗺️", meaning: "A way of turning words into numbers so that words with similar meanings end up close together, like places on a map.", lesson: "12.2" },
+  { term: "Explore vs exploit", emoji: "🧭", meaning: "The choice between trying something new to learn more, or sticking with what already works.", lesson: "10.2" },
+  { term: "False negative", emoji: "🙈", meaning: "When an AI misses something that was really there, like a spam email landing in your inbox.", lesson: "7.3" },
+  { term: "False positive", emoji: "🚨", meaning: "When an AI says something is there but it isn't, like a real email going to spam.", lesson: "7.3" },
+  { term: "Feature", emoji: "🔍", meaning: "One detail an AI pays attention to, like color, size, or shape.", lesson: "6.3" },
+  { term: "Feed", emoji: "📱", meaning: "The endless list of posts or videos an app shows you, picked by AI based on what keeps you watching.", lesson: "4.3" },
+  { term: "Filter (photo)", emoji: "🪞", meaning: "An AI effect that changes how a face or body looks in a photo or video, often without saying so.", lesson: "28.2" },
+  { term: "Hallucination", emoji: "🌀", meaning: "When a chatbot makes something up and says it confidently, like a fake fact or a book that doesn't exist.", lesson: "3.3" },
+  { term: "Human in the loop", emoji: "🔁", meaning: "A person reviews and makes the final call, using AI as a helper.", lesson: "22.4" },
+  { term: "Hype", emoji: "🎈", meaning: "Describing something as bigger or more certain than the evidence shows.", lesson: "29.1" },
+  { term: "Label", emoji: "🏷️", meaning: "The right answer attached to a training example, like \"cat\" on a cat photo.", lesson: "6.2" },
+  { term: "Layer", emoji: "🥞", meaning: "A row of artificial neurons. Deep networks stack many layers to find more complex patterns.", lesson: "11.3" },
+  { term: "Machine learning", emoji: "📈", meaning: "Teaching computers by showing them examples instead of writing every rule by hand.", lesson: "1.4" },
+  { term: "Misinformation", emoji: "📰", meaning: "False information that spreads, whether or not the person sharing it means harm.", lesson: "4.2" },
+  { term: "Model", emoji: "🧠", meaning: "What an AI learned from its training, saved so it can make guesses about new things.", lesson: "7.1" },
+  { term: "Nearest neighbor", emoji: "🏘️", meaning: "Guessing what something is by looking at the most similar examples the AI has already seen.", lesson: "8.4" },
+  { term: "Neural network", emoji: "🕸️", meaning: "An AI made of many simple connected parts (artificial neurons) that pass numbers to each other.", lesson: "11.1" },
+  { term: "Neuron (artificial)", emoji: "🔘", meaning: "A tiny part that adds up its inputs times their weights and \"fires\" if the total is big enough.", lesson: "11.1" },
+  { term: "Outlier", emoji: "🦄", meaning: "Something very different from everything else in the data, the odd one out.", lesson: "9.3" },
+  { term: "Overfitting", emoji: "📝", meaning: "When an AI memorizes its practice examples instead of learning the real pattern, so it fails on new ones.", lesson: "7.2" },
+  { term: "Permission", emoji: "🔐", meaning: "Access an app asks for, like your camera, microphone, contacts, or location.", lesson: "17.1" },
+  { term: "Phishing", emoji: "🎣", meaning: "Tricking someone into typing their password on a fake page that looks real.", lesson: "27.3" },
+  { term: "Pixel", emoji: "🟦", meaning: "One tiny dot of color in a picture. To a computer, each pixel is just numbers.", lesson: "2.1" },
+  { term: "Procedural generation", emoji: "🎲", meaning: "Building game worlds from rules plus random numbers. The same \"seed\" always makes the same world.", lesson: "23.3" },
+  { term: "Prompt", emoji: "⌨️", meaning: "What you type to ask an AI for something. Clear, specific prompts get better answers.", lesson: "3.4" },
+  { term: "Recommendation", emoji: "🍿", meaning: "A suggestion an app makes, like a show or song, based on patterns in what you and others liked.", lesson: "23.2" },
+  { term: "Reinforcement learning", emoji: "🎮", meaning: "Learning by trial and error: try something, get a reward or penalty, and adjust.", lesson: "10.1" },
+  { term: "Reward hacking", emoji: "🕳️", meaning: "When an AI finds a loophole that earns points without doing what people actually wanted.", lesson: "10.3" },
+  { term: "Robot", emoji: "🦾", meaning: "A machine that senses the world, decides what to do, and acts in it.", lesson: "15.1" },
+  { term: "Screen reader", emoji: "🦯", meaning: "Software that reads what's on a screen out loud, used by many blind and low-vision people.", lesson: "25.1" },
+  { term: "Sensor", emoji: "📡", meaning: "A part that lets a machine sense the world, like a camera, microphone, or lidar.", lesson: "15.2" },
+  { term: "Speech recognition", emoji: "🎙️", meaning: "AI that turns spoken words into text.", lesson: "2.3" },
+  { term: "Temperature", emoji: "🌡️", meaning: "A chatbot setting: low gives safe, predictable words; high gives more surprising (and riskier) ones.", lesson: "12.4" },
+  { term: "Test set", emoji: "🧪", meaning: "Examples kept hidden during training, used afterwards to check if the AI really learned.", lesson: "7.1" },
+  { term: "Token", emoji: "🧩", meaning: "A small chunk of text, like a word or part of a word, that a chatbot reads and writes.", lesson: "12.1" },
+  { term: "Training", emoji: "🏋️", meaning: "The process of an AI learning patterns from lots of examples.", lesson: "7.5" },
+  { term: "Training data", emoji: "📚", meaning: "The examples an AI learns from. What's in it (and what's missing) shapes what the AI can do.", lesson: "6.5" },
+  { term: "Transit (planet)", emoji: "🪐", meaning: "When a planet passes in front of its star and makes it look a tiny bit dimmer.", lesson: "24.4" },
+  { term: "Unsupervised learning", emoji: "🔎", meaning: "Learning patterns from data that has no labels, like finding groups on its own.", lesson: "9.1" },
+  { term: "Voice clone", emoji: "🗣️", meaning: "An AI copy of a real person's voice, sometimes used in scams.", lesson: "4.4" },
+  { term: "Watermark", emoji: "💧", meaning: "A hidden or visible mark that shows something was made by AI.", lesson: "13.3" },
+  { term: "Weight", emoji: "🎚️", meaning: "A number inside a neural network that says how much one input matters. Training adjusts the weights.", lesson: "11.2" },
+];

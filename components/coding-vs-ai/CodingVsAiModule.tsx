@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import LessonReview from "@/components/lesson/LessonReview";
+import { ActivityHeader, DoneScreen, Takeaways } from "@/components/lesson/ActivityParts";
 import LessonStepView from "@/components/lesson/LessonStepView";
 import ModuleProgress from "@/components/lesson/ModuleProgress";
-import ScoreRing from "@/components/lesson/ScoreRing";
 import { CODING_VS_AI_LESSON, CODING_VS_AI_TAKEAWAYS } from "@/core/modules/coding-vs-ai/lesson";
 import { useProgress } from "@/services/progress/localProgressStore";
 import RuleBuilder from "./RuleBuilder";
@@ -23,12 +22,12 @@ export default function CodingVsAiModule() {
   const { complete } = useProgress();
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      {step !== "done" && (
+    <div className="space-y-6">
+      {step === "learn" && (
         <ModuleProgress
           parts={PARTS}
-          current={step === "learn" ? 0 : 1}
-          detail={step === "learn" ? `${lessonIndex + 1} of ${LESSON_COUNT}` : undefined}
+          current={0}
+          detail={`${lessonIndex + 1} of ${LESSON_COUNT}`}
         />
       )}
 
@@ -49,9 +48,11 @@ export default function CodingVsAiModule() {
 
       {step === "rules" && (
         <>
-          <div className="flex justify-end">
-            <LessonReview steps={CODING_VS_AI_LESSON} />
-          </div>
+          <ActivityHeader
+            title="Be the programmer"
+            prompt="Write a rule that sorts these 8 animals into cats and dogs. The computer can only check what's in the picture."
+            review={CODING_VS_AI_LESSON}
+          />
           <RuleBuilder
             key={round}
             onDone={(s) => {
@@ -65,43 +66,30 @@ export default function CodingVsAiModule() {
       )}
 
       {step === "done" && (
-        <div className="space-y-7 text-center">
-          <ScoreRing correct={score.correct} total={score.total} />
-          <div className="space-y-2">
-            <h1 className="text-3xl font-extrabold tracking-tight">Lesson 4 complete! 🎉</h1>
-            <p className="text-lg text-muted">
-              Your best rule sorted {score.correct} of {score.total} animals. No rule can get them all, and that&apos;s
-              the lesson.
-            </p>
-          </div>
-
-          <div className="rounded-3xl border-2 border-primary bg-primary-soft p-6 text-left">
-            <p className="font-bold">What you learned</p>
-            <ul className="mt-3 space-y-2">
-              {CODING_VS_AI_TAKEAWAYS.map((t) => (
-                <li key={t} className="flex gap-2">
-                  <span aria-hidden>✓</span>
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-            <button
-              onClick={() => {
-                setRound(round + 1);
-                setStep("rules");
-              }}
-              className="btn-secondary rounded-2xl px-7 py-3.5 font-bold"
-            >
-              Write more rules
-            </button>
-            <Link href="/modules" className="btn-primary rounded-2xl px-7 py-3.5 font-bold">
-              Back to lessons
-            </Link>
-          </div>
-        </div>
+        <DoneScreen
+          correct={score.correct}
+          total={score.total}
+          title="Lesson 4 done"
+          subtitle={`Your best rule sorted ${score.correct} of ${score.total} animals. No rule can get them all, and that's the lesson.`}
+          actions={
+            <>
+              <Link href="/course/1" className="btn-primary px-6 py-3">
+                Back to Module 1
+              </Link>
+              <button
+                onClick={() => {
+                  setRound(round + 1);
+                  setStep("rules");
+                }}
+                className="btn-secondary px-6 py-3"
+              >
+                Write more rules
+              </button>
+            </>
+          }
+        >
+          <Takeaways items={CODING_VS_AI_TAKEAWAYS} />
+        </DoneScreen>
       )}
     </div>
   );

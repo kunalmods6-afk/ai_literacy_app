@@ -62,10 +62,10 @@ export default function HelperDesigner({ onFinish }: Props) {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="animate-pop space-y-6">
       <div className="space-y-1">
-        <p className="text-sm font-extrabold tracking-wider text-primary uppercase">Design your AI helper: step {stageNumber} of 4</p>
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+        <p className="mb-1 text-sm font-medium text-primary">Design your AI helper: step {stageNumber} of 4</p>
+        <h1 className="text-3xl">
           {stage === "problem" && "Pick a school problem to solve"}
           {stage === "job" && "What should your AI do?"}
           {stage === "data" && "What data does it need to learn from?"}
@@ -156,11 +156,9 @@ function ChoiceGrid({
             key={item.id}
             onClick={() => onPick(item.id)}
             aria-pressed={on}
-            className={`flex items-center gap-3 rounded-2xl border-2 px-4 py-4 text-left transition ${
-              on ? "border-primary bg-primary-soft" : "border-line bg-surface hover:border-primary"
-            }`}
+            className={`option flex items-center gap-4 px-4 py-4 text-left ${on ? "option--on" : ""}`}
           >
-            <span className="text-2xl" aria-hidden>
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-fill text-2xl" aria-hidden>
               {item.emoji}
             </span>
             <span className="flex-1">
@@ -183,9 +181,9 @@ function ChoiceGrid({
 }
 
 const NOTE_STYLE: Record<HelperNote["kind"], { icon: string; className: string }> = {
-  good: { icon: "✅", className: "border-success bg-success-soft" },
-  tip: { icon: "💡", className: "border-line bg-surface" },
-  warning: { icon: "⚠️", className: "border-warn bg-warn-soft" },
+  good: { icon: "✓", className: "border-success bg-success-soft" },
+  tip: { icon: "→", className: "border-line bg-surface" },
+  warning: { icon: "!", className: "border-warn bg-warn-soft" },
 };
 
 function Notes({ heading, notes }: { heading: string; notes: HelperNote[] }) {
@@ -216,15 +214,15 @@ function Review({
   onFinish: () => void;
 }) {
   return (
-    <div className="animate-pop space-y-6">
-      <div className="rounded-3xl border-2 border-primary bg-primary-soft p-6">
-        <p className="text-sm font-semibold text-primary">Your AI helper</p>
+    <div className="space-y-6">
+      <div className="unit-panel rounded-3xl p-7">
+        <p className="font-bold">Your AI helper</p>
         <h1 className="mt-1 text-2xl font-extrabold tracking-tight">{title}</h1>
         <p className="mt-3 text-2xl" role="img" aria-label={`${review.stars} out of 3 stars`}>
-          {"⭐".repeat(review.stars)}
-          <span className="opacity-30">{"⭐".repeat(3 - review.stars)}</span>
+          {"★".repeat(review.stars)}
+          <span className="opacity-30">{"★".repeat(3 - review.stars)}</span>
         </p>
-        <p className="mt-1 text-muted">One star each for a good job choice, the right data, and planning for problems.</p>
+        <p className="mt-1">One star each for a good job choice, the right data, and planning for problems.</p>
       </div>
 
       <Notes heading="The job you picked" notes={[review.job]} />

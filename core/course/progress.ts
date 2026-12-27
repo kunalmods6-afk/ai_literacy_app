@@ -1,0 +1,56 @@
+// Progress for course lessons (Modules 2-30).
+//
+// Saved compactly as { "2.1": [best, total] } because a signed-in student's saved data is stored
+// in one database row that must stay under 20,000 bytes (supabase/migrations/0001_accounts.sql).
+// 145 lessons in this format is about 2.5 KB.
+
+export type CourseProgress = Record<string, [best: number, total: number]>;
+
+// Lesson ids like "7.3", plus "7.q" for a module check.
+const LESSON_ID = /^\d{1,2}\.(\d{1,2}|q)$/;
+
+export function recordLesson(progress: CourseProgress, lessonId: string, score: number, total: number): CourseProgress {
+  const prev = progress[lessonId];
+  const best = prev ? Math.max(prev[0], score) : score;
+  return { ...progress, [lessonId]: [best, total] };
+}
+
+export function isLessonDone(progress: CourseProgress, lessonId: string): boolean {
+  return lessonId in progress;
+}
+
+/** Turns saved text back into progress, dropping anything that doesn't look right. */
+export function parseCourseProgress(raw: string | null): CourseProgress {
+  if (!raw) return {};
+  let data: unknown;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    return {};
+  }
+  if (typeof data !== "object" || data === null || Array.isArray(data)) return {};
+  const out: CourseProgress = {};
+  for (const [key, value] of Object.entries(data)) {
+    if (!LESSON_ID.test(key) || !Array.isArray(value) || value.length !== 2) continue;
+    const [best, total] = value;
+    if (!Number.isInteger(best) || !Number.isInteger(total) || best < 0 || total < 0 || best > total) continue;
+    out[key] = [best, total];
+  }
+  return out;
+}
+
+/** Combines two copies (this browser and the account), keeping the better score for each lesson. */
+export function mergeCourseProgress(a: CourseProgress, b: CourseProgress): CourseProgress {
+  const out: CourseProgress = { ...a };
+  for (const [id, value] of Object.entries(b)) {
+    const mine = out[id];
+    if (!mine || value[0] > mine[0]) out[id] = value;
+  }
+  return out;
+}
+
+/** How many course lessons are finished, and how many with every point (module checks not counted). */
+export function lessonCounts(progress: CourseProgress): { lessons: number; perfect: number } {
+  const lessons = Object.entries(progress).filter(([id]) => !id.endsWith(".q"));
+  return { lessons: lessons.length, perfect: lessons.filter(([, [best, total]]) => total > 0 && best === total).length };
+}

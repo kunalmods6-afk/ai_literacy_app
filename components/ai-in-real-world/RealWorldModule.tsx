@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import LessonStepView from "@/components/lesson/LessonStepView";
-import LessonReview from "@/components/lesson/LessonReview";
+import { ActivityHeader, DoneScreen, Takeaways } from "@/components/lesson/ActivityParts";
 import ModuleProgress from "@/components/lesson/ModuleProgress";
-import ScoreRing from "@/components/lesson/ScoreRing";
 import { REAL_WORLD_LESSON, REAL_WORLD_TAKEAWAYS } from "@/core/modules/ai-in-real-world/lesson";
 import { useProgress } from "@/services/progress/localProgressStore";
 import HelperDesigner from "./HelperDesigner";
@@ -28,7 +27,7 @@ export default function RealWorldModule() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="space-y-6">
       {step !== "done" && (
         <ModuleProgress
           parts={PARTS}
@@ -37,11 +36,7 @@ export default function RealWorldModule() {
         />
       )}
 
-      {(step === "match" || step === "helper") && (
-        <div className="flex justify-end">
-          <LessonReview steps={REAL_WORLD_LESSON} />
-        </div>
-      )}
+      {step === "match" && <ActivityHeader title="Match the company to its AI" prompt="Tap a company, then tap how it uses AI." review={REAL_WORLD_LESSON} />}
 
       {step === "learn" && (
         <LessonStepView
@@ -78,37 +73,24 @@ export default function RealWorldModule() {
       )}
 
       {step === "done" && (
-        <div className="space-y-7 text-center">
-          <ScoreRing correct={score.correct} total={score.total} />
-          <div className="space-y-2">
-            <h1 className="text-3xl font-extrabold tracking-tight">Lesson 2 complete! 🎉</h1>
-            <p className="text-lg text-muted">
-              You matched {score.correct} of {score.total} companies on the first try, and your AI helper
-              earned {stars} of 3 stars.
-            </p>
-          </div>
-
-          <div className="rounded-3xl border-2 border-primary bg-primary-soft p-6 text-left">
-            <p className="font-bold">What you learned</p>
-            <ul className="mt-3 space-y-2">
-              {REAL_WORLD_TAKEAWAYS.map((t) => (
-                <li key={t} className="flex gap-2">
-                  <span aria-hidden>✓</span>
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-            <button onClick={() => go("match")} className="btn-secondary rounded-2xl px-7 py-3.5 font-bold">
-              Play the matching game again
-            </button>
-            <Link href="/modules" className="btn-primary rounded-2xl px-7 py-3.5 font-bold">
-              Back to lessons
-            </Link>
-          </div>
-        </div>
+        <DoneScreen
+          correct={score.correct}
+          total={score.total}
+          title="Lesson 2 done"
+          subtitle={`You matched ${score.correct} of ${score.total} companies on the first try, and your AI helper earned ${stars} of 3 stars.`}
+          actions={
+            <>
+              <Link href="/modules/pros-vs-cons" className="btn-primary px-6 py-3">
+                Next: Pros vs cons
+              </Link>
+              <button onClick={() => go("match")} className="btn-secondary px-6 py-3">
+                Play the matching game again
+              </button>
+            </>
+          }
+        >
+          <Takeaways items={REAL_WORLD_TAKEAWAYS} />
+        </DoneScreen>
       )}
     </div>
   );

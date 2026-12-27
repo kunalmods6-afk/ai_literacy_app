@@ -42,12 +42,7 @@ export default function MatchGame({ onDone }: Props) {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Match the company to its AI</h1>
-        <p className="text-lg text-muted">Tap a company, then tap how it uses AI.</p>
-      </div>
-
+    <div className="lesson-wide space-y-4">
       <p className="text-sm font-semibold text-muted" aria-live="polite">
         {matched.size} of {COMPANY_PAIRS.length} matched
       </p>
@@ -75,21 +70,21 @@ export default function MatchGame({ onDone }: Props) {
                   }}
                   disabled={isMatched}
                   aria-pressed={isSelected}
-                  className={`flex w-full items-center gap-3 rounded-2xl border-2 p-3 text-left transition ${
+                  className={`option flex w-full items-center gap-3 p-3 text-left ${
                     isMatched
-                      ? "border-success bg-success-soft"
+                      ? "option--right"
                       : isSelected
-                        ? "-translate-y-0.5 border-primary bg-primary-soft shadow-[0_4px_0_var(--primary-strong)]"
-                        : "border-line bg-surface shadow-[0_4px_0_var(--line)] hover:border-primary"
+                        ? "option--on"
+                        : ""
                   }`}
                 >
                   <span
                     className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl text-2xl ${
-                      isMatched ? "bg-success/20" : "bg-primary-soft"
+                      isMatched ? "bg-surface text-success" : "bg-fill"
                     }`}
                     aria-hidden
                   >
-                    {isMatched ? "✅" : p.emoji}
+                    {isMatched ? "✓" : p.emoji}
                   </span>
                   <span className={`font-bold sm:text-lg ${isMatched ? "text-success" : ""}`}>{p.company}</span>
                 </button>
@@ -106,12 +101,10 @@ export default function MatchGame({ onDone }: Props) {
                 <button
                   onClick={() => pickUse(u.id)}
                   disabled={isMatched}
-                  className={`flex w-full flex-col justify-center gap-1 rounded-2xl border-2 p-3 text-left text-sm font-medium transition sm:text-base ${
+                  className={`option flex w-full flex-col justify-center gap-0.5 px-4 py-2.5 text-left text-sm sm:text-base ${
                     isMatched
-                      ? "border-success bg-success-soft"
-                      : selected
-                        ? "border-dashed border-primary bg-surface hover:bg-primary-soft"
-                        : "border-line bg-surface shadow-[0_4px_0_var(--line)] hover:border-primary"
+                      ? "option--right"
+                      : ""
                   }`}
                 >
                   {isMatched && (
@@ -131,22 +124,21 @@ export default function MatchGame({ onDone }: Props) {
       <div aria-live="polite" className="sticky bottom-4 z-10">
         {feedback && (
           <p
-            className={`animate-pop rounded-2xl border-2 p-4 shadow-lg ${
+            className={`action-bar animate-pop ${
               feedback.kind === "good"
-                ? "border-success bg-success-soft"
+                ? "action-bar--right"
                 : feedback.kind === "warn"
-                  ? "border-warn bg-warn-soft"
-                  : "border-line bg-surface"
+                  ? "action-bar--wrong"
+                  : ""
             }`}
           >
-            <span aria-hidden>{feedback.kind === "good" ? "✅ " : feedback.kind === "warn" ? "🤔 " : "👉 "}</span>
             {feedback.text}
           </p>
         )}
       </div>
 
       {allDone && (
-        <button onClick={finish} className="btn-primary w-full rounded-2xl py-4 text-lg font-bold">
+        <button onClick={finish} className="btn-primary mx-auto block w-full px-10 py-3.5 text-lg sm:w-auto">
           Next: design your own AI helper
         </button>
       )}

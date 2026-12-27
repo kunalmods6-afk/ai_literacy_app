@@ -1,4 +1,5 @@
-// The "Part 1: Learn ── Part 2: Sort" bar at the top of every module.
+// The progress bar at the top of a lesson. One segment per part ("Learn", "Sort"); the learn part
+// is split into its steps, so students can see exactly how much is left.
 
 interface Props {
   parts: readonly string[];
@@ -9,22 +10,27 @@ interface Props {
 }
 
 export default function ModuleProgress({ parts, current, detail }: Props) {
+  const steps = detail?.match(/^(\d+) of (\d+)$/);
   return (
-    <nav aria-label="Lesson progress" className="flex items-center gap-2 text-xs font-semibold sm:text-sm">
-      {parts.map((name, i) => (
-        <span key={name} className="contents">
-          {i > 0 && <span className="h-px min-w-4 flex-1 bg-line" aria-hidden />}
-          <span
-            className={`whitespace-nowrap ${i === current ? "text-primary" : "text-muted"}`}
-            aria-current={i === current ? "step" : undefined}
-          >
-            <span className="hidden sm:inline">Part </span>
-            {i + 1}: {name}
-            {i < current && " ✓"}
-            {i === current && detail && ` (${detail})`}
-          </span>
-        </span>
-      ))}
+    <nav aria-label="Lesson progress" className="flex gap-3">
+      {parts.map((name, i) => {
+        const here = i === current;
+        const [at, of] = here && steps ? [Number(steps[1]), Number(steps[2])] : [here ? 1 : 0, 1];
+        return (
+          <div key={name} className={`min-w-0 ${here && steps ? "flex-[2]" : "flex-1"}`} aria-current={here ? "step" : undefined}>
+            <span className="flex gap-1" aria-hidden>
+              {Array.from({ length: of }, (_, s) => (
+                <span key={s} className={`h-1.5 flex-1 rounded-full ${i < current || s < at ? "bg-primary" : "bg-fill-strong"}`} />
+              ))}
+            </span>
+            <span className={`mt-2 block truncate text-sm font-medium ${here ? "text-ink" : "text-muted"}`}>
+              {name}
+              {i < current && <span className="sr-only"> (done)</span>}
+              {here && detail && <span className="font-medium text-muted"> {detail}</span>}
+            </span>
+          </div>
+        );
+      })}
     </nav>
   );
 }

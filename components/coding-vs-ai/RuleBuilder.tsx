@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Split } from "@/components/lesson/ActivityParts";
 import {
   ANIMALS,
   FEATURES,
@@ -37,15 +38,8 @@ export default function RuleBuilder({ onDone }: Props) {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Be the programmer</h1>
-        <p className="text-lg text-muted">
-          Write a rule that sorts these 8 animals into cats and dogs. The computer can only check what&apos;s in
-          the picture.
-        </p>
-      </div>
-
-      <section className="space-y-4 rounded-3xl border-2 border-line bg-surface p-5 sm:p-6">
+      <Split className="items-start">
+      <section className="space-y-5 rounded-3xl bg-surface p-5 sm:p-6">
         <div>
           <h2 className="font-bold">1. IF the animal… (pick 1 or 2)</h2>
           <div className="mt-3 grid grid-cols-2 gap-2">
@@ -56,9 +50,7 @@ export default function RuleBuilder({ onDone }: Props) {
                   key={f.id}
                   onClick={() => toggle(f.id)}
                   aria-pressed={on}
-                  className={`rounded-2xl border-2 px-3 py-3 font-bold transition ${
-                    on ? "border-primary bg-primary-soft" : "border-line hover:border-primary"
-                  }`}
+                  className={`option px-3 py-3 font-medium ${on ? "option--on" : ""}`}
                 >
                   {f.text}
                 </button>
@@ -75,9 +67,7 @@ export default function RuleBuilder({ onDone }: Props) {
                 key={l}
                 onClick={() => setThen(l)}
                 aria-pressed={then === l}
-                className={`rounded-2xl border-2 px-3 py-3 font-bold transition ${
-                  then === l ? "border-primary bg-primary-soft" : "border-line hover:border-primary"
-                }`}
+                className={`option px-3 py-3 font-medium ${then === l ? "option--on" : ""}`}
               >
                 <span aria-hidden>{l === "cat" ? "🐈 " : "🐕 "}</span>
                 {l === "cat" ? "Cat" : "Dog"}
@@ -87,45 +77,44 @@ export default function RuleBuilder({ onDone }: Props) {
           <p className="mt-2 text-sm text-muted">Anything that doesn&apos;t match gets the other label.</p>
         </div>
 
-        <div className="rounded-2xl bg-canvas p-4 font-mono text-sm sm:text-base" aria-live="polite">
+        <div className="rounded-2xl bg-fill p-4 font-mono text-sm sm:text-base" aria-live="polite">
           {features.length ? describeRule({ features, then }) : "Pick at least one feature to build your rule."}
         </div>
 
         <button
           onClick={run}
           disabled={features.length === 0}
-          className="btn-primary w-full rounded-2xl py-3.5 text-lg font-bold disabled:cursor-not-allowed disabled:opacity-40"
+          className="btn-primary w-full py-3 text-lg"
         >
           Run my rule
         </button>
       </section>
 
-      {latest && (
-        <section key={runs.length} className="animate-pop space-y-4" aria-live="polite">
-          <h2 className="text-2xl font-bold">
-            Your rule sorted {latest.correct} of {latest.total} correctly
-          </h2>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {latest.results.map(({ animal, guess, correct }) => (
-              <li
-                key={animal.id}
-                className={`rounded-2xl border-2 p-3 text-center ${
-                  correct ? "border-success bg-success-soft" : "border-warn bg-warn-soft"
-                }`}
-              >
+      <section className="unit-panel rounded-3xl p-5 sm:p-6" aria-live="polite">
+        <h2 className="text-xl">{latest ? `Your rule sorted ${latest.correct} of ${latest.total} correctly` : "The animals to sort"}</h2>
+        <ul className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+          {ANIMALS.map((animal) => {
+            const r = latest?.results.find((x) => x.animal.id === animal.id);
+            return (
+              <li key={animal.id} className="rounded-2xl bg-surface px-2 py-3 text-center">
                 <div className="text-3xl" aria-hidden>
                   {animal.emoji}
                 </div>
-                <p className="mt-1 font-bold leading-tight">{animal.name}</p>
-                <p className={`mt-1 text-sm font-semibold ${correct ? "text-success" : "text-warn"}`}>
-                  {correct ? "✅" : "❌"} Rule said {guess}
+                <p className="mt-1 text-sm leading-tight font-semibold">{animal.name}</p>
+                <p className={`mt-1 text-sm font-medium ${!r ? "text-muted" : r.correct ? "text-success" : "text-warn"}`}>
+                  {!r ? "Not sorted" : `${r.correct ? "✓" : "✕"} Rule said ${r.guess}`}
                 </p>
               </li>
-            ))}
-          </ul>
+            );
+          })}
+        </ul>
+      </section>
+      </Split>
 
+      {latest && (
+        <section key={runs.length} className="animate-pop grid items-start gap-4 lg:grid-cols-2 lg:gap-8">
           {latest.results.some((r) => !r.correct) && (
-            <div className="rounded-3xl border-2 border-line bg-surface p-5">
+            <div className="rounded-3xl bg-surface p-5 sm:p-6">
               <p className="font-bold">Why your rule broke</p>
               <ul className="mt-2 space-y-2">
                 {latest.results
@@ -142,7 +131,7 @@ export default function RuleBuilder({ onDone }: Props) {
           {runs.length < MIN_RUNS ? (
             <p className="text-center font-semibold text-muted">Change your rule and try to beat {latest.correct}/8.</p>
           ) : (
-            <div className="space-y-4 rounded-3xl border-2 border-primary bg-primary-soft p-5">
+            <div className="space-y-4 rounded-3xl bg-primary-soft p-5 sm:p-6">
               <p className="text-lg font-bold">
                 Your best: {best?.correct}/8. Notice something? No rule gets all 8.
               </p>
@@ -152,7 +141,7 @@ export default function RuleBuilder({ onDone }: Props) {
               </p>
               <button
                 onClick={() => best && onDone({ correct: best.correct, total: best.total })}
-                className="btn-primary w-full rounded-2xl py-3.5 text-lg font-bold"
+                className="btn-primary w-full py-3 text-lg"
               >
                 Finish lesson
               </button>
@@ -161,7 +150,6 @@ export default function RuleBuilder({ onDone }: Props) {
         </section>
       )}
 
-      <p className="sr-only">There are {ANIMALS.length} animals to sort.</p>
     </div>
   );
 }

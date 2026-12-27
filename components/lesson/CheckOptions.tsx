@@ -3,6 +3,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { withoutPraise } from "@/core/lesson/feedback";
 import type { QuickCheck } from "@/core/lesson/types";
 import type { CheckFeedback } from "@/core/lesson/grading";
 import { shuffleFor } from "@/core/lesson/shuffle";
@@ -33,28 +34,30 @@ export function CheckOptions({
   );
   return (
     <div className="mt-4 grid gap-3">
-      {options.map((o) => {
+      {options.map((o, i) => {
         const isPicked = o.id === pickedId;
         const showAsRight = result && o.correct;
         const showAsWrong = result && isPicked && !o.correct;
-        // A solid "edge" underneath each button, colored by the result.
-        const state = showAsRight
-          ? "border-success bg-success-soft shadow-[0_4px_0_var(--success)]"
-          : showAsWrong
-            ? "border-warn bg-warn-soft shadow-[0_4px_0_var(--warn)]"
-            : result
-              ? "border-line opacity-60 shadow-[0_4px_0_var(--line)]"
-              : "border-line bg-surface shadow-[0_4px_0_var(--line)] hover:border-primary hover:bg-primary-soft active:translate-y-1 active:shadow-none";
+        const state = showAsRight ? "option--right" : showAsWrong ? "option--wrong" : result ? "option--rest" : "";
         return (
           <button
             key={o.id}
             onClick={() => onPick(o.id)}
             disabled={!!result}
             aria-pressed={isPicked}
-            className={`flex items-start gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-lg font-bold transition ${state}`}
+            className={`option group flex items-start gap-4 px-4 py-4 text-left text-[1.0625rem] leading-snug ${state}`}
           >
-            <span className="mt-0.5 w-5 shrink-0 text-center" aria-hidden>
-              {showAsRight ? "✅" : showAsWrong ? "🤔" : "○"}
+            <span
+              className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg text-sm font-semibold ${
+                showAsRight
+                  ? "bg-success text-canvas"
+                  : showAsWrong
+                    ? "bg-warn text-canvas"
+                    : "bg-fill-strong text-ink"
+              }`}
+              aria-hidden
+            >
+              {showAsRight ? "✓" : showAsWrong ? "✕" : String.fromCharCode(65 + i)}
             </span>
             <span>{o.text}</span>
           </button>
@@ -64,19 +67,26 @@ export function CheckOptions({
   );
 }
 
+/** Why the answer is right, or what the best answer was. The headline already gives the praise. */
+export function ResultText({ result }: { result: CheckFeedback }) {
+  if (result.correct) return <p>{withoutPraise(result.feedback)}</p>;
+  return (
+    <>
+      <p>{result.feedback}</p>
+      <p className="mt-1.5 text-muted">
+        <strong className="text-ink">Best answer:</strong> {result.correctOption.text}. {withoutPraise(result.correctOption.feedback)}
+      </p>
+    </>
+  );
+}
+
 export function ResultMessage({ result }: { result: CheckFeedback }) {
   return (
-    <div role="status" className="animate-pop mt-4 space-y-2">
-      <p className={`text-lg font-black ${result.correct ? "text-success" : "text-warn"}`}>
-        {result.correct ? "That's right!" : "Not quite."}
-      </p>
-      <p>{result.feedback}</p>
-      {!result.correct && (
-        <p className="text-muted">
-          <strong className="text-ink">Best answer:</strong> {result.correctOption.text}.{" "}
-          {result.correctOption.feedback}
-        </p>
-      )}
+    <div role="status" className="animate-pop mt-4">
+      <p className={`text-lg font-semibold ${result.correct ? "text-success" : "text-warn"}`}>{result.correct ? "That's right!" : "Not quite."}</p>
+      <div className="mt-1">
+        <ResultText result={result} />
+      </div>
     </div>
   );
 }

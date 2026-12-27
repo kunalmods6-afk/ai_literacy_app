@@ -6,10 +6,10 @@ import { WHAT_IS_AI_CARDS, type SortChoice } from "@/core/modules/what-is-ai/car
 import { gradeCard, summarize, type CardFeedback } from "@/core/modules/what-is-ai/grading";
 import { WHAT_IS_AI_LESSON, WHAT_IS_AI_TAKEAWAYS } from "@/core/modules/what-is-ai/lesson";
 import { useProgress } from "@/services/progress/localProgressStore";
+import ModuleArt from "@/components/art/ModuleArt";
 import LessonStepView from "@/components/lesson/LessonStepView";
-import LessonReview from "@/components/lesson/LessonReview";
+import { ActionBar, ActivityHeader, DoneCard, DoneScreen, RoundHeader, Split, Stage, Takeaways } from "@/components/lesson/ActivityParts";
 import ModuleProgress from "@/components/lesson/ModuleProgress";
-import ScoreRing from "@/components/lesson/ScoreRing";
 
 type Step = "learn" | "sort" | "done";
 const LESSON_COUNT = WHAT_IS_AI_LESSON.length;
@@ -52,7 +52,7 @@ export default function WhatIsAiModule() {
     const lessonStep = WHAT_IS_AI_LESSON[lessonIndex];
     const isLast = lessonIndex === LESSON_COUNT - 1;
     return (
-      <div className="mx-auto max-w-2xl space-y-6">
+      <div className="space-y-6">
         <ModuleProgress parts={PARTS} current={0} detail={`${lessonIndex + 1} of ${LESSON_COUNT}`} />
         <LessonStepView
           key={lessonStep.id}
@@ -72,142 +72,67 @@ export default function WhatIsAiModule() {
   if (step === "done") return <Done results={results} onRestart={restart} />;
 
   return (
-    <div className="mx-auto max-w-xl space-y-6">
-      <ModuleProgress parts={PARTS} current={1} />
-      <div className="flex justify-end">
-        <LessonReview steps={WHAT_IS_AI_LESSON} />
-      </div>
-      <div className="space-y-2">
-        <div className="flex items-center justify-between text-sm font-semibold">
-          <span className="text-primary">AI or not AI?</span>
-          <span className="text-muted">
-            {index + 1} / {TOTAL}
-          </span>
-        </div>
-        <div className="flex gap-1.5" aria-hidden>
-          {WHAT_IS_AI_CARDS.map((c, i) => {
-            const r = results[i];
-            const color = !r ? "bg-line" : r.correct ? "bg-success" : "bg-warn";
+    <div className="space-y-6">
+      <ActivityHeader title="AI or not AI?" prompt="Does it learn from examples, or follow the same rule every time?" review={WHAT_IS_AI_LESSON} />
+      <RoundHeader index={index} results={WHAT_IS_AI_CARDS.map((_, i) => results[i]?.correct)} />
+      <Split>
+        <Stage key={card.id} emoji={card.emoji} className="animate-pop">
+          <h2 className="text-3xl">{card.name}</h2>
+        </Stage>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
+          {CHOICES.map((c) => {
+            const state = !current ? "" : card.answer === c.id ? "option--right" : current.choice === c.id ? "option--wrong" : "option--rest";
             return (
-              <div
-                key={c.id}
-                className={`h-2.5 flex-1 rounded-full ${color} ${i === index ? "ring-2 ring-primary ring-offset-2 ring-offset-canvas" : ""}`}
-              />
+              <button key={c.id} onClick={() => answer(c.id)} disabled={!!current} className={`option flex flex-col items-start gap-3 p-4 text-left sm:flex-row sm:items-center sm:gap-5 sm:p-6 ${state}`}>
+                <ModuleArt name={c.art} className="h-12 w-12 sm:h-16 sm:w-16" />
+                <span>
+                  <span className="block text-xl font-semibold sm:text-2xl">{c.label}</span>
+                  <span className="block text-sm text-muted sm:text-base">{c.hint}</span>
+                </span>
+              </button>
             );
           })}
         </div>
-      </div>
-
-      <div
-        key={card.id}
-        className="animate-pop rounded-3xl border-2 border-line bg-surface px-6 py-10 text-center shadow-[0_6px_0_var(--line)]"
-      >
-        <div className="mx-auto grid h-28 w-28 place-items-center rounded-full bg-primary-soft text-6xl" aria-hidden>
-          {card.emoji}
-        </div>
-        <h2 className="mt-5 text-2xl font-bold tracking-tight">{card.name}</h2>
-        {!current && (
-          <p className="mt-2 text-muted">Does it learn from examples, or follow the same rule every time?</p>
-        )}
-      </div>
-
-      {!current ? (
-        <div className="grid grid-cols-2 gap-4">
-          <ChoiceButton
-            onClick={() => answer("ai")}
-            icon="🧠"
-            label="AI"
-            hint="Learns from examples"
-          />
-          <ChoiceButton
-            onClick={() => answer("not-ai")}
-            icon="⚙️"
-            label="Not AI"
-            hint="Same rule every time"
-          />
-        </div>
-      ) : (
-        <div
-          role="status"
-          className={`animate-pop rounded-3xl border-2 p-6 ${
-            current.correct ? "border-success bg-success-soft" : "border-warn bg-warn-soft"
-          }`}
-        >
-          <div className="flex items-start gap-3">
-            <span className="text-3xl" aria-hidden>
-              {current.correct ? "✅" : "🤔"}
-            </span>
-            <div>
-              <p className={`text-lg font-bold ${current.correct ? "text-success" : "text-warn"}`}>
-                {current.headline}
-              </p>
-              <p className="mt-1.5 text-ink">{current.explanation}</p>
-            </div>
-          </div>
-          <button
-            onClick={next}
-            autoFocus
-            className="btn-primary mt-5 w-full rounded-2xl py-3.5 text-lg font-bold"
-          >
-            {index + 1 < TOTAL ? "Next card" : "See my results"}
-          </button>
-        </div>
+      </Split>
+      {current && (
+        <ActionBar right={current.correct} headline={current.headline} button={index + 1 < TOTAL ? "Next card" : "See my results"} onNext={next}>
+          {current.explanation}
+        </ActionBar>
       )}
     </div>
   );
 }
 
-function ChoiceButton({
-  onClick,
-  icon,
-  label,
-  hint,
-}: {
-  onClick: () => void;
-  icon: string;
-  label: string;
-  hint: string;
-}) {
-  return (
-    <button onClick={onClick} className="btn-secondary rounded-3xl px-3 py-5 text-center">
-      <span className="block text-3xl" aria-hidden>
-        {icon}
-      </span>
-      <span className="mt-1 block text-xl font-bold">{label}</span>
-      <span className="block text-sm text-muted">{hint}</span>
-    </button>
-  );
-}
+const CHOICES: { id: SortChoice; art: number; label: string; hint: string }[] = [
+  { id: "ai", art: 8, label: "AI", hint: "Learns from examples" },
+  { id: "not-ai", art: 6, label: "Not AI", hint: "Same rule every time" },
+];
 
 function Done({ results, onRestart }: { results: CardFeedback[]; onRestart: () => void }) {
   const summary = summarize(results);
   const missed = results.filter((r) => !r.correct);
 
   return (
-    <div className="mx-auto max-w-xl space-y-7 text-center">
-      <ScoreRing correct={summary.correct} total={summary.total} />
-
-      <div className="space-y-2">
-        <h1 className="text-3xl font-extrabold tracking-tight">Lesson 1 complete! 🎉</h1>
-        <p className="text-lg text-muted">{summary.message}</p>
-      </div>
-
-      <div className="rounded-3xl border-2 border-primary bg-primary-soft p-6 text-left">
-        <p className="font-bold">What you learned</p>
-        <ul className="mt-3 space-y-2">
-          {WHAT_IS_AI_TAKEAWAYS.map((t) => (
-            <li key={t} className="flex gap-2">
-              <span aria-hidden>✓</span>
-              <span>{t}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
+    <DoneScreen
+      correct={summary.correct}
+      total={summary.total}
+      title="Lesson 1 done"
+      subtitle={summary.message}
+      actions={
+        <>
+          <Link href="/modules/ai-in-real-world" className="btn-primary px-6 py-3">
+            Next: AI in the real world
+          </Link>
+          <button onClick={onRestart} className="btn-secondary px-6 py-3">
+            Try again
+          </button>
+        </>
+      }
+    >
+      <Takeaways items={WHAT_IS_AI_TAKEAWAYS} />
       {missed.length > 0 && (
-        <div className="rounded-3xl border-2 border-line bg-surface p-6 text-left">
-          <p className="font-bold">Cards to remember</p>
-          <ul className="mt-3 space-y-3">
+        <DoneCard title="Cards to remember">
+          <ul className="space-y-4">
             {missed.map((r) => {
               const card = WHAT_IS_AI_CARDS.find((c) => c.id === r.cardId);
               return (
@@ -223,17 +148,8 @@ function Done({ results, onRestart }: { results: CardFeedback[]; onRestart: () =
               );
             })}
           </ul>
-        </div>
+        </DoneCard>
       )}
-
-      <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-        <button onClick={onRestart} className="btn-secondary rounded-2xl px-7 py-3.5 font-bold">
-          Try again
-        </button>
-        <Link href="/modules" className="btn-primary rounded-2xl px-7 py-3.5 font-bold">
-          Back to lessons
-        </Link>
-      </div>
-    </div>
+    </DoneScreen>
   );
 }

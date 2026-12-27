@@ -12,8 +12,9 @@ import {
   type ProgressMap,
   type ProgressStore,
 } from "@/core/progress/progress";
+import { STORAGE_KEYS, announceSaved } from "./localSaved";
 
-const STORAGE_KEY = "ai-literacy-progress-v1";
+const STORAGE_KEY = STORAGE_KEYS.progress;
 const EMPTY: ProgressMap = {};
 
 export const localProgressStore: ProgressStore = {
@@ -25,6 +26,7 @@ export const localProgressStore: ProgressStore = {
       // Storage can be full or blocked (e.g. some private browsing modes). Progress just won't persist.
     }
     notify();
+    announceSaved();
   },
 };
 

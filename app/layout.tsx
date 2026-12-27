@@ -1,47 +1,116 @@
-import type { Metadata } from "next";
-import { Nunito } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Hanken_Grotesk } from "next/font/google";
 import Link from "next/link";
+import { ViewTransition } from "react";
+import AccountBadge from "@/components/accounts/AccountBadge";
+import SiteNav from "@/components/SiteNav";
+import ThemePicker from "@/components/ThemePicker";
+import Wordmark from "@/components/Wordmark";
 import "./globals.css";
 
-// Nunito: a rounded font that matches the round, chunky "path" theme and stays easy to read.
-const nunito = Nunito({
-  variable: "--font-nunito",
-  subsets: ["latin"],
-});
+// Hanken Grotesk: a clear, friendly sans that stays readable small and calm when large. It is the
+// only typeface on the site.
+const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "AI Explorers",
+  title: "Alzara",
   description: "Hands-on lessons that help middle schoolers understand AI.",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
+
+const FOOTER_LINKS = [
+  {
+    title: "Learn",
+    links: [
+      { href: "/modules", label: "All modules" },
+      { href: "/daily", label: "Daily challenge" },
+      { href: "/glossary", label: "Glossary" },
+    ],
+  },
+  {
+    title: "Your journey",
+    links: [
+      { href: "/badges", label: "Badges" },
+      { href: "/certificate", label: "Certificate" },
+    ],
+  },
+  {
+    title: "Grown-ups",
+    links: [
+      { href: "/guide", label: "Course guide" },
+      { href: "/parents", label: "Parent area" },
+      { href: "/privacy", label: "Privacy" },
+    ],
+  },
+];
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // Change data-theme to "midnight", "teal", "grape" or "sky" to switch the color scheme.
-    <html lang="en" data-theme="path" className={`${nunito.variable} h-full antialiased`}>
+    // Themes live in app/globals.css: "daylight" (default) and "ink".
+    <html lang="en" data-theme="daylight" className={`${hanken.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Runs before the first paint: apply the saved theme so the page never flashes the wrong one. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("alzara-theme");if(t&&/^(ink|daylight)$/.test(t))document.documentElement.dataset.theme=t}catch(e){}})()`,
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
-        <header className="border-b-2 border-line bg-surface">
-          <nav className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3">
-            <Link href="/" className="flex min-w-0 items-center gap-2">
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-primary text-sm font-black text-on-primary shadow-[0_3px_0_var(--primary-strong)]">
-                AI
-              </span>
-              <span className="text-lg font-black tracking-tight whitespace-nowrap sm:text-xl">
-                AI <span className="text-primary">Explorers</span>
-              </span>
-            </Link>
-            <div className="flex gap-2">
-              <Link href="/" className="btn-secondary rounded-xl px-3 py-2 text-sm font-extrabold sm:px-4">
-                Home
+        <a
+          href="#main"
+          className="sr-only rounded-xl bg-primary px-4 py-2 font-semibold text-on-primary focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
+        >
+          Skip to content
+        </a>
+        <header className="sticky top-0 z-40 border-b border-line bg-canvas">
+          <nav aria-label="Main" className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="flex h-16 items-center justify-between gap-3">
+              <Link href="/" aria-label="Alzara home" className="shrink-0">
+                <Wordmark />
               </Link>
-              <Link href="/modules" className="btn-secondary rounded-xl px-3 py-2 text-sm font-extrabold sm:px-4">
-                Modules
-              </Link>
+              <SiteNav className="hidden h-full md:flex" />
+              <AccountBadge />
             </div>
+            {/* Phones: the same buttons on their own row, scrolling sideways if they don't fit. */}
+            <SiteNav className="no-scrollbar -mx-5 h-11 overflow-x-auto px-3 md:hidden" />
           </nav>
         </header>
-        <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:py-12">{children}</main>
-        <footer className="py-6 text-center text-sm text-muted">
-          Made by students, for students. No sign-up, no tracking.
+        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 outline-none sm:px-8 sm:py-12">
+          {/* Page changes dissolve into the next page ("page" animation in app/globals.css). */}
+          <ViewTransition update="page" default="none">
+            <div>{children}</div>
+          </ViewTransition>
+        </main>
+        <footer className="mt-16 border-t border-line bg-canvas">
+          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+            <div className="space-y-4">
+              <div>
+                <Wordmark />
+              </div>
+              <p className="max-w-xs text-sm leading-relaxed text-muted">
+                A hands-on course in how artificial intelligence really works. Made by students, for students. No ads, no tracking.
+              </p>
+              <ThemePicker />
+            </div>
+            {FOOTER_LINKS.map((col) => (
+              <nav key={col.title} aria-label={col.title} className="space-y-3">
+                <p className="eyebrow">{col.title}</p>
+                <ul className="space-y-2 text-sm">
+                  {col.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="text-ink/80 hover:text-primary">
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
         </footer>
       </body>
     </html>
