@@ -13,7 +13,6 @@ const LINKS = [
   { href: "/games", label: "Games", match: (p: string) => p.startsWith("/games") },
   { href: "/lab", label: "Lab", match: (p: string) => p.startsWith("/lab") },
   { href: "/daily", label: "Daily", match: (p: string) => p.startsWith("/daily") },
-  { href: "/glossary", label: "Glossary", match: (p: string) => p.startsWith("/glossary") },
   { href: "/badges", label: "Badges", match: (p: string) => p.startsWith("/badges") || p.startsWith("/certificate") },
 ];
 

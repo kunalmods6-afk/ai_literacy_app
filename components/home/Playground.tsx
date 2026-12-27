@@ -77,7 +77,7 @@ export default function Playground() {
   }[mode];
 
   return (
-    <section aria-label="Try it: split cats from dogs" className="w-full min-w-0 rounded-3xl bg-surface p-4 text-ink sm:p-6">
+    <section aria-label="Try it: split cats from dogs" className="playground w-full min-w-0 rounded-3xl bg-surface p-4 text-ink sm:p-6">
       <div className="flex items-center justify-between gap-4">
         <p className="flex items-center gap-4 text-sm font-medium">
           <span className="flex items-center gap-1.5">

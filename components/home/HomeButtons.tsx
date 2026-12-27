@@ -32,13 +32,14 @@ export function HomeLinks({ outline, moduleCount, gameCount, labCount }: { outli
     { href: "/games", title: "Games", sub: `${gameCount} to play`, art: "games", unit: 3 },
     { href: "/lab", title: "AI Lab", sub: `${labCount} to train`, art: "lab", unit: 5 },
     { href: "/daily", title: "Daily", sub: "One a day", art: "daily", unit: 4 },
-    { href: "/glossary", title: "Glossary", sub: "AI words", art: "glossary", unit: 2 },
     { href: "/badges", title: "Badges", sub: o.ready && earned > 0 ? `${earned} earned` : "Collect them", art: "badges", unit: 6 },
   ];
+  // Five cards with no gap at the end of a row: 1 + 2 + 2 on phones, 2 + 3 on tablets, all 5 on laptops.
+  const span = (i: number) => `${i === 0 ? "col-span-2" : ""} ${i < 2 ? "sm:col-span-3" : "sm:col-span-2"} lg:col-span-1`;
   return (
-    <nav aria-label="Go to" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-      {links.map((l) => (
-        <Link key={l.href} href={l.href} data-unit={l.unit} className="card-link flex items-center gap-3 rounded-3xl bg-surface p-3.5">
+    <nav aria-label="Go to" className="grid grid-cols-2 gap-3 sm:grid-cols-6 lg:grid-cols-5">
+      {links.map((l, i) => (
+        <Link key={l.href} href={l.href} data-unit={l.unit} className={`card-link flex items-center gap-3 rounded-3xl bg-surface p-3.5 ${span(i)}`}>
           <span className="unit-panel grid h-11 w-11 shrink-0 place-items-center rounded-xl">
             <ModuleArt name={l.art} className="h-6.5 w-6.5" />
           </span>
