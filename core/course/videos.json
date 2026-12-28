@@ -1,4 +1,16 @@
 {
   "1.1": { "title": "Is your toaster smart?", "seconds": 36 },
-  "1.2": { "title": "Why is coach in spam?", "seconds": 33 }
+  "1.2": { "title": "Why is coach in spam?", "seconds": 33 },
+  "1.3": { "title": "Should AI do this?", "seconds": 37 },
+  "1.4": { "title": "The rule that broke", "seconds": 38 },
+  "2.1": { "title": "This cat is made of numbers", "seconds": 34 },
+  "2.2": { "title": "The wolf that wasn't", "seconds": 36 },
+  "2.3": { "title": "Say it: there or their?", "seconds": 37 },
+  "2.4": { "title": "Oh great. Another test.", "seconds": 38 },
+  "2.5": { "title": "Which mistake matters more?", "seconds": 34 },
+  "3.1": { "title": "Finish this sentence", "seconds": 33 },
+  "3.2": { "title": "Ask it about yesterday", "seconds": 35 },
+  "3.3": { "title": "This book doesn't exist", "seconds": 34 },
+  "3.4": { "title": "Which question wins?", "seconds": 35 },
+  "3.5": { "title": "Is this chatbot your friend?", "seconds": 32 }
 }

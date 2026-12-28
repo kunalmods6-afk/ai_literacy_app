@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:02.020
+AI looked at this dog and said,
+
+00:00:02.030 --> 00:00:02.786
+wolf!
+
+00:00:02.796 --> 00:00:03.655
+Why?
+
+00:00:03.665 --> 00:00:04.783
+Here's a clue.
+
+00:00:04.793 --> 00:00:07.558
+In training, most wolf photos had this.
+
+00:00:08.928 --> 00:00:09.859
+Snow!
+
+00:00:09.869 --> 00:00:11.870
+It learned that snow means wolf.
+
+00:00:11.880 --> 00:00:15.199
+Researchers did that on purpose, to show how AI learns
+
+00:00:15.209 --> 00:00:16.463
+the wrong lesson.
+
+00:00:16.473 --> 00:00:19.397
+Normally, image AI builds up in layers.
+
+00:00:19.407 --> 00:00:20.715
+Edges first.
+
+00:00:20.725 --> 00:00:21.897
+Then shapes.
+
+00:00:21.907 --> 00:00:23.256
+Then whole things.
+
+00:00:23.266 --> 00:00:25.634
+Then it guesses, with a confidence score.
+
+00:00:25.644 --> 00:00:28.218
+Does ninety-nine percent mean it's right?
+
+00:00:29.588 --> 00:00:30.452
+Nope!
+
+00:00:30.462 --> 00:00:32.572
+High confidence can still be wrong.
+
+00:00:32.582 --> 00:00:34.640
+Your turn to fool the AI.
