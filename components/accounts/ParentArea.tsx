@@ -255,6 +255,8 @@ function Dashboard({ email, outline }: { email: string; outline: CourseOutline }
 function AddChild({ onCreated }: { onCreated: (nickname: string, firstName: string | null) => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Goes up after each new account, so the form starts empty for the next child.
+  const [made, setMade] = useState(0);
 
   async function create(pin: string, details: AccountDetails) {
     setBusy(true);
@@ -265,7 +267,10 @@ function AddChild({ onCreated }: { onCreated: (nickname: string, firstName: stri
       firstName: details.firstName ?? "",
     });
     setBusy(false);
-    if (result.ok) onCreated(result.data.nickname, details.firstName);
+    if (result.ok) {
+      setMade((n) => n + 1);
+      onCreated(result.data.nickname, details.firstName);
+    }
     else setError(result.error);
   }
 
@@ -276,7 +281,7 @@ function AddChild({ onCreated }: { onCreated: (nickname: string, firstName: stri
         Choose a username and a PIN with your child. Pick something they&apos;ll remember, but not their real
         name. You can also add their first name so the site can greet them; that&apos;s up to you.
       </p>
-      <PinFields onSubmit={create} label="Create account" busy={busy} askAccount="child" />
+      <PinFields key={made} onSubmit={create} label="Create account" busy={busy} askAccount="child" />
       {error && <p role="alert" className="font-bold text-warn">{error}</p>}
     </section>
   );

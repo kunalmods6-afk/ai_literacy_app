@@ -4,7 +4,7 @@
 
 import "server-only";
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, randomUUID } from "node:crypto";
-import { usernameKey } from "@/core/accounts/accounts";
+import { consentIsCurrent, usernameKey } from "@/core/accounts/accounts";
 import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
 
 function env(name: string): string {
@@ -63,12 +63,14 @@ export async function getCaller(request: Request, admin: SupabaseClient): Promis
   const { data: child } = await admin.from("children").select("id, parent_id").eq("id", user.id).maybeSingle();
   if (child) return { kind: "child", user, parentId: child.parent_id };
 
+  // Consent only counts for the notice as it reads now. When the notice changes, parents agree again
+  // before they can add a child (the browser checks the same thing).
   const { data: consent } = await admin
     .from("parent_consents")
-    .select("parent_id")
+    .select("notice_version")
     .eq("parent_id", user.id)
     .maybeSingle();
-  return { kind: "parent", user, hasConsent: Boolean(consent) };
+  return { kind: "parent", user, hasConsent: consentIsCurrent(consent?.notice_version) };
 }
 
 /** The parent who owns this child, or null. */

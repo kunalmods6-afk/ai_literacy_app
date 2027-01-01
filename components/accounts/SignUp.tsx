@@ -89,16 +89,18 @@ export default function SignUp() {
       {step === "own" && <OwnAccountStep onBack={() => setStep("age")} />}
       {step === "parent" && <ParentEmailStep />}
 
-      <p className="text-center text-sm font-semibold text-muted">
-        Already have an account?{" "}
-        <Link href="/sign-in" className="font-extrabold text-primary underline-offset-4 hover:underline">
-          Sign in
-        </Link>
-        {" · "}
-        <Link href="/privacy" className="font-extrabold text-primary underline-offset-4 hover:underline">
-          Privacy
-        </Link>
-      </p>
+      {account.status !== "child" && (
+        <p className="text-center text-sm font-semibold text-muted">
+          Already have an account?{" "}
+          <Link href="/sign-in" className="font-extrabold text-primary underline-offset-4 hover:underline">
+            Sign in
+          </Link>
+          {" · "}
+          <Link href="/privacy" className="font-extrabold text-primary underline-offset-4 hover:underline">
+            Privacy
+          </Link>
+        </p>
+      )}
     </div>
   );
 }

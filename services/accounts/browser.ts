@@ -7,7 +7,7 @@
 
 import { useSyncExternalStore } from "react";
 import { createClient, type Session, type SupabaseClient } from "@supabase/supabase-js";
-import { CONSENT_NOTICE_VERSION } from "@/core/accounts/accounts";
+import { CONSENT_NOTICE_VERSION, consentIsCurrent } from "@/core/accounts/accounts";
 import { mergeSaved, parseSaved, type SavedData } from "@/core/accounts/merge";
 import { SAVED_EVENT, clearLocalSaved, readLocalSaved, writeLocalSaved } from "@/services/progress/localSaved";
 
@@ -82,7 +82,7 @@ async function resolve(session: Session | null) {
     status: "parent",
     userId: user.id,
     email: user.email ?? "",
-    hasConsent: consent?.notice_version === CONSENT_NOTICE_VERSION,
+    hasConsent: consentIsCurrent(consent?.notice_version),
   });
 }
 

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  CONSENT_NOTICE_VERSION,
+  consentIsCurrent,
   NO_LOCK,
   SIGNUPS_PER_HOUR,
   birthYearOptions,
@@ -195,5 +197,14 @@ describe("first names", () => {
   it("rejects very long names", () => {
     expect(cleanFirstName("A".repeat(21))).toEqual({ ok: false, problem: "too-long" });
     expect(cleanFirstName("A".repeat(20)).ok).toBe(true);
+  });
+});
+
+describe("parent consent", () => {
+  it("counts only consent to the current notice", () => {
+    expect(consentIsCurrent(CONSENT_NOTICE_VERSION)).toBe(true);
+    expect(consentIsCurrent("2026-12-05.1")).toBe(false); // agreed to an older notice
+    expect(consentIsCurrent(undefined)).toBe(false); // never agreed
+    expect(consentIsCurrent(null)).toBe(false);
   });
 });

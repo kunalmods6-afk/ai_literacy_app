@@ -5,6 +5,11 @@
 /** Bump this when the parent notice changes, so parents are asked to agree to the new version. */
 export const CONSENT_NOTICE_VERSION = "2026-12-06.2";
 
+/** A parent's saved consent only counts if it was for the notice as it reads now. Browser and server both use this. */
+export function consentIsCurrent(noticeVersion: unknown): boolean {
+  return noticeVersion === CONSENT_NOTICE_VERSION;
+}
+
 // --- Usernames ---
 // Students sign in with a username + PIN. A 13+ student picks their own; for under-13s the parent
 // picks it with their child, after agreeing to the notice. Letters, numbers and _ only, so nobody
